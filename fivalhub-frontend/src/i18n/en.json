@@ -1,0 +1,17 @@
+{
+  "brand": {
+    "name": "FivalHub",
+    "tagline": "Comprehensive, bilingual and deterministic financial hub"
+  },
+  "nav": {
+    "markets": "Markets",
+    "dashboard": "My Space"
+  },
+  "home": {
+    "title": "FivalHub v0.1 — Foundation",
+    "subtitle": "Modular architecture ready: Next.js App Router + Django REST + PostgreSQL/TimescaleDB + Redis.",
+    "backendStatus": "Backend Status",
+    "statusOk": "Connected",
+    "statusError": "Unavailable"
+  }
+}
