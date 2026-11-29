@@ -1,4 +1,9 @@
-import { getDictionary, isValidLocale, DEFAULT_LOCALE } from "@/i18n/config";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DensityPreview } from "@/features/markets/density-preview";
+import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
 import { getBackendHealth } from "@/services/health";
 
 export default async function HomePage({
@@ -13,23 +18,50 @@ export default async function HomePage({
 
   return (
     <section className="space-y-6">
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight">{dict.home.title}</h1>
-        <p className="mt-2 text-slate-600">{dict.home.subtitle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight">{dict.home.title}</h1>
+          <p className="text-sm text-[var(--muted-foreground)] max-w-2xl">
+            {dict.home.subtitle}
+          </p>
+        </div>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm">
-          <span className="font-medium">{dict.home.backendStatus}:</span>
+        <div className="inline-flex items-center gap-2 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs">
+          <span className="font-medium text-[var(--muted-foreground)]">
+            {dict.home.backendStatus}:
+          </span>
           {health?.status === "ok" ? (
-            <span className="font-semibold text-[var(--positive)]">
+            <Badge variant="bullish">
               {dict.home.statusOk} (v{health.version})
-            </span>
+            </Badge>
           ) : (
-            <span className="font-semibold text-[var(--negative)]">
-              {dict.home.statusError}
-            </span>
+            <Badge variant="bearish">{dict.home.statusError}</Badge>
           )}
         </div>
       </div>
+
+      <DensityPreview locale={locale} dict={dict} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{dict.home.quickActionsTitle}</CardTitle>
+          <CardDescription>{dict.home.quickActionsSubtitle}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          <Button asChild>
+            <Link href={`/${locale}/register`}>{dict.nav.register}</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/${locale}/login`}>{dict.nav.login}</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/${locale}/verify-email`}>{dict.auth.verifyTitle}</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href={`/${locale}/dashboard`}>{dict.nav.dashboard}</Link>
+          </Button>
+        </CardContent>
+      </Card>
     </section>
   );
 }
