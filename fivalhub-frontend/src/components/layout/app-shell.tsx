@@ -13,11 +13,11 @@ import {
   LogOut,
   Monitor,
   Moon,
-  Search,
   SlidersHorizontal,
   Sun,
   UserPlus,
 } from "lucide-react";
+import { CommandSearch } from "@/components/navigation/command-search";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SUPPORTED_CURRENCIES, useAuth } from "@/features/auth/auth-provider";
@@ -257,16 +257,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
               <span className="text-sm">{dict.brand.name}</span>
             </Link>
 
-            <div
-              className="hidden md:flex items-center gap-2 h-8 w-64 lg:w-80 rounded-[6px] border border-[var(--border)] bg-[var(--background)] px-2.5 text-xs text-[var(--muted-foreground)]"
-              role="search"
-            >
-              <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate flex-1">{dict.header.searchPlaceholder}</span>
-              <kbd className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-mono">
-                {dict.header.searchShortcut}
-              </kbd>
-            </div>
+            <CommandSearch locale={locale} dict={dict} />
           </div>
 
           {/* Global Controls */}

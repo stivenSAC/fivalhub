@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.instruments.models import Instrument, InstrumentIdentifier
@@ -85,6 +86,7 @@ class InstrumentDetailSerializer(serializers.ModelSerializer):
             "latest_quote",
         ]
 
+    @extend_schema_field(QuoteSerializer(allow_null=True))
     def get_latest_quote(self, obj: Instrument) -> dict | None:
         quote = get_latest_quote_for_instrument(obj)
         if quote is None:

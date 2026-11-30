@@ -678,8 +678,8 @@ components:
             $ref: '#/components/schemas/InstrumentIdentifier'
           readOnly: true
         latest_quote:
-          type: object
-          additionalProperties: {}
+          allOf:
+          - $ref: '#/components/schemas/Quote'
           nullable: true
           readOnly: true
       required:

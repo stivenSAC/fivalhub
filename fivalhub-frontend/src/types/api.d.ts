@@ -374,9 +374,7 @@ export interface components {
             status?: components["schemas"]["StatusEnum"];
             metadata?: unknown;
             readonly identifiers: components["schemas"]["InstrumentIdentifier"][];
-            readonly latest_quote: {
-                [key: string]: unknown;
-            } | null;
+            readonly latest_quote: components["schemas"]["Quote"] | null;
         };
         InstrumentIdentifier: {
             /** Format: uuid */
