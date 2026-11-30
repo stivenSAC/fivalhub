@@ -206,6 +206,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthErrorResponse'
           description: ''
+  /api/v1/exchanges/:
+    get:
+      operationId: exchanges_list
+      summary: Listar bolsas activas y códigos MIC
+      parameters:
+      - in: query
+        name: market
+        schema:
+          type: string
+        description: Filtrar por código de mercado (ej. US)
+      tags:
+      - Markets
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Exchange'
+          description: ''
   /api/v1/health/:
     get:
       operationId: health_retrieve
@@ -219,6 +242,178 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthCheck'
+          description: ''
+  /api/v1/instruments/:
+    get:
+      operationId: instruments_list
+      summary: Buscar y listar instrumentos paginados
+      parameters:
+      - in: query
+        name: country
+        schema:
+          type: string
+      - in: query
+        name: currency
+        schema:
+          type: string
+      - in: query
+        name: exchange
+        schema:
+          type: string
+      - in: query
+        name: ordering
+        schema:
+          type: string
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: type
+        schema:
+          type: string
+      tags:
+      - Instruments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InstrumentList'
+          description: ''
+  /api/v1/instruments/{id_or_slug}/:
+    get:
+      operationId: instruments_retrieve
+      summary: Obtener ficha de instrumento por UUID o slug SEO
+      parameters:
+      - in: path
+        name: id_or_slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Instruments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentDetail'
+          description: ''
+  /api/v1/instruments/{id_or_slug}/history/:
+    get:
+      operationId: instruments_history_list
+      summary: Obtener serie histórica OHLCV del instrumento
+      parameters:
+      - in: query
+        name: from
+        schema:
+          type: string
+      - in: path
+        name: id_or_slug
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: interval
+        schema:
+          type: string
+          enum:
+          - 1d
+          - 1h
+          - 1m
+          - 1wk
+      - in: query
+        name: range
+        schema:
+          type: string
+          enum:
+          - 1D
+          - 1M
+          - 1W
+          - 1Y
+          - 3M
+          - 5Y
+          - MAX
+      - in: query
+        name: to
+        schema:
+          type: string
+      tags:
+      - Instruments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HistoricalPrice'
+          description: ''
+  /api/v1/instruments/{id_or_slug}/quote/:
+    get:
+      operationId: instruments_quote_retrieve
+      summary: Obtener última cotización Cache-First con fuente y frescura
+      parameters:
+      - in: path
+        name: id_or_slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Instruments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/markets/:
+    get:
+      operationId: markets_list
+      summary: Listar mercados activos
+      tags:
+      - Markets
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Market'
+          description: ''
+  /api/v1/markets/overview/:
+    get:
+      operationId: markets_overview_retrieve
+      summary: Resumen global de mercados, instrumentos destacados y divisas
+      tags:
+      - Markets
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketOverview'
           description: ''
   /api/v1/users/me/:
     get:
@@ -279,6 +474,18 @@ components:
           $ref: '#/components/schemas/AuthErrorDetail'
       required:
       - error
+    DataStatusEnum:
+      enum:
+      - REALTIME
+      - DELAYED
+      - EOD
+      - STALE
+      type: string
+      description: |-
+        * `REALTIME` - Realtime
+        * `DELAYED` - Delayed
+        * `EOD` - End of Day
+        * `STALE` - Stale
     DetailResponse:
       type: object
       properties:
@@ -294,6 +501,72 @@ components:
       description: |-
         * `essential` - Essential
         * `pro` - Pro
+    Exchange:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        mic_code:
+          type: string
+          maxLength: 10
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        timezone:
+          type: string
+          maxLength: 64
+        is_active:
+          type: boolean
+        market_code:
+          type: string
+          readOnly: true
+        market_name:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - market_code
+      - market_name
+      - mic_code
+      - name
+    FXRate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        base_currency:
+          type: string
+          maxLength: 3
+        quote_currency:
+          type: string
+          maxLength: 3
+        rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        timestamp:
+          type: string
+          format: date-time
+        is_eod:
+          type: boolean
+        provider_code:
+          type: string
+          readOnly: true
+      required:
+      - base_currency
+      - id
+      - provider_code
+      - quote_currency
+      - rate
+      - timestamp
     HealthCheck:
       type: object
       properties:
@@ -307,6 +580,214 @@ components:
       - database
       - status
       - version
+    HistoricalPrice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        interval:
+          $ref: '#/components/schemas/IntervalEnum'
+        timestamp:
+          type: string
+          format: date-time
+        open:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        high:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        low:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        close:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        adjusted_close:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+        volume:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,20}(?:\.\d{0,4})?$
+          nullable: true
+        provider_code:
+          type: string
+          readOnly: true
+      required:
+      - adjusted_close
+      - close
+      - high
+      - id
+      - low
+      - open
+      - provider_code
+      - timestamp
+      - volume
+    IdentifierTypeEnum:
+      enum:
+      - TICKER
+      - ISIN
+      - FIGI
+      - COINGECKO_ID
+      - PROVIDER_SYMBOL
+      type: string
+      description: |-
+        * `TICKER` - Ticker
+        * `ISIN` - ISIN
+        * `FIGI` - FIGI
+        * `COINGECKO_ID` - CoinGecko ID
+        * `PROVIDER_SYMBOL` - Provider Symbol
+    InstrumentDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        instrument_type:
+          $ref: '#/components/schemas/InstrumentTypeEnum'
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          maxLength: 220
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        country_code:
+          type: string
+          maxLength: 2
+        currency:
+          type: string
+          maxLength: 3
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        metadata: {}
+        identifiers:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentIdentifier'
+          readOnly: true
+        latest_quote:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+      required:
+      - id
+      - identifiers
+      - instrument_type
+      - latest_quote
+      - name
+      - slug
+    InstrumentIdentifier:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        identifier_type:
+          $ref: '#/components/schemas/IdentifierTypeEnum'
+        identifier_value:
+          type: string
+          maxLength: 120
+        exchange_mic:
+          type: string
+          readOnly: true
+          nullable: true
+        provider_code:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - exchange_mic
+      - id
+      - identifier_type
+      - identifier_value
+      - provider_code
+    InstrumentList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        instrument_type:
+          $ref: '#/components/schemas/InstrumentTypeEnum'
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          maxLength: 220
+          pattern: ^[-a-zA-Z0-9_]+$
+        country_code:
+          type: string
+          maxLength: 2
+        currency:
+          type: string
+          maxLength: 3
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        ticker:
+          type: string
+          nullable: true
+          readOnly: true
+        exchange_mic:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - exchange_mic
+      - id
+      - instrument_type
+      - name
+      - slug
+      - ticker
+    InstrumentTypeEnum:
+      enum:
+      - STOCK
+      - ETF
+      - FUND
+      - BOND
+      - CRYPTO
+      - FOREX
+      - COMMODITY
+      - INDEX
+      - REIT
+      type: string
+      description: |-
+        * `STOCK` - Stock
+        * `ETF` - ETF
+        * `FUND` - Fund
+        * `BOND` - Bond
+        * `CRYPTO` - Crypto
+        * `FOREX` - Forex
+        * `COMMODITY` - Commodity
+        * `INDEX` - Index
+        * `REIT` - REIT
+    IntervalEnum:
+      enum:
+      - 1m
+      - 1h
+      - 1d
+      - 1wk
+      type: string
+      description: |-
+        * `1m` - 1 Minute
+        * `1h` - 1 Hour
+        * `1d` - 1 Day
+        * `1wk` - 1 Week
     Login:
       type: object
       properties:
@@ -319,6 +800,84 @@ components:
       required:
       - email
       - password
+    Market:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        code:
+          type: string
+          maxLength: 32
+        country_code:
+          type: string
+          maxLength: 2
+        timezone:
+          type: string
+          maxLength: 64
+        currency:
+          type: string
+          maxLength: 3
+        is_active:
+          type: boolean
+      required:
+      - code
+      - country_code
+      - id
+      - name
+    MarketOverview:
+      type: object
+      properties:
+        markets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Market'
+        featured_instruments:
+          type: array
+          items:
+            $ref: '#/components/schemas/OverviewInstrument'
+        fx_rates:
+          type: array
+          items:
+            $ref: '#/components/schemas/FXRate'
+      required:
+      - featured_instruments
+      - fx_rates
+      - markets
+    OverviewInstrument:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        instrument_type:
+          type: string
+        currency:
+          type: string
+        ticker:
+          type: string
+          nullable: true
+        latest_quote:
+          allOf:
+          - $ref: '#/components/schemas/Quote'
+          nullable: true
+      required:
+      - currency
+      - id
+      - instrument_type
+      - latest_quote
+      - name
+      - slug
+      - ticker
     PasswordResetConfirm:
       type: object
       properties:
@@ -366,6 +925,67 @@ components:
       description: |-
         * `es` - Español
         * `en` - English
+    Quote:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        instrument_id:
+          type: string
+          format: uuid
+        provider_code:
+          type: string
+        provider_name:
+          type: string
+        attribution_text:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        currency:
+          type: string
+        change:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+        change_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+        volume:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,20}(?:\.\d{0,4})?$
+          nullable: true
+        market_timestamp:
+          type: string
+          format: date-time
+        received_timestamp:
+          type: string
+          format: date-time
+        data_status:
+          $ref: '#/components/schemas/DataStatusEnum'
+        validation_status:
+          $ref: '#/components/schemas/ValidationStatusEnum'
+      required:
+      - attribution_text
+      - change
+      - change_percent
+      - currency
+      - data_status
+      - id
+      - instrument_id
+      - market_timestamp
+      - price
+      - provider_code
+      - provider_name
+      - received_timestamp
+      - validation_status
+      - volume
     Register:
       type: object
       properties:
@@ -395,6 +1015,16 @@ components:
       required:
       - email
       - message
+    StatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      - DELISTED
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+        * `DELISTED` - Delisted
     ThemeModeEnum:
       enum:
       - light
@@ -470,6 +1100,16 @@ components:
         phone_number:
           type: string
           maxLength: 32
+    ValidationStatusEnum:
+      enum:
+      - VALID
+      - REJECTED
+      - SUSPECT
+      type: string
+      description: |-
+        * `VALID` - Valid
+        * `REJECTED` - Rejected
+        * `SUSPECT` - Suspect
     VerifyEmail:
       type: object
       properties:

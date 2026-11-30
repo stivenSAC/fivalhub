@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/exchanges/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar bolsas activas y códigos MIC */
+        get: operations["exchanges_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/": {
         parameters: {
             query?: never;
@@ -131,6 +148,108 @@ export interface paths {
             cookie?: never;
         };
         get: operations["health_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instruments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Buscar y listar instrumentos paginados */
+        get: operations["instruments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instruments/{id_or_slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener ficha de instrumento por UUID o slug SEO */
+        get: operations["instruments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instruments/{id_or_slug}/history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener serie histórica OHLCV del instrumento */
+        get: operations["instruments_history_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instruments/{id_or_slug}/quote/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener última cotización Cache-First con fuente y frescura */
+        get: operations["instruments_quote_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/markets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar mercados activos */
+        get: operations["markets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/markets/overview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resumen global de mercados, instrumentos destacados y divisas */
+        get: operations["markets_overview_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -168,6 +287,14 @@ export interface components {
         AuthErrorResponse: {
             error: components["schemas"]["AuthErrorDetail"];
         };
+        /**
+         * @description * `REALTIME` - Realtime
+         *     * `DELAYED` - Delayed
+         *     * `EOD` - End of Day
+         *     * `STALE` - Stale
+         * @enum {string}
+         */
+        DataStatusEnum: "REALTIME" | "DELAYED" | "EOD" | "STALE";
         DetailResponse: {
             detail: string;
         };
@@ -177,15 +304,150 @@ export interface components {
          * @enum {string}
          */
         DisplayDensityEnum: "essential" | "pro";
+        Exchange: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            mic_code: string;
+            /** Format: uri */
+            website?: string;
+            timezone?: string;
+            is_active?: boolean;
+            readonly market_code: string;
+            readonly market_name: string;
+        };
+        FXRate: {
+            /** Format: uuid */
+            readonly id: string;
+            base_currency: string;
+            quote_currency: string;
+            /** Format: decimal */
+            rate: string;
+            /** Format: date-time */
+            timestamp: string;
+            is_eod?: boolean;
+            readonly provider_code: string;
+        };
         HealthCheck: {
             status: string;
             database: string;
             version: string;
         };
+        HistoricalPrice: {
+            /** Format: uuid */
+            readonly id: string;
+            interval?: components["schemas"]["IntervalEnum"];
+            /** Format: date-time */
+            timestamp: string;
+            /** Format: decimal */
+            open: string;
+            /** Format: decimal */
+            high: string;
+            /** Format: decimal */
+            low: string;
+            /** Format: decimal */
+            close: string;
+            /** Format: decimal */
+            adjusted_close: string | null;
+            /** Format: decimal */
+            volume: string | null;
+            readonly provider_code: string;
+        };
+        /**
+         * @description * `TICKER` - Ticker
+         *     * `ISIN` - ISIN
+         *     * `FIGI` - FIGI
+         *     * `COINGECKO_ID` - CoinGecko ID
+         *     * `PROVIDER_SYMBOL` - Provider Symbol
+         * @enum {string}
+         */
+        IdentifierTypeEnum: "TICKER" | "ISIN" | "FIGI" | "COINGECKO_ID" | "PROVIDER_SYMBOL";
+        InstrumentDetail: {
+            /** Format: uuid */
+            readonly id: string;
+            instrument_type: components["schemas"]["InstrumentTypeEnum"];
+            name: string;
+            slug: string;
+            description?: string;
+            country_code?: string;
+            currency?: string;
+            status?: components["schemas"]["StatusEnum"];
+            metadata?: unknown;
+            readonly identifiers: components["schemas"]["InstrumentIdentifier"][];
+            readonly latest_quote: {
+                [key: string]: unknown;
+            } | null;
+        };
+        InstrumentIdentifier: {
+            /** Format: uuid */
+            readonly id: string;
+            identifier_type: components["schemas"]["IdentifierTypeEnum"];
+            identifier_value: string;
+            readonly exchange_mic: string | null;
+            readonly provider_code: string | null;
+        };
+        InstrumentList: {
+            /** Format: uuid */
+            readonly id: string;
+            instrument_type: components["schemas"]["InstrumentTypeEnum"];
+            name: string;
+            slug: string;
+            country_code?: string;
+            currency?: string;
+            status?: components["schemas"]["StatusEnum"];
+            readonly ticker: string | null;
+            readonly exchange_mic: string | null;
+        };
+        /**
+         * @description * `STOCK` - Stock
+         *     * `ETF` - ETF
+         *     * `FUND` - Fund
+         *     * `BOND` - Bond
+         *     * `CRYPTO` - Crypto
+         *     * `FOREX` - Forex
+         *     * `COMMODITY` - Commodity
+         *     * `INDEX` - Index
+         *     * `REIT` - REIT
+         * @enum {string}
+         */
+        InstrumentTypeEnum: "STOCK" | "ETF" | "FUND" | "BOND" | "CRYPTO" | "FOREX" | "COMMODITY" | "INDEX" | "REIT";
+        /**
+         * @description * `1m` - 1 Minute
+         *     * `1h` - 1 Hour
+         *     * `1d` - 1 Day
+         *     * `1wk` - 1 Week
+         * @enum {string}
+         */
+        IntervalEnum: "1m" | "1h" | "1d" | "1wk";
         Login: {
             /** Format: email */
             email: string;
             password: string;
+        };
+        Market: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            code: string;
+            country_code: string;
+            timezone?: string;
+            currency?: string;
+            is_active?: boolean;
+        };
+        MarketOverview: {
+            markets: components["schemas"]["Market"][];
+            featured_instruments: components["schemas"]["OverviewInstrument"][];
+            fx_rates: components["schemas"]["FXRate"][];
+        };
+        OverviewInstrument: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            instrument_type: string;
+            currency: string;
+            ticker: string | null;
+            latest_quote: components["schemas"]["Quote"] | null;
         };
         PasswordResetConfirm: {
             token: string;
@@ -210,6 +472,30 @@ export interface components {
          * @enum {string}
          */
         PreferredLanguageEnum: "es" | "en";
+        Quote: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            instrument_id: string;
+            provider_code: string;
+            provider_name: string;
+            attribution_text: string;
+            /** Format: decimal */
+            price: string;
+            currency: string;
+            /** Format: decimal */
+            change: string | null;
+            /** Format: decimal */
+            change_percent: string | null;
+            /** Format: decimal */
+            volume: string | null;
+            /** Format: date-time */
+            market_timestamp: string;
+            /** Format: date-time */
+            received_timestamp: string;
+            data_status: components["schemas"]["DataStatusEnum"];
+            validation_status: components["schemas"]["ValidationStatusEnum"];
+        };
         Register: {
             /** Format: email */
             email: string;
@@ -222,6 +508,13 @@ export interface components {
             email: string;
             message: string;
         };
+        /**
+         * @description * `ACTIVE` - Active
+         *     * `INACTIVE` - Inactive
+         *     * `DELISTED` - Delisted
+         * @enum {string}
+         */
+        StatusEnum: "ACTIVE" | "INACTIVE" | "DELISTED";
         /**
          * @description * `light` - Light
          *     * `dark` - Dark
@@ -252,6 +545,13 @@ export interface components {
             country?: string;
             phone_number?: string;
         };
+        /**
+         * @description * `VALID` - Valid
+         *     * `REJECTED` - Rejected
+         *     * `SUSPECT` - Suspect
+         * @enum {string}
+         */
+        ValidationStatusEnum: "VALID" | "REJECTED" | "SUSPECT";
         VerifyEmail: {
             token: string;
         };
@@ -480,6 +780,28 @@ export interface operations {
             };
         };
     };
+    exchanges_list: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por código de mercado (ej. US) */
+                market?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Exchange"][];
+                };
+            };
+        };
+    };
     health_retrieve: {
         parameters: {
             query?: never;
@@ -495,6 +817,139 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthCheck"];
+                };
+            };
+        };
+    };
+    instruments_list: {
+        parameters: {
+            query?: {
+                country?: string;
+                currency?: string;
+                exchange?: string;
+                ordering?: string;
+                page?: number;
+                search?: string;
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentList"][];
+                };
+            };
+        };
+    };
+    instruments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id_or_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentDetail"];
+                };
+            };
+        };
+    };
+    instruments_history_list: {
+        parameters: {
+            query?: {
+                from?: string;
+                interval?: "1d" | "1h" | "1m" | "1wk";
+                range?: "1D" | "1M" | "1W" | "1Y" | "3M" | "5Y" | "MAX";
+                to?: string;
+            };
+            header?: never;
+            path: {
+                id_or_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoricalPrice"][];
+                };
+            };
+        };
+    };
+    instruments_quote_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id_or_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quote"];
+                };
+            };
+        };
+    };
+    markets_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Market"][];
+                };
+            };
+        };
+    };
+    markets_overview_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketOverview"];
                 };
             };
         };
