@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
+  Calculator,
   ChevronLeft,
   ChevronRight,
+  GitCompareArrows,
   Home,
   LayoutDashboard,
   LogIn,
@@ -77,6 +79,8 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
   const navExplore = [
     { href: `/${locale}`, label: dict.nav.home, icon: Home, exact: true },
     { href: `/${locale}/markets`, label: dict.nav.markets, icon: BarChart3, exact: false },
+    { href: `/${locale}/compare`, label: dict.nav.compare, icon: GitCompareArrows, exact: false },
+    { href: `/${locale}/calculators`, label: dict.nav.calculators, icon: Calculator, exact: false },
   ];
 
   const navSpace = [

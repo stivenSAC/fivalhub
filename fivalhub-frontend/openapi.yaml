@@ -206,6 +206,195 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthErrorResponse'
           description: ''
+  /api/v1/calculators/compound-interest/:
+    post:
+      operationId: calculators_compound_interest_create
+      summary: Calcular interés compuesto determinista
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompoundInterestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompoundInterestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompoundInterestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompoundInterestResponse'
+          description: ''
+  /api/v1/calculators/dca/:
+    post:
+      operationId: calculators_dca_create
+      summary: Simular Dollar-Cost Averaging (DCA)
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DCARequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DCARequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DCARequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCAResponse'
+          description: ''
+  /api/v1/calculators/dividend/:
+    post:
+      operationId: calculators_dividend_create
+      summary: Calcular proyección de dividendos y Yield on Cost
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DividendRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DividendRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DividendRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DividendResponse'
+          description: ''
+  /api/v1/calculators/inflation/:
+    post:
+      operationId: calculators_inflation_create
+      summary: Calcular impacto de inflación y poder adquisitivo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InflationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InflationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InflationRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InflationResponse'
+          description: ''
+  /api/v1/calculators/investment-return/:
+    post:
+      operationId: calculators_investment_return_create
+      summary: Calcular rentabilidad, ROI y CAGR
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvestmentReturnRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InvestmentReturnRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InvestmentReturnRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestmentReturnResponse'
+          description: ''
+  /api/v1/calculators/loan/:
+    post:
+      operationId: calculators_loan_create
+      summary: Calcular amortización de préstamo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+          description: ''
+  /api/v1/comparisons/instruments/:
+    post:
+      operationId: comparisons_instruments_create
+      summary: Comparar 2 a 5 instrumentos con serie normalizada base 100
+      tags:
+      - Comparisons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InstrumentComparisonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InstrumentComparisonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InstrumentComparisonRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentComparisonResponse'
+          description: ''
   /api/v1/exchanges/:
     get:
       operationId: exchanges_list
@@ -474,6 +663,227 @@ components:
           $ref: '#/components/schemas/AuthErrorDetail'
       required:
       - error
+    ComparedInstrument:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        instrument_type:
+          type: string
+        currency:
+          type: string
+        country_code:
+          type: string
+        ticker:
+          type: string
+          nullable: true
+        latest_quote:
+          allOf:
+          - $ref: '#/components/schemas/Quote'
+          nullable: true
+        period_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+        normalized_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/NormalizedSeriesPoint'
+      required:
+      - country_code
+      - currency
+      - id
+      - instrument_type
+      - latest_quote
+      - name
+      - normalized_series
+      - period_return_percent
+      - slug
+      - ticker
+    CompoundInterestRequest:
+      type: object
+      properties:
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        monthly_contribution:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        years:
+          type: integer
+          maximum: 100
+          minimum: 0
+        compounding_per_year:
+          allOf:
+          - $ref: '#/components/schemas/CompoundingPerYearEnum'
+          default: 12
+      required:
+      - annual_rate_percent
+      - principal
+      - years
+    CompoundInterestResponse:
+      type: object
+      properties:
+        final_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_contributed:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompoundInterestYear'
+      required:
+      - final_balance
+      - schedule
+      - total_contributed
+      - total_interest
+    CompoundInterestYear:
+      type: object
+      properties:
+        year:
+          type: integer
+        balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        contributed:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        interest_earned:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - balance
+      - contributed
+      - interest_earned
+      - year
+    CompoundingPerYearEnum:
+      enum:
+      - 1
+      - 2
+      - 4
+      - 12
+      - 365
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `4` - 4
+        * `12` - 12
+        * `365` - 365
+    DCAPeriod:
+      type: object
+      properties:
+        period:
+          type: integer
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        units_bought:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        cumulative_units:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        average_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        portfolio_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - average_cost
+      - cumulative_units
+      - period
+      - portfolio_value
+      - price
+      - units_bought
+    DCARequest:
+      type: object
+      properties:
+        contribution_per_period:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        prices:
+          type: array
+          items:
+            type: string
+            format: decimal
+            pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          maxItems: 360
+          minItems: 1
+      required:
+      - contribution_per_period
+      - prices
+    DCAResponse:
+      type: object
+      properties:
+        total_invested:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_units:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        average_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        roi_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/DCAPeriod'
+      required:
+      - average_cost
+      - final_value
+      - net_profit
+      - roi_percent
+      - schedule
+      - total_invested
+      - total_units
     DataStatusEnum:
       enum:
       - REALTIME
@@ -501,6 +911,84 @@ components:
       description: |-
         * `essential` - Essential
         * `pro` - Pro
+    DividendRequest:
+      type: object
+      properties:
+        initial_investment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        dividend_yield_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        annual_dividend_growth_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '0.0000'
+        years:
+          type: integer
+          maximum: 100
+          minimum: 0
+        reinvest_dividends:
+          type: boolean
+          default: false
+      required:
+      - dividend_yield_percent
+      - initial_investment
+      - years
+    DividendResponse:
+      type: object
+      properties:
+        final_annual_dividend:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_dividends_received:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        final_portfolio_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        yield_on_cost_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/DividendYear'
+      required:
+      - final_annual_dividend
+      - final_portfolio_value
+      - schedule
+      - total_dividends_received
+      - yield_on_cost_percent
+    DividendYear:
+      type: object
+      properties:
+        year:
+          type: integer
+        annual_dividend:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        cumulative_dividends:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        portfolio_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - annual_dividend
+      - cumulative_dividends
+      - portfolio_value
+      - year
     Exchange:
       type: object
       properties:
@@ -645,6 +1133,80 @@ components:
         * `FIGI` - FIGI
         * `COINGECKO_ID` - CoinGecko ID
         * `PROVIDER_SYMBOL` - Provider Symbol
+    InflationRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        annual_inflation_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        years:
+          type: integer
+          maximum: 100
+          minimum: 0
+      required:
+      - amount
+      - annual_inflation_percent
+      - years
+    InflationResponse:
+      type: object
+      properties:
+        future_equivalent_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        real_purchasing_power:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        purchasing_power_loss_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - future_equivalent_amount
+      - purchasing_power_loss_percent
+      - real_purchasing_power
+    InstrumentComparisonRequest:
+      type: object
+      properties:
+        instruments:
+          type: array
+          items:
+            type: string
+            maxLength: 220
+          maxItems: 5
+          minItems: 2
+        range:
+          allOf:
+          - $ref: '#/components/schemas/RangeEnum'
+          default: 1M
+      required:
+      - instruments
+    InstrumentComparisonResponse:
+      type: object
+      properties:
+        range:
+          type: string
+        currencies:
+          type: array
+          items:
+            type: string
+        mixed_currencies:
+          type: boolean
+        instruments:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComparedInstrument'
+      required:
+      - currencies
+      - instruments
+      - mixed_currencies
+      - range
     InstrumentDetail:
       type: object
       properties:
@@ -788,6 +1350,125 @@ components:
         * `1h` - 1 Hour
         * `1d` - 1 Day
         * `1wk` - 1 Week
+    InvestmentReturnRequest:
+      type: object
+      properties:
+        initial_investment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        dividends:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - final_value
+      - initial_investment
+      - years
+    InvestmentReturnResponse:
+      type: object
+      properties:
+        total_final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        roi_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        cagr_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+      required:
+      - cagr_percent
+      - net_profit
+      - roi_percent
+      - total_final_value
+    LoanMonth:
+      type: object
+      properties:
+        month:
+          type: integer
+        payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        remaining_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - interest
+      - month
+      - payment
+      - principal
+      - remaining_balance
+    LoanRequest:
+      type: object
+      properties:
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        term_months:
+          type: integer
+          maximum: 600
+          minimum: 1
+      required:
+      - annual_rate_percent
+      - principal
+      - term_months
+    LoanResponse:
+      type: object
+      properties:
+        monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/LoanMonth'
+      required:
+      - monthly_payment
+      - schedule
+      - total_interest
+      - total_payment
     Login:
       type: object
       properties:
@@ -848,6 +1529,24 @@ components:
       - featured_instruments
       - fx_rates
       - markets
+    NormalizedSeriesPoint:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        close:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        normalized_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+      required:
+      - close
+      - normalized_value
+      - timestamp
     OverviewInstrument:
       type: object
       properties:
@@ -986,6 +1685,20 @@ components:
       - received_timestamp
       - validation_status
       - volume
+    RangeEnum:
+      enum:
+      - 1M
+      - 3M
+      - 1Y
+      - 5Y
+      - MAX
+      type: string
+      description: |-
+        * `1M` - 1M
+        * `3M` - 3M
+        * `1Y` - 1Y
+        * `5Y` - 5Y
+        * `MAX` - MAX
     Register:
       type: object
       properties:

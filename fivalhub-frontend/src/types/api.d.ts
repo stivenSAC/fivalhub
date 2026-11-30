@@ -123,6 +123,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/compound-interest/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular interés compuesto determinista */
+        post: operations["calculators_compound_interest_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/dca/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simular Dollar-Cost Averaging (DCA) */
+        post: operations["calculators_dca_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/dividend/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular proyección de dividendos y Yield on Cost */
+        post: operations["calculators_dividend_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/inflation/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular impacto de inflación y poder adquisitivo */
+        post: operations["calculators_inflation_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/investment-return/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular rentabilidad, ROI y CAGR */
+        post: operations["calculators_investment_return_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/loan/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular amortización de préstamo */
+        post: operations["calculators_loan_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comparisons/instruments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comparar 2 a 5 instrumentos con serie normalizada base 100 */
+        post: operations["comparisons_instruments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exchanges/": {
         parameters: {
             query?: never;
@@ -287,6 +406,94 @@ export interface components {
         AuthErrorResponse: {
             error: components["schemas"]["AuthErrorDetail"];
         };
+        ComparedInstrument: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            instrument_type: string;
+            currency: string;
+            country_code: string;
+            ticker: string | null;
+            latest_quote: components["schemas"]["Quote"] | null;
+            /** Format: decimal */
+            period_return_percent: string | null;
+            normalized_series: components["schemas"]["NormalizedSeriesPoint"][];
+        };
+        CompoundInterestRequest: {
+            /** Format: decimal */
+            principal: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            monthly_contribution: string;
+            /** Format: decimal */
+            annual_rate_percent: string;
+            years: number;
+            /** @default 12 */
+            compounding_per_year: components["schemas"]["CompoundingPerYearEnum"];
+        };
+        CompoundInterestResponse: {
+            /** Format: decimal */
+            final_balance: string;
+            /** Format: decimal */
+            total_contributed: string;
+            /** Format: decimal */
+            total_interest: string;
+            schedule: components["schemas"]["CompoundInterestYear"][];
+        };
+        CompoundInterestYear: {
+            year: number;
+            /** Format: decimal */
+            balance: string;
+            /** Format: decimal */
+            contributed: string;
+            /** Format: decimal */
+            interest_earned: string;
+        };
+        /**
+         * @description * `1` - 1
+         *     * `2` - 2
+         *     * `4` - 4
+         *     * `12` - 12
+         *     * `365` - 365
+         * @enum {integer}
+         */
+        CompoundingPerYearEnum: 1 | 2 | 4 | 12 | 365;
+        DCAPeriod: {
+            period: number;
+            /** Format: decimal */
+            price: string;
+            /** Format: decimal */
+            units_bought: string;
+            /** Format: decimal */
+            cumulative_units: string;
+            /** Format: decimal */
+            average_cost: string;
+            /** Format: decimal */
+            portfolio_value: string;
+        };
+        DCARequest: {
+            /** Format: decimal */
+            contribution_per_period: string;
+            prices: string[];
+        };
+        DCAResponse: {
+            /** Format: decimal */
+            total_invested: string;
+            /** Format: decimal */
+            total_units: string;
+            /** Format: decimal */
+            average_cost: string;
+            /** Format: decimal */
+            final_value: string;
+            /** Format: decimal */
+            net_profit: string;
+            /** Format: decimal */
+            roi_percent: string;
+            schedule: components["schemas"]["DCAPeriod"][];
+        };
         /**
          * @description * `REALTIME` - Realtime
          *     * `DELAYED` - Delayed
@@ -304,6 +511,40 @@ export interface components {
          * @enum {string}
          */
         DisplayDensityEnum: "essential" | "pro";
+        DividendRequest: {
+            /** Format: decimal */
+            initial_investment: string;
+            /** Format: decimal */
+            dividend_yield_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            annual_dividend_growth_percent: string;
+            years: number;
+            /** @default false */
+            reinvest_dividends: boolean;
+        };
+        DividendResponse: {
+            /** Format: decimal */
+            final_annual_dividend: string;
+            /** Format: decimal */
+            total_dividends_received: string;
+            /** Format: decimal */
+            final_portfolio_value: string;
+            /** Format: decimal */
+            yield_on_cost_percent: string;
+            schedule: components["schemas"]["DividendYear"][];
+        };
+        DividendYear: {
+            year: number;
+            /** Format: decimal */
+            annual_dividend: string;
+            /** Format: decimal */
+            cumulative_dividends: string;
+            /** Format: decimal */
+            portfolio_value: string;
+        };
         Exchange: {
             /** Format: uuid */
             readonly id: string;
@@ -362,6 +603,32 @@ export interface components {
          * @enum {string}
          */
         IdentifierTypeEnum: "TICKER" | "ISIN" | "FIGI" | "COINGECKO_ID" | "PROVIDER_SYMBOL";
+        InflationRequest: {
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            annual_inflation_percent: string;
+            years: number;
+        };
+        InflationResponse: {
+            /** Format: decimal */
+            future_equivalent_amount: string;
+            /** Format: decimal */
+            real_purchasing_power: string;
+            /** Format: decimal */
+            purchasing_power_loss_percent: string;
+        };
+        InstrumentComparisonRequest: {
+            instruments: string[];
+            /** @default 1M */
+            range: components["schemas"]["RangeEnum"];
+        };
+        InstrumentComparisonResponse: {
+            range: string;
+            currencies: string[];
+            mixed_currencies: boolean;
+            instruments: components["schemas"]["ComparedInstrument"][];
+        };
         InstrumentDetail: {
             /** Format: uuid */
             readonly id: string;
@@ -417,6 +684,56 @@ export interface components {
          * @enum {string}
          */
         IntervalEnum: "1m" | "1h" | "1d" | "1wk";
+        InvestmentReturnRequest: {
+            /** Format: decimal */
+            initial_investment: string;
+            /** Format: decimal */
+            final_value: string;
+            /** Format: decimal */
+            years: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            dividends: string;
+        };
+        InvestmentReturnResponse: {
+            /** Format: decimal */
+            total_final_value: string;
+            /** Format: decimal */
+            net_profit: string;
+            /** Format: decimal */
+            roi_percent: string;
+            /** Format: decimal */
+            cagr_percent: string | null;
+        };
+        LoanMonth: {
+            month: number;
+            /** Format: decimal */
+            payment: string;
+            /** Format: decimal */
+            principal: string;
+            /** Format: decimal */
+            interest: string;
+            /** Format: decimal */
+            remaining_balance: string;
+        };
+        LoanRequest: {
+            /** Format: decimal */
+            principal: string;
+            /** Format: decimal */
+            annual_rate_percent: string;
+            term_months: number;
+        };
+        LoanResponse: {
+            /** Format: decimal */
+            monthly_payment: string;
+            /** Format: decimal */
+            total_payment: string;
+            /** Format: decimal */
+            total_interest: string;
+            schedule: components["schemas"]["LoanMonth"][];
+        };
         Login: {
             /** Format: email */
             email: string;
@@ -436,6 +753,14 @@ export interface components {
             markets: components["schemas"]["Market"][];
             featured_instruments: components["schemas"]["OverviewInstrument"][];
             fx_rates: components["schemas"]["FXRate"][];
+        };
+        NormalizedSeriesPoint: {
+            /** Format: date-time */
+            timestamp: string;
+            /** Format: decimal */
+            close: string;
+            /** Format: decimal */
+            normalized_value: string;
         };
         OverviewInstrument: {
             /** Format: uuid */
@@ -494,6 +819,15 @@ export interface components {
             data_status: components["schemas"]["DataStatusEnum"];
             validation_status: components["schemas"]["ValidationStatusEnum"];
         };
+        /**
+         * @description * `1M` - 1M
+         *     * `3M` - 3M
+         *     * `1Y` - 1Y
+         *     * `5Y` - 5Y
+         *     * `MAX` - MAX
+         * @enum {string}
+         */
+        RangeEnum: "1M" | "3M" | "1Y" | "5Y" | "MAX";
         Register: {
             /** Format: email */
             email: string;
@@ -774,6 +1108,181 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuthErrorResponse"];
+                };
+            };
+        };
+    };
+    calculators_compound_interest_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompoundInterestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CompoundInterestRequest"];
+                "multipart/form-data": components["schemas"]["CompoundInterestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompoundInterestResponse"];
+                };
+            };
+        };
+    };
+    calculators_dca_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DCARequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DCARequest"];
+                "multipart/form-data": components["schemas"]["DCARequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DCAResponse"];
+                };
+            };
+        };
+    };
+    calculators_dividend_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DividendRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DividendRequest"];
+                "multipart/form-data": components["schemas"]["DividendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DividendResponse"];
+                };
+            };
+        };
+    };
+    calculators_inflation_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InflationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InflationRequest"];
+                "multipart/form-data": components["schemas"]["InflationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InflationResponse"];
+                };
+            };
+        };
+    };
+    calculators_investment_return_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvestmentReturnRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvestmentReturnRequest"];
+                "multipart/form-data": components["schemas"]["InvestmentReturnRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvestmentReturnResponse"];
+                };
+            };
+        };
+    };
+    calculators_loan_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoanRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LoanRequest"];
+                "multipart/form-data": components["schemas"]["LoanRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoanResponse"];
+                };
+            };
+        };
+    };
+    comparisons_instruments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstrumentComparisonRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InstrumentComparisonRequest"];
+                "multipart/form-data": components["schemas"]["InstrumentComparisonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentComparisonResponse"];
                 };
             };
         };

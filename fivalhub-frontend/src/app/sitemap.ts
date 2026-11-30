@@ -5,7 +5,7 @@ import { searchInstruments } from "@/services/markets";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ["", "/markets", "/login", "/register"];
+  const staticPaths = ["", "/markets", "/compare", "/calculators", "/login", "/register"];
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of LOCALES) {
