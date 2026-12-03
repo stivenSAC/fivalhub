@@ -431,6 +431,184 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/finance/accounts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar cuentas financieras del usuario */
+        get: operations["finance_accounts_list"];
+        put?: never;
+        /** Crear cuenta financiera */
+        post: operations["finance_accounts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/accounts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar cuenta financiera por ID */
+        get: operations["finance_accounts_retrieve"];
+        put?: never;
+        post?: never;
+        /** Desactivar cuenta financiera */
+        delete: operations["finance_accounts_destroy"];
+        options?: never;
+        head?: never;
+        /** Actualizar cuenta financiera */
+        patch: operations["finance_accounts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/finance/budgets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar presupuestos con progreso calculado */
+        get: operations["finance_budgets_list"];
+        put?: never;
+        /** Crear presupuesto por categoría y periodo */
+        post: operations["finance_budgets_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/budgets/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Eliminar presupuesto */
+        delete: operations["finance_budgets_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar categorías del sistema y personalizadas del usuario */
+        get: operations["finance_categories_list"];
+        put?: never;
+        /** Crear categoría personalizada de ingresos o gastos */
+        post: operations["finance_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/goals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar metas de ahorro del usuario */
+        get: operations["finance_goals_list"];
+        put?: never;
+        /** Crear meta de ahorro */
+        post: operations["finance_goals_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/goals/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Eliminar meta de ahorro */
+        delete: operations["finance_goals_destroy"];
+        options?: never;
+        head?: never;
+        /** Actualizar progreso o estado de una meta de ahorro */
+        patch: operations["finance_goals_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/finance/summary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener resumen de flujo de caja y patrimonio neto */
+        get: operations["finance_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/transactions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar movimientos personales (INCOME, EXPENSE, TRANSFER) */
+        get: operations["finance_transactions_list"];
+        put?: never;
+        /** Registrar movimiento en libro unificado */
+        post: operations["finance_transactions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/finance/transactions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Eliminar movimiento personal */
+        delete: operations["finance_transactions_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/": {
         parameters: {
             query?: never;
@@ -694,6 +872,15 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `BANK` - Bank
+         *     * `CASH` - Cash
+         *     * `CREDIT_CARD` - Credit Card
+         *     * `BROKER_CASH` - Broker Cash
+         *     * `LOAN` - Loan
+         * @enum {string}
+         */
+        AccountTypeEnum: "BANK" | "CASH" | "CREDIT_CARD" | "BROKER_CASH" | "LOAN";
         AllocationSlice: {
             label: string;
             key: string;
@@ -727,6 +914,42 @@ export interface components {
             /** Format: decimal */
             break_even_revenue: string;
         };
+        Budget: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly category_id: string;
+            readonly category_name_es: string;
+            readonly category_name_en: string;
+            /** Format: decimal */
+            amount: string;
+            readonly currency: string;
+            readonly period: components["schemas"]["PeriodEnum"];
+            /** Format: date */
+            readonly start_date: string;
+            /** Format: date */
+            readonly end_date: string;
+            readonly spent_amount: string;
+            readonly remaining_amount: string;
+            readonly usage_percent: string;
+            readonly is_exceeded: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        BudgetCreate: {
+            /** Format: uuid */
+            category_id: string;
+            /** Format: decimal */
+            amount: string;
+            /** @default USD */
+            currency: string;
+            /** @default MONTHLY */
+            period: components["schemas"]["PeriodEnum"];
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+        };
         /**
          * @description * `compound-interest` - Compound Interest
          *     * `loan` - Loan Amortization
@@ -745,6 +968,12 @@ export interface components {
          * @enum {string}
          */
         CalculatorTypeEnum: "compound-interest" | "loan" | "investment-return" | "inflation" | "dividend" | "dca" | "mortgage" | "retirement" | "savings-goal" | "emergency-fund" | "currency-conversion" | "break-even" | "position-size" | "real-return";
+        /**
+         * @description * `INCOME` - Income
+         *     * `EXPENSE` - Expense
+         * @enum {string}
+         */
+        CategoryTypeEnum: "INCOME" | "EXPENSE";
         ComparedInstrument: {
             /** Format: uuid */
             id: string;
@@ -956,6 +1185,17 @@ export interface components {
             readonly market_code: string;
             readonly market_name: string;
         };
+        ExpenseCategoryBreakdown: {
+            /** Format: uuid */
+            category_id: string | null;
+            name_es: string;
+            name_en: string;
+            color: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            share_percent: string;
+        };
         FXRate: {
             /** Format: uuid */
             readonly id: string;
@@ -967,6 +1207,71 @@ export interface components {
             timestamp: string;
             is_eod?: boolean;
             readonly provider_code: string;
+        };
+        FinanceCategory: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name_es: string;
+            readonly name_en: string;
+            readonly category_type: components["schemas"]["CategoryTypeEnum"];
+            readonly icon: string;
+            readonly color: string;
+            readonly is_system: boolean;
+        };
+        FinanceCategoryCreate: {
+            name_es: string;
+            name_en: string;
+            category_type: components["schemas"]["CategoryTypeEnum"];
+            /** @default  */
+            icon: string;
+            /** @default #0F766E */
+            color: string;
+        };
+        FinanceSummary: {
+            base_currency: string;
+            /** Format: decimal */
+            total_assets: string;
+            /** Format: decimal */
+            total_liabilities: string;
+            /** Format: decimal */
+            net_worth: string;
+            /** Format: decimal */
+            period_income: string;
+            /** Format: decimal */
+            period_expense: string;
+            /** Format: decimal */
+            net_cash_flow: string;
+            /** Format: decimal */
+            savings_rate_percent: string;
+            accounts_count: number;
+            active_goals_count: number;
+            expense_by_category: components["schemas"]["ExpenseCategoryBreakdown"][];
+        };
+        FinancialAccount: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly account_type: components["schemas"]["AccountTypeEnum"];
+            readonly currency: string;
+            /** Format: decimal */
+            initial_balance: string;
+            readonly current_balance: string;
+            readonly is_active: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        FinancialAccountCreate: {
+            name: string;
+            account_type: components["schemas"]["AccountTypeEnum"];
+            /** @default USD */
+            currency: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            initial_balance: string;
         };
         HealthCheck: {
             status: string;
@@ -1037,7 +1342,7 @@ export interface components {
             description?: string;
             country_code?: string;
             currency?: string;
-            status?: components["schemas"]["StatusEnum"];
+            status?: components["schemas"]["InstrumentStatusEnum"];
             metadata?: unknown;
             readonly identifiers: components["schemas"]["InstrumentIdentifier"][];
             readonly latest_quote: components["schemas"]["Quote"] | null;
@@ -1072,10 +1377,17 @@ export interface components {
             slug: string;
             country_code?: string;
             currency?: string;
-            status?: components["schemas"]["StatusEnum"];
+            status?: components["schemas"]["InstrumentStatusEnum"];
             readonly ticker: string | null;
             readonly exchange_mic: string | null;
         };
+        /**
+         * @description * `ACTIVE` - Active
+         *     * `INACTIVE` - Inactive
+         *     * `DELISTED` - Delisted
+         * @enum {string}
+         */
+        InstrumentStatusEnum: "ACTIVE" | "INACTIVE" | "DELISTED";
         /**
          * @description * `STOCK` - Stock
          *     * `ETF` - ETF
@@ -1246,12 +1558,27 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        PatchedFinancialAccountUpdate: {
+            name?: string;
+            /** Format: decimal */
+            initial_balance?: string;
+        };
         PatchedPortfolioUpdate: {
             name?: string;
             description?: string;
             /** Format: uuid */
             benchmark_instrument_id?: string | null;
             benchmark_instrument_slug?: string | null;
+        };
+        PatchedSavingsGoalUpdate: {
+            name?: string;
+            /** Format: decimal */
+            target_amount?: string;
+            /** Format: decimal */
+            current_amount?: string;
+            /** Format: date */
+            target_date?: string | null;
+            status?: components["schemas"]["SavingsGoalStatusEnum"];
         };
         PatchedUserMeUpdate: {
             bio?: string;
@@ -1273,6 +1600,62 @@ export interface components {
             /** Format: decimal */
             benchmark_return_percent: string | null;
         };
+        /**
+         * @description * `MONTHLY` - Monthly
+         *     * `YEARLY` - Yearly
+         *     * `CUSTOM` - Custom
+         * @enum {string}
+         */
+        PeriodEnum: "MONTHLY" | "YEARLY" | "CUSTOM";
+        PersonalTransaction: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly transaction_type: components["schemas"]["PersonalTransactionTypeEnum"];
+            /** Format: uuid */
+            readonly account_id: string;
+            readonly account_name: string;
+            /** Format: uuid */
+            readonly destination_account_id: string | null;
+            readonly destination_account_name: string | null;
+            /** Format: uuid */
+            readonly category_id: string | null;
+            readonly category_name_es: string | null;
+            readonly category_name_en: string | null;
+            /** Format: decimal */
+            amount: string;
+            readonly currency: string;
+            /** Format: decimal */
+            exchange_rate: string;
+            readonly description: string;
+            /** Format: date-time */
+            readonly transaction_date: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        PersonalTransactionCreate: {
+            transaction_type: components["schemas"]["PersonalTransactionTypeEnum"];
+            /** Format: uuid */
+            account_id: string;
+            /** Format: uuid */
+            destination_account_id?: string | null;
+            /** Format: uuid */
+            category_id?: string | null;
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            exchange_rate?: string | null;
+            /** @default  */
+            description: string;
+            /** Format: date-time */
+            transaction_date?: string;
+        };
+        /**
+         * @description * `INCOME` - Income
+         *     * `EXPENSE` - Expense
+         *     * `TRANSFER` - Transfer
+         * @enum {string}
+         */
+        PersonalTransactionTypeEnum: "INCOME" | "EXPENSE" | "TRANSFER";
         Portfolio: {
             /** Format: uuid */
             readonly id: string;
@@ -1384,7 +1767,7 @@ export interface components {
             readonly instrument_id: string | null;
             readonly instrument_slug: string | null;
             readonly instrument_name: string | null;
-            readonly transaction_type: components["schemas"]["TransactionTypeEnum"];
+            readonly transaction_type: components["schemas"]["PortfolioTransactionTypeEnum"];
             /** Format: decimal */
             quantity: string;
             /** Format: decimal */
@@ -1401,7 +1784,7 @@ export interface components {
             readonly created_at: string;
         };
         PortfolioTransactionCreate: {
-            transaction_type: components["schemas"]["TransactionTypeEnum"];
+            transaction_type: components["schemas"]["PortfolioTransactionTypeEnum"];
             /** Format: uuid */
             instrument_id?: string | null;
             instrument_slug?: string | null;
@@ -1428,6 +1811,17 @@ export interface components {
             /** @default  */
             notes: string;
         };
+        /**
+         * @description * `BUY` - Buy
+         *     * `SELL` - Sell
+         *     * `DIVIDEND` - Dividend
+         *     * `DEPOSIT` - Deposit
+         *     * `WITHDRAWAL` - Withdrawal
+         *     * `FEE` - Fee
+         *     * `SPLIT_ADJUSTMENT` - Split Adjustment
+         * @enum {string}
+         */
+        PortfolioTransactionTypeEnum: "BUY" | "SELL" | "DIVIDEND" | "DEPOSIT" | "WITHDRAWAL" | "FEE" | "SPLIT_ADJUSTMENT";
         /**
          * @description * `VIRTUAL` - Virtual
          *     * `PERSONAL` - Personal
@@ -1616,6 +2010,39 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        SavingsGoal: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            /** Format: decimal */
+            target_amount: string;
+            /** Format: decimal */
+            current_amount: string;
+            readonly remaining_amount: string;
+            readonly progress_percent: string;
+            readonly currency: string;
+            /** Format: date */
+            readonly target_date: string | null;
+            readonly status: components["schemas"]["SavingsGoalStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        SavingsGoalCreate: {
+            name: string;
+            /** Format: decimal */
+            target_amount: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            current_amount: string;
+            /** @default USD */
+            currency: string;
+            /** Format: date */
+            target_date?: string | null;
+        };
         SavingsGoalRequest: {
             /** Format: decimal */
             target_amount: string;
@@ -1644,11 +2071,11 @@ export interface components {
         };
         /**
          * @description * `ACTIVE` - Active
-         *     * `INACTIVE` - Inactive
-         *     * `DELISTED` - Delisted
+         *     * `COMPLETED` - Completed
+         *     * `PAUSED` - Paused
          * @enum {string}
          */
-        StatusEnum: "ACTIVE" | "INACTIVE" | "DELISTED";
+        SavingsGoalStatusEnum: "ACTIVE" | "COMPLETED" | "PAUSED";
         /**
          * @description * `light` - Light
          *     * `dark` - Dark
@@ -1656,17 +2083,6 @@ export interface components {
          * @enum {string}
          */
         ThemeModeEnum: "light" | "dark" | "system";
-        /**
-         * @description * `BUY` - Buy
-         *     * `SELL` - Sell
-         *     * `DIVIDEND` - Dividend
-         *     * `DEPOSIT` - Deposit
-         *     * `WITHDRAWAL` - Withdrawal
-         *     * `FEE` - Fee
-         *     * `SPLIT_ADJUSTMENT` - Split Adjustment
-         * @enum {string}
-         */
-        TransactionTypeEnum: "BUY" | "SELL" | "DIVIDEND" | "DEPOSIT" | "WITHDRAWAL" | "FEE" | "SPLIT_ADJUSTMENT";
         UserMe: {
             /** Format: uuid */
             readonly id: string;
@@ -2407,6 +2823,409 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Exchange"][];
                 };
+            };
+        };
+    };
+    finance_accounts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinancialAccount"][];
+                };
+            };
+        };
+    };
+    finance_accounts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinancialAccountCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["FinancialAccountCreate"];
+                "multipart/form-data": components["schemas"]["FinancialAccountCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinancialAccount"];
+                };
+            };
+        };
+    };
+    finance_accounts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinancialAccount"];
+                };
+            };
+        };
+    };
+    finance_accounts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    finance_accounts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFinancialAccountUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFinancialAccountUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedFinancialAccountUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinancialAccount"];
+                };
+            };
+        };
+    };
+    finance_budgets_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget"][];
+                };
+            };
+        };
+    };
+    finance_budgets_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["BudgetCreate"];
+                "multipart/form-data": components["schemas"]["BudgetCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget"];
+                };
+            };
+        };
+    };
+    finance_budgets_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    finance_categories_list: {
+        parameters: {
+            query?: {
+                category_type?: "EXPENSE" | "INCOME";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinanceCategory"][];
+                };
+            };
+        };
+    };
+    finance_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinanceCategoryCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["FinanceCategoryCreate"];
+                "multipart/form-data": components["schemas"]["FinanceCategoryCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinanceCategory"];
+                };
+            };
+        };
+    };
+    finance_goals_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavingsGoal"][];
+                };
+            };
+        };
+    };
+    finance_goals_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavingsGoalCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["SavingsGoalCreate"];
+                "multipart/form-data": components["schemas"]["SavingsGoalCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavingsGoal"];
+                };
+            };
+        };
+    };
+    finance_goals_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    finance_goals_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSavingsGoalUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSavingsGoalUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedSavingsGoalUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavingsGoal"];
+                };
+            };
+        };
+    };
+    finance_summary_retrieve: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DD */
+                end_date?: string;
+                /** @description YYYY-MM-DD */
+                start_date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinanceSummary"];
+                };
+            };
+        };
+    };
+    finance_transactions_list: {
+        parameters: {
+            query?: {
+                transaction_type?: "EXPENSE" | "INCOME" | "TRANSFER";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalTransaction"][];
+                };
+            };
+        };
+    };
+    finance_transactions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonalTransactionCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PersonalTransactionCreate"];
+                "multipart/form-data": components["schemas"]["PersonalTransactionCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalTransaction"];
+                };
+            };
+        };
+    };
+    finance_transactions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

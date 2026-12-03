@@ -166,6 +166,12 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API REST modular de FivalHub (Mercados, Finanzas Personales, Portafolios, Macro, IA)",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "PortfolioTransactionTypeEnum": "apps.portfolios.models.PortfolioTransaction.TransactionType",
+        "PersonalTransactionTypeEnum": "apps.personal_finance.models.PersonalTransaction.TransactionType",
+        "InstrumentStatusEnum": "apps.instruments.models.Instrument.Status",
+        "SavingsGoalStatusEnum": "apps.personal_finance.models.SavingsGoal.Status",
+    },
 }
 
 CORS_ALLOW_CREDENTIALS = True

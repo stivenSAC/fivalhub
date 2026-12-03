@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   Sun,
   UserPlus,
+  Wallet,
 } from "lucide-react";
 import { CommandSearch } from "@/components/navigation/command-search";
 import { Button } from "@/components/ui/button";
@@ -87,6 +88,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
   const navSpace = [
     { href: `/${locale}/dashboard`, label: dict.nav.dashboard, icon: LayoutDashboard, exact: false },
     { href: `/${locale}/portfolios`, label: dict.nav.portfolios, icon: Briefcase, exact: false },
+    { href: `/${locale}/finance`, label: dict.nav.finance, icon: Wallet, exact: false },
   ];
 
   const isActive = (href: string, exact: boolean) => {

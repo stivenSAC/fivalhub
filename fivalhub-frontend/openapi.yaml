@@ -737,6 +737,421 @@ paths:
                 items:
                   $ref: '#/components/schemas/Exchange'
           description: ''
+  /api/v1/finance/accounts/:
+    get:
+      operationId: finance_accounts_list
+      summary: Listar cuentas financieras del usuario
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FinancialAccount'
+          description: ''
+    post:
+      operationId: finance_accounts_create
+      summary: Crear cuenta financiera
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinancialAccountCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FinancialAccountCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FinancialAccountCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialAccount'
+          description: ''
+  /api/v1/finance/accounts/{id}/:
+    get:
+      operationId: finance_accounts_retrieve
+      summary: Consultar cuenta financiera por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialAccount'
+          description: ''
+    patch:
+      operationId: finance_accounts_partial_update
+      summary: Actualizar cuenta financiera
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFinancialAccountUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFinancialAccountUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFinancialAccountUpdate'
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialAccount'
+          description: ''
+    delete:
+      operationId: finance_accounts_destroy
+      summary: Desactivar cuenta financiera
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/budgets/:
+    get:
+      operationId: finance_budgets_list
+      summary: Listar presupuestos con progreso calculado
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Budget'
+          description: ''
+    post:
+      operationId: finance_budgets_create
+      summary: Crear presupuesto por categoría y periodo
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BudgetCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BudgetCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+          description: ''
+  /api/v1/finance/budgets/{id}/:
+    delete:
+      operationId: finance_budgets_destroy
+      summary: Eliminar presupuesto
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/categories/:
+    get:
+      operationId: finance_categories_list
+      summary: Listar categorías del sistema y personalizadas del usuario
+      parameters:
+      - in: query
+        name: category_type
+        schema:
+          type: string
+          enum:
+          - EXPENSE
+          - INCOME
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FinanceCategory'
+          description: ''
+    post:
+      operationId: finance_categories_create
+      summary: Crear categoría personalizada de ingresos o gastos
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinanceCategoryCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FinanceCategoryCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FinanceCategoryCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceCategory'
+          description: ''
+  /api/v1/finance/goals/:
+    get:
+      operationId: finance_goals_list
+      summary: Listar metas de ahorro del usuario
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SavingsGoal'
+          description: ''
+    post:
+      operationId: finance_goals_create
+      summary: Crear meta de ahorro
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavingsGoal'
+          description: ''
+  /api/v1/finance/goals/{id}/:
+    patch:
+      operationId: finance_goals_partial_update
+      summary: Actualizar progreso o estado de una meta de ahorro
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSavingsGoalUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSavingsGoalUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSavingsGoalUpdate'
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavingsGoal'
+          description: ''
+    delete:
+      operationId: finance_goals_destroy
+      summary: Eliminar meta de ahorro
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/summary/:
+    get:
+      operationId: finance_summary_retrieve
+      summary: Obtener resumen de flujo de caja y patrimonio neto
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+        description: YYYY-MM-DD
+      - in: query
+        name: start_date
+        schema:
+          type: string
+        description: YYYY-MM-DD
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceSummary'
+          description: ''
+  /api/v1/finance/transactions/:
+    get:
+      operationId: finance_transactions_list
+      summary: Listar movimientos personales (INCOME, EXPENSE, TRANSFER)
+      parameters:
+      - in: query
+        name: transaction_type
+        schema:
+          type: string
+          enum:
+          - EXPENSE
+          - INCOME
+          - TRANSFER
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PersonalTransaction'
+          description: ''
+    post:
+      operationId: finance_transactions_create
+      summary: Registrar movimiento en libro unificado
+      tags:
+      - Personal Finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonalTransactionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PersonalTransactionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PersonalTransactionCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalTransaction'
+          description: ''
+  /api/v1/finance/transactions/{id}/:
+    delete:
+      operationId: finance_transactions_destroy
+      summary: Eliminar movimiento personal
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Personal Finance
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/health/:
     get:
       operationId: health_retrieve
@@ -1235,6 +1650,20 @@ paths:
           description: ''
 components:
   schemas:
+    AccountTypeEnum:
+      enum:
+      - BANK
+      - CASH
+      - CREDIT_CARD
+      - BROKER_CASH
+      - LOAN
+      type: string
+      description: |-
+        * `BANK` - Bank
+        * `CASH` - Cash
+        * `CREDIT_CARD` - Credit Card
+        * `BROKER_CASH` - Broker Cash
+        * `LOAN` - Loan
     AllocationSlice:
       type: object
       properties:
@@ -1315,6 +1744,103 @@ components:
       - break_even_units
       - contribution_margin_per_unit
       - contribution_margin_ratio_percent
+    Budget:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        category_id:
+          type: string
+          format: uuid
+          readOnly: true
+        category_name_es:
+          type: string
+          readOnly: true
+        category_name_en:
+          type: string
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          readOnly: true
+        period:
+          allOf:
+          - $ref: '#/components/schemas/PeriodEnum'
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+          readOnly: true
+        end_date:
+          type: string
+          format: date
+          readOnly: true
+        spent_amount:
+          type: string
+          readOnly: true
+        remaining_amount:
+          type: string
+          readOnly: true
+        usage_percent:
+          type: string
+          readOnly: true
+        is_exceeded:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - category_id
+      - category_name_en
+      - category_name_es
+      - created_at
+      - currency
+      - end_date
+      - id
+      - is_exceeded
+      - period
+      - remaining_amount
+      - spent_amount
+      - start_date
+      - usage_percent
+    BudgetCreate:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          default: USD
+          maxLength: 3
+          minLength: 3
+        period:
+          allOf:
+          - $ref: '#/components/schemas/PeriodEnum'
+          default: MONTHLY
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+      required:
+      - amount
+      - category_id
+      - end_date
+      - start_date
     CalculatorTypeEnum:
       enum:
       - compound-interest
@@ -1347,6 +1873,14 @@ components:
         * `break-even` - Break-Even Analysis
         * `position-size` - Position Size & Risk/Reward
         * `real-return` - Real Return (Fisher)
+    CategoryTypeEnum:
+      enum:
+      - INCOME
+      - EXPENSE
+      type: string
+      description: |-
+        * `INCOME` - Income
+        * `EXPENSE` - Expense
     ComparedInstrument:
       type: object
       properties:
@@ -1824,6 +2358,34 @@ components:
       - market_name
       - mic_code
       - name
+    ExpenseCategoryBreakdown:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        name_es:
+          type: string
+        name_en:
+          type: string
+        color:
+          type: string
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        share_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - amount
+      - category_id
+      - color
+      - name_en
+      - name_es
+      - share_percent
     FXRate:
       type: object
       properties:
@@ -1856,6 +2418,182 @@ components:
       - quote_currency
       - rate
       - timestamp
+    FinanceCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name_es:
+          type: string
+          readOnly: true
+        name_en:
+          type: string
+          readOnly: true
+        category_type:
+          allOf:
+          - $ref: '#/components/schemas/CategoryTypeEnum'
+          readOnly: true
+        icon:
+          type: string
+          readOnly: true
+        color:
+          type: string
+          readOnly: true
+        is_system:
+          type: boolean
+          readOnly: true
+      required:
+      - category_type
+      - color
+      - icon
+      - id
+      - is_system
+      - name_en
+      - name_es
+    FinanceCategoryCreate:
+      type: object
+      properties:
+        name_es:
+          type: string
+          maxLength: 80
+        name_en:
+          type: string
+          maxLength: 80
+        category_type:
+          $ref: '#/components/schemas/CategoryTypeEnum'
+        icon:
+          type: string
+          default: ''
+          maxLength: 40
+        color:
+          type: string
+          default: '#0F766E'
+          maxLength: 16
+      required:
+      - category_type
+      - name_en
+      - name_es
+    FinanceSummary:
+      type: object
+      properties:
+        base_currency:
+          type: string
+        total_assets:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_liabilities:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        period_income:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        period_expense:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_cash_flow:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        savings_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        accounts_count:
+          type: integer
+        active_goals_count:
+          type: integer
+        expense_by_category:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseCategoryBreakdown'
+      required:
+      - accounts_count
+      - active_goals_count
+      - base_currency
+      - expense_by_category
+      - net_cash_flow
+      - net_worth
+      - period_expense
+      - period_income
+      - savings_rate_percent
+      - total_assets
+      - total_liabilities
+    FinancialAccount:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        account_type:
+          allOf:
+          - $ref: '#/components/schemas/AccountTypeEnum'
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        initial_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_balance:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account_type
+      - created_at
+      - currency
+      - current_balance
+      - id
+      - initial_balance
+      - is_active
+      - name
+      - updated_at
+    FinancialAccountCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        account_type:
+          $ref: '#/components/schemas/AccountTypeEnum'
+        currency:
+          type: string
+          default: USD
+          maxLength: 3
+          minLength: 3
+        initial_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - account_type
+      - name
     HealthCheck:
       type: object
       properties:
@@ -2033,7 +2771,7 @@ components:
           type: string
           maxLength: 3
         status:
-          $ref: '#/components/schemas/StatusEnum'
+          $ref: '#/components/schemas/InstrumentStatusEnum'
         metadata: {}
         identifiers:
           type: array
@@ -2140,7 +2878,7 @@ components:
           type: string
           maxLength: 3
         status:
-          $ref: '#/components/schemas/StatusEnum'
+          $ref: '#/components/schemas/InstrumentStatusEnum'
         ticker:
           type: string
           nullable: true
@@ -2156,6 +2894,16 @@ components:
       - name
       - slug
       - ticker
+    InstrumentStatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      - DELISTED
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `INACTIVE` - Inactive
+        * `DELISTED` - Delisted
     InstrumentTypeEnum:
       enum:
       - STOCK
@@ -2541,6 +3289,16 @@ components:
           format: email
       required:
       - email
+    PatchedFinancialAccountUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        initial_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
     PatchedPortfolioUpdate:
       type: object
       properties:
@@ -2557,6 +3315,26 @@ components:
           type: string
           nullable: true
           pattern: ^[-a-zA-Z0-9_]+$
+    PatchedSavingsGoalUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        target_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        target_date:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/SavingsGoalStatusEnum'
     PatchedUserMeUpdate:
       type: object
       properties:
@@ -2606,6 +3384,140 @@ components:
       - date
       - portfolio_return_percent
       - portfolio_value
+    PeriodEnum:
+      enum:
+      - MONTHLY
+      - YEARLY
+      - CUSTOM
+      type: string
+      description: |-
+        * `MONTHLY` - Monthly
+        * `YEARLY` - Yearly
+        * `CUSTOM` - Custom
+    PersonalTransaction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        transaction_type:
+          allOf:
+          - $ref: '#/components/schemas/PersonalTransactionTypeEnum'
+          readOnly: true
+        account_id:
+          type: string
+          format: uuid
+          readOnly: true
+        account_name:
+          type: string
+          readOnly: true
+        destination_account_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        destination_account_name:
+          type: string
+          nullable: true
+          readOnly: true
+        category_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        category_name_es:
+          type: string
+          nullable: true
+          readOnly: true
+        category_name_en:
+          type: string
+          nullable: true
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          readOnly: true
+        exchange_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        description:
+          type: string
+          readOnly: true
+        transaction_date:
+          type: string
+          format: date-time
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account_id
+      - account_name
+      - amount
+      - category_id
+      - category_name_en
+      - category_name_es
+      - created_at
+      - currency
+      - description
+      - destination_account_id
+      - destination_account_name
+      - exchange_rate
+      - id
+      - transaction_date
+      - transaction_type
+    PersonalTransactionCreate:
+      type: object
+      properties:
+        transaction_type:
+          $ref: '#/components/schemas/PersonalTransactionTypeEnum'
+        account_id:
+          type: string
+          format: uuid
+        destination_account_id:
+          type: string
+          format: uuid
+          nullable: true
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        exchange_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+        description:
+          type: string
+          default: ''
+          maxLength: 240
+        transaction_date:
+          type: string
+          format: date-time
+      required:
+      - account_id
+      - amount
+      - transaction_type
+    PersonalTransactionTypeEnum:
+      enum:
+      - INCOME
+      - EXPENSE
+      - TRANSFER
+      type: string
+      description: |-
+        * `INCOME` - Income
+        * `EXPENSE` - Expense
+        * `TRANSFER` - Transfer
     Portfolio:
       type: object
       properties:
@@ -2911,7 +3823,7 @@ components:
           readOnly: true
         transaction_type:
           allOf:
-          - $ref: '#/components/schemas/TransactionTypeEnum'
+          - $ref: '#/components/schemas/PortfolioTransactionTypeEnum'
           readOnly: true
         quantity:
           type: string
@@ -2962,7 +3874,7 @@ components:
       type: object
       properties:
         transaction_type:
-          $ref: '#/components/schemas/TransactionTypeEnum'
+          $ref: '#/components/schemas/PortfolioTransactionTypeEnum'
         instrument_id:
           type: string
           format: uuid
@@ -3004,6 +3916,24 @@ components:
           default: ''
       required:
       - transaction_type
+    PortfolioTransactionTypeEnum:
+      enum:
+      - BUY
+      - SELL
+      - DIVIDEND
+      - DEPOSIT
+      - WITHDRAWAL
+      - FEE
+      - SPLIT_ADJUSTMENT
+      type: string
+      description: |-
+        * `BUY` - Buy
+        * `SELL` - Sell
+        * `DIVIDEND` - Dividend
+        * `DEPOSIT` - Deposit
+        * `WITHDRAWAL` - Withdrawal
+        * `FEE` - Fee
+        * `SPLIT_ADJUSTMENT` - Split Adjustment
     PortfolioTypeEnum:
       enum:
       - VIRTUAL
@@ -3405,6 +4335,89 @@ components:
       - calculator_type
       - input_parameters
       - title
+    SavingsGoal:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        target_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        remaining_amount:
+          type: string
+          readOnly: true
+        progress_percent:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        target_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SavingsGoalStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - currency
+      - current_amount
+      - id
+      - name
+      - progress_percent
+      - remaining_amount
+      - status
+      - target_amount
+      - target_date
+      - updated_at
+    SavingsGoalCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        target_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        currency:
+          type: string
+          default: USD
+          maxLength: 3
+          minLength: 3
+        target_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - name
+      - target_amount
     SavingsGoalRequest:
       type: object
       properties:
@@ -3456,16 +4469,16 @@ components:
       - required_monthly_contribution
       - total_contributions
       - total_interest_earned
-    StatusEnum:
+    SavingsGoalStatusEnum:
       enum:
       - ACTIVE
-      - INACTIVE
-      - DELISTED
+      - COMPLETED
+      - PAUSED
       type: string
       description: |-
         * `ACTIVE` - Active
-        * `INACTIVE` - Inactive
-        * `DELISTED` - Delisted
+        * `COMPLETED` - Completed
+        * `PAUSED` - Paused
     ThemeModeEnum:
       enum:
       - light
@@ -3476,24 +4489,6 @@ components:
         * `light` - Light
         * `dark` - Dark
         * `system` - System
-    TransactionTypeEnum:
-      enum:
-      - BUY
-      - SELL
-      - DIVIDEND
-      - DEPOSIT
-      - WITHDRAWAL
-      - FEE
-      - SPLIT_ADJUSTMENT
-      type: string
-      description: |-
-        * `BUY` - Buy
-        * `SELL` - Sell
-        * `DIVIDEND` - Dividend
-        * `DEPOSIT` - Deposit
-        * `WITHDRAWAL` - Withdrawal
-        * `FEE` - Fee
-        * `SPLIT_ADJUSTMENT` - Split Adjustment
     UserMe:
       type: object
       properties:
