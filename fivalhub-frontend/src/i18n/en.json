@@ -15,6 +15,7 @@
     "calculators": "Calculators",
     "economy": "Economy",
     "news": "News",
+    "calendar": "Calendar",
     "dashboard": "My Space",
     "portfolios": "Portfolios",
     "finance": "Finance",
@@ -462,5 +463,21 @@
     "readOriginal": "Read original source",
     "empty": "No news articles available for the selected filter.",
     "errorGeneric": "Could not load financial news."
+  },
+  "calendar": {
+    "title": "Economic Calendar",
+    "subtitle": "Macroeconomic releases, corporate earnings, and market holidays adapted to your timezone.",
+    "timezoneLabel": "Timezone",
+    "allCategories": "All",
+    "allImportances": "All impact",
+    "colTime": "Local time",
+    "colCountry": "Country",
+    "colEvent": "Event",
+    "colImportance": "Impact",
+    "colPrevious": "Previous",
+    "colConsensus": "Consensus",
+    "colActual": "Actual",
+    "empty": "No events scheduled for the selected filters.",
+    "errorGeneric": "Could not load economic calendar."
   }
 }

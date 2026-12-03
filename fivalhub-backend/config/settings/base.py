@@ -175,6 +175,7 @@ SPECTACULAR_SETTINGS = {
         "EconomicFrequencyEnum": "apps.economic_data.models.EconomicIndicator.Frequency",
         "NewsSourceStatusEnum": "apps.news.models.NewsSource.Status",
         "NewsCategoryEnum": "apps.news.models.NewsArticle.Category",
+        "CalendarCategoryEnum": "apps.calendar.models.EconomicEvent.Category",
     },
 }
 

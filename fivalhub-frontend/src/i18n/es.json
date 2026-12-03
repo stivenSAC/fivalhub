@@ -15,6 +15,7 @@
     "calculators": "Calculadoras",
     "economy": "Economía",
     "news": "Noticias",
+    "calendar": "Calendario",
     "dashboard": "Mi Espacio",
     "portfolios": "Portafolios",
     "finance": "Finanzas",
@@ -462,5 +463,21 @@
     "readOriginal": "Leer fuente original",
     "empty": "No hay noticias disponibles para el filtro seleccionado.",
     "errorGeneric": "No se pudieron cargar las noticias."
+  },
+  "calendar": {
+    "title": "Calendario Económico",
+    "subtitle": "Eventos macroeconómicos, resultados empresariales y festivos bursátiles en tu zona horaria.",
+    "timezoneLabel": "Zona horaria",
+    "allCategories": "Todas",
+    "allImportances": "Toda importancia",
+    "colTime": "Hora local",
+    "colCountry": "País",
+    "colEvent": "Evento",
+    "colImportance": "Impacto",
+    "colPrevious": "Previo",
+    "colConsensus": "Consenso",
+    "colActual": "Actual",
+    "empty": "No hay eventos programados para los filtros seleccionados.",
+    "errorGeneric": "No se pudo cargar el calendario económico."
   }
 }

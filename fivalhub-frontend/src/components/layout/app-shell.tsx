@@ -8,6 +8,7 @@ import {
   Bell,
   Briefcase,
   Calculator,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   GitCompareArrows,
@@ -88,6 +89,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     { href: `/${locale}/calculators`, label: dict.nav.calculators, icon: Calculator, exact: false },
     { href: `/${locale}/economy`, label: dict.nav.economy, icon: Globe, exact: false },
     { href: `/${locale}/news`, label: dict.nav.news, icon: Newspaper, exact: false },
+    { href: `/${locale}/calendar`, label: dict.nav.calendar, icon: CalendarDays, exact: false },
   ];
 
   const navSpace = [

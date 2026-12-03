@@ -434,6 +434,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calendar/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar eventos macro, resultados y festivos bursátiles en zona horaria del usuario */
+        get: operations["calendar_events_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/comparisons/instruments/": {
         parameters: {
             query?: never;
@@ -1215,6 +1232,14 @@ export interface components {
          */
         CalculatorTypeEnum: "compound-interest" | "loan" | "investment-return" | "inflation" | "dividend" | "dca" | "mortgage" | "retirement" | "savings-goal" | "emergency-fund" | "currency-conversion" | "break-even" | "position-size" | "real-return";
         /**
+         * @description * `MACRO` - Macroeconomic
+         *     * `EARNINGS` - Earnings
+         *     * `HOLIDAY` - Market Holiday
+         *     * `CENTRAL_BANK` - Central Bank
+         * @enum {string}
+         */
+        CalendarCategoryEnum: "MACRO" | "EARNINGS" | "HOLIDAY" | "CENTRAL_BANK";
+        /**
          * @description * `INCOME` - Income
          *     * `EXPENSE` - Expense
          * @enum {string}
@@ -1398,6 +1423,25 @@ export interface components {
             cumulative_dividends: string;
             /** Format: decimal */
             portfolio_value: string;
+        };
+        EconomicEvent: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly country_code: string;
+            readonly title: string;
+            readonly category: components["schemas"]["CalendarCategoryEnum"];
+            readonly importance: components["schemas"]["ImportanceEnum"];
+            /** Format: date-time */
+            readonly scheduled_at: string;
+            readonly scheduled_at_local: string;
+            readonly timezone: string;
+            readonly previous_value: string;
+            readonly consensus_value: string;
+            readonly actual_value: string;
+            readonly currency: string;
+            readonly source_name: string;
+            readonly source_code: string;
+            readonly instrument_slug: string | null;
         };
         /**
          * @description * `DAILY` - Daily
@@ -1624,6 +1668,13 @@ export interface components {
          * @enum {string}
          */
         IdentifierTypeEnum: "TICKER" | "ISIN" | "FIGI" | "COINGECKO_ID" | "PROVIDER_SYMBOL";
+        /**
+         * @description * `LOW` - Low
+         *     * `MEDIUM` - Medium
+         *     * `HIGH` - High
+         * @enum {string}
+         */
+        ImportanceEnum: "LOW" | "MEDIUM" | "HIGH";
         InflationRequest: {
             /** Format: decimal */
             amount: string;
@@ -3298,6 +3349,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SavingsGoalResponse"];
+                };
+            };
+        };
+    };
+    calendar_events_list: {
+        parameters: {
+            query?: {
+                category?: "CENTRAL_BANK" | "EARNINGS" | "HOLIDAY" | "MACRO";
+                country_code?: string;
+                /** @description YYYY-MM-DD */
+                end_date?: string;
+                importance?: "HIGH" | "LOW" | "MEDIUM";
+                /** @description YYYY-MM-DD */
+                start_date?: string;
+                /** @description Zona horaria IANA (ej. America/Bogota, Europe/Madrid, UTC) */
+                tz?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EconomicEvent"][];
                 };
             };
         };
