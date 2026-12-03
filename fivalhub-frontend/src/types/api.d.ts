@@ -4,6 +4,43 @@
  */
 
 export interface paths {
+    "/api/v1/alerts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar alertas de precio y variación del usuario */
+        get: operations["alerts_list"];
+        put?: never;
+        /** Crear alerta de precio o variación porcentual */
+        post: operations["alerts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar una alerta por ID */
+        get: operations["alerts_retrieve"];
+        put?: never;
+        post?: never;
+        /** Eliminar alerta por ID */
+        delete: operations["alerts_destroy"];
+        options?: never;
+        head?: never;
+        /** Actualizar umbral, estado o frecuencia de una alerta */
+        patch: operations["alerts_partial_update"];
+        trace?: never;
+    };
     "/api/v1/auth/login/": {
         parameters: {
             query?: never;
@@ -431,6 +468,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/favorites/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar favoritos del usuario autenticado */
+        get: operations["favorites_list"];
+        put?: never;
+        /** Agregar un recurso a favoritos (idempotente) */
+        post: operations["favorites_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/favorites/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Eliminar un favorito por ID */
+        delete: operations["favorites_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/finance/accounts/": {
         parameters: {
             query?: never;
@@ -744,6 +816,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar notificaciones del usuario autenticado */
+        get: operations["notifications_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Marcar notificación como leída o no leída */
+        patch: operations["notifications_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/notifications/mark-all-read/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marcar todas las notificaciones del usuario como leídas */
+        post: operations["notifications_mark_all_read_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/portfolios/": {
         parameters: {
             query?: never;
@@ -881,6 +1004,37 @@ export interface components {
          * @enum {string}
          */
         AccountTypeEnum: "BANK" | "CASH" | "CREDIT_CARD" | "BROKER_CASH" | "LOAN";
+        Alert: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly instrument_id: string;
+            readonly instrument_slug: string;
+            readonly instrument_name: string;
+            readonly condition_type: components["schemas"]["ConditionTypeEnum"];
+            /** Format: decimal */
+            threshold: string;
+            readonly currency: string;
+            readonly is_active: boolean;
+            readonly frequency: components["schemas"]["FrequencyEnum"];
+            /** Format: date-time */
+            readonly last_triggered_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        AlertCreate: {
+            /** Format: uuid */
+            instrument_id?: string | null;
+            instrument_slug?: string | null;
+            condition_type: components["schemas"]["ConditionTypeEnum"];
+            /** Format: decimal */
+            threshold: string;
+            currency?: string | null;
+            /** @default ONCE */
+            frequency: components["schemas"]["FrequencyEnum"];
+        };
         AllocationSlice: {
             label: string;
             key: string;
@@ -1029,6 +1183,14 @@ export interface components {
          * @enum {integer}
          */
         CompoundingPerYearEnum: 1 | 2 | 4 | 12 | 365;
+        /**
+         * @description * `PRICE_ABOVE` - Price Above
+         *     * `PRICE_BELOW` - Price Below
+         *     * `CHANGE_PERCENT_UP` - Change % Up
+         *     * `CHANGE_PERCENT_DOWN` - Change % Down
+         * @enum {string}
+         */
+        ConditionTypeEnum: "PRICE_ABOVE" | "PRICE_BELOW" | "CHANGE_PERCENT_UP" | "CHANGE_PERCENT_DOWN";
         CurrencyConversionRequest: {
             /** Format: decimal */
             amount: string;
@@ -1208,6 +1370,20 @@ export interface components {
             is_eod?: boolean;
             readonly provider_code: string;
         };
+        Favorite: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly object_type: components["schemas"]["ObjectTypeEnum"];
+            /** Format: uuid */
+            readonly object_id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        FavoriteCreate: {
+            object_type: components["schemas"]["ObjectTypeEnum"];
+            /** Format: uuid */
+            object_id: string;
+        };
         FinanceCategory: {
             /** Format: uuid */
             readonly id: string;
@@ -1273,6 +1449,13 @@ export interface components {
              */
             initial_balance: string;
         };
+        /**
+         * @description * `ONCE` - Once
+         *     * `DAILY` - Daily
+         *     * `ALWAYS` - Always
+         * @enum {string}
+         */
+        FrequencyEnum: "ONCE" | "DAILY" | "ALWAYS";
         HealthCheck: {
             status: string;
             database: string;
@@ -1464,6 +1647,9 @@ export interface components {
             email: string;
             password: string;
         };
+        MarkAllReadResponse: {
+            updated_count: number;
+        };
         Market: {
             /** Format: uuid */
             readonly id: string;
@@ -1540,6 +1726,34 @@ export interface components {
             /** Format: decimal */
             normalized_value: string;
         };
+        Notification: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly notification_type: components["schemas"]["NotificationTypeEnum"];
+            readonly title: string;
+            readonly message: string;
+            readonly metadata: unknown;
+            /** Format: date-time */
+            readonly read_at: string | null;
+            readonly is_read: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `ALERT_TRIGGERED` - Alert Triggered
+         *     * `PORTFOLIO` - Portfolio
+         *     * `FINANCE` - Personal Finance
+         *     * `SYSTEM` - System
+         * @enum {string}
+         */
+        NotificationTypeEnum: "ALERT_TRIGGERED" | "PORTFOLIO" | "FINANCE" | "SYSTEM";
+        /**
+         * @description * `INSTRUMENT` - Instrument
+         *     * `NEWS` - News
+         *     * `INDICATOR` - Indicator
+         * @enum {string}
+         */
+        ObjectTypeEnum: "INSTRUMENT" | "NEWS" | "INDICATOR";
         OverviewInstrument: {
             /** Format: uuid */
             id: string;
@@ -1558,10 +1772,19 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        PatchedAlertUpdate: {
+            /** Format: decimal */
+            threshold?: string;
+            is_active?: boolean;
+            frequency?: components["schemas"]["FrequencyEnum"];
+        };
         PatchedFinancialAccountUpdate: {
             name?: string;
             /** Format: decimal */
             initial_balance?: string;
+        };
+        PatchedNotificationUpdate: {
+            is_read?: boolean;
         };
         PatchedPortfolioUpdate: {
             name?: string;
@@ -2130,6 +2353,120 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    alerts_list: {
+        parameters: {
+            query?: {
+                is_active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"][];
+                };
+            };
+        };
+    };
+    alerts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlertCreate"];
+                "multipart/form-data": components["schemas"]["AlertCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"];
+                };
+            };
+        };
+    };
+    alerts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"];
+                };
+            };
+        };
+    };
+    alerts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    alerts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAlertUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAlertUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedAlertUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alert"];
+                };
+            };
+        };
+    };
     auth_login_create: {
         parameters: {
             query?: never;
@@ -2826,6 +3163,80 @@ export interface operations {
             };
         };
     };
+    favorites_list: {
+        parameters: {
+            query?: {
+                object_type?: "INDICATOR" | "INSTRUMENT" | "NEWS";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Favorite"][];
+                };
+            };
+        };
+    };
+    favorites_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["FavoriteCreate"];
+                "multipart/form-data": components["schemas"]["FavoriteCreate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Favorite"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Favorite"];
+                };
+            };
+        };
+    };
+    favorites_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     finance_accounts_list: {
         parameters: {
             query?: never;
@@ -3398,6 +3809,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketOverview"];
+                };
+            };
+        };
+    };
+    notifications_list: {
+        parameters: {
+            query?: {
+                /** @description Si es true, retorna solo notificaciones no leídas */
+                unread?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"][];
+                };
+            };
+        };
+    };
+    notifications_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotificationUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedNotificationUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedNotificationUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    notifications_mark_all_read_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarkAllReadResponse"];
                 };
             };
         };

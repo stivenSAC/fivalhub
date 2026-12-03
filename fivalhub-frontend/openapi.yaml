@@ -5,6 +5,125 @@ info:
   description: API REST modular de FivalHub (Mercados, Finanzas Personales, Portafolios,
     Macro, IA)
 paths:
+  /api/v1/alerts/:
+    get:
+      operationId: alerts_list
+      summary: Listar alertas de precio y variación del usuario
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      tags:
+      - Alerts
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Alert'
+          description: ''
+    post:
+      operationId: alerts_create
+      summary: Crear alerta de precio o variación porcentual
+      tags:
+      - Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AlertCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AlertCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+  /api/v1/alerts/{id}/:
+    get:
+      operationId: alerts_retrieve
+      summary: Consultar una alerta por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Alerts
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+    patch:
+      operationId: alerts_partial_update
+      summary: Actualizar umbral, estado o frecuencia de una alerta
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertUpdate'
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+    delete:
+      operationId: alerts_destroy
+      summary: Eliminar alerta por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Alerts
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/auth/login/:
     post:
       operationId: auth_login_create
@@ -737,6 +856,82 @@ paths:
                 items:
                   $ref: '#/components/schemas/Exchange'
           description: ''
+  /api/v1/favorites/:
+    get:
+      operationId: favorites_list
+      summary: Listar favoritos del usuario autenticado
+      parameters:
+      - in: query
+        name: object_type
+        schema:
+          type: string
+          enum:
+          - INDICATOR
+          - INSTRUMENT
+          - NEWS
+      tags:
+      - Favorites
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Favorite'
+          description: ''
+    post:
+      operationId: favorites_create
+      summary: Agregar un recurso a favoritos (idempotente)
+      tags:
+      - Favorites
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FavoriteCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FavoriteCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FavoriteCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Favorite'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Favorite'
+          description: ''
+  /api/v1/favorites/{id}/:
+    delete:
+      operationId: favorites_destroy
+      summary: Eliminar un favorito por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Favorites
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/finance/accounts/:
     get:
       operationId: finance_accounts_list
@@ -1360,6 +1555,77 @@ paths:
               schema:
                 $ref: '#/components/schemas/MarketOverview'
           description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      summary: Listar notificaciones del usuario autenticado
+      parameters:
+      - in: query
+        name: unread
+        schema:
+          type: boolean
+        description: Si es true, retorna solo notificaciones no leídas
+      tags:
+      - Notifications
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/{id}/:
+    patch:
+      operationId: notifications_partial_update
+      summary: Marcar notificación como leída o no leída
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNotificationUpdate'
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/mark-all-read/:
+    post:
+      operationId: notifications_mark_all_read_create
+      summary: Marcar todas las notificaciones del usuario como leídas
+      tags:
+      - Notifications
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkAllReadResponse'
+          description: ''
   /api/v1/portfolios/:
     get:
       operationId: portfolios_list
@@ -1664,6 +1930,96 @@ components:
         * `CREDIT_CARD` - Credit Card
         * `BROKER_CASH` - Broker Cash
         * `LOAN` - Loan
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        instrument_id:
+          type: string
+          format: uuid
+          readOnly: true
+        instrument_slug:
+          type: string
+          readOnly: true
+        instrument_name:
+          type: string
+          readOnly: true
+        condition_type:
+          allOf:
+          - $ref: '#/components/schemas/ConditionTypeEnum'
+          readOnly: true
+        threshold:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        currency:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        frequency:
+          allOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          readOnly: true
+        last_triggered_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - condition_type
+      - created_at
+      - currency
+      - frequency
+      - id
+      - instrument_id
+      - instrument_name
+      - instrument_slug
+      - is_active
+      - last_triggered_at
+      - threshold
+      - updated_at
+    AlertCreate:
+      type: object
+      properties:
+        instrument_id:
+          type: string
+          format: uuid
+          nullable: true
+        instrument_slug:
+          type: string
+          nullable: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        threshold:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        currency:
+          type: string
+          nullable: true
+          maxLength: 3
+          minLength: 3
+        frequency:
+          allOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          default: ONCE
+      required:
+      - condition_type
+      - threshold
     AllocationSlice:
       type: object
       properties:
@@ -2013,6 +2369,18 @@ components:
         * `4` - 4
         * `12` - 12
         * `365` - 365
+    ConditionTypeEnum:
+      enum:
+      - PRICE_ABOVE
+      - PRICE_BELOW
+      - CHANGE_PERCENT_UP
+      - CHANGE_PERCENT_DOWN
+      type: string
+      description: |-
+        * `PRICE_ABOVE` - Price Above
+        * `PRICE_BELOW` - Price Below
+        * `CHANGE_PERCENT_UP` - Change % Up
+        * `CHANGE_PERCENT_DOWN` - Change % Down
     CurrencyConversionRequest:
       type: object
       properties:
@@ -2418,6 +2786,41 @@ components:
       - quote_currency
       - rate
       - timestamp
+    Favorite:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        object_type:
+          allOf:
+          - $ref: '#/components/schemas/ObjectTypeEnum'
+          readOnly: true
+        object_id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - object_id
+      - object_type
+    FavoriteCreate:
+      type: object
+      properties:
+        object_type:
+          $ref: '#/components/schemas/ObjectTypeEnum'
+        object_id:
+          type: string
+          format: uuid
+      required:
+      - object_id
+      - object_type
     FinanceCategory:
       type: object
       properties:
@@ -2594,6 +2997,16 @@ components:
       required:
       - account_type
       - name
+    FrequencyEnum:
+      enum:
+      - ONCE
+      - DAILY
+      - ALWAYS
+      type: string
+      description: |-
+        * `ONCE` - Once
+        * `DAILY` - Daily
+        * `ALWAYS` - Always
     HealthCheck:
       type: object
       properties:
@@ -3069,6 +3482,13 @@ components:
       required:
       - email
       - password
+    MarkAllReadResponse:
+      type: object
+      properties:
+        updated_count:
+          type: integer
+      required:
+      - updated_count
     Market:
       type: object
       properties:
@@ -3240,6 +3660,68 @@ components:
       - close
       - normalized_value
       - timestamp
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        notification_type:
+          allOf:
+          - $ref: '#/components/schemas/NotificationTypeEnum'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        metadata:
+          readOnly: true
+        read_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        is_read:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - is_read
+      - message
+      - metadata
+      - notification_type
+      - read_at
+      - title
+    NotificationTypeEnum:
+      enum:
+      - ALERT_TRIGGERED
+      - PORTFOLIO
+      - FINANCE
+      - SYSTEM
+      type: string
+      description: |-
+        * `ALERT_TRIGGERED` - Alert Triggered
+        * `PORTFOLIO` - Portfolio
+        * `FINANCE` - Personal Finance
+        * `SYSTEM` - System
+    ObjectTypeEnum:
+      enum:
+      - INSTRUMENT
+      - NEWS
+      - INDICATOR
+      type: string
+      description: |-
+        * `INSTRUMENT` - Instrument
+        * `NEWS` - News
+        * `INDICATOR` - Indicator
     OverviewInstrument:
       type: object
       properties:
@@ -3289,6 +3771,17 @@ components:
           format: email
       required:
       - email
+    PatchedAlertUpdate:
+      type: object
+      properties:
+        threshold:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        is_active:
+          type: boolean
+        frequency:
+          $ref: '#/components/schemas/FrequencyEnum'
     PatchedFinancialAccountUpdate:
       type: object
       properties:
@@ -3299,6 +3792,11 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+    PatchedNotificationUpdate:
+      type: object
+      properties:
+        is_read:
+          type: boolean
     PatchedPortfolioUpdate:
       type: object
       properties:
