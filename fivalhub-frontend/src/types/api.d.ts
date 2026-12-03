@@ -566,6 +566,112 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/portfolios/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar portafolios del usuario autenticado (Virtual o Personal) */
+        get: operations["portfolios_list"];
+        put?: never;
+        /** Crear un portafolio virtual o personal */
+        post: operations["portfolios_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolios/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar detalle de un portafolio */
+        get: operations["portfolios_retrieve"];
+        put?: never;
+        post?: never;
+        /** Eliminar lógicamente un portafolio */
+        delete: operations["portfolios_destroy"];
+        options?: never;
+        head?: never;
+        /** Actualizar metadatos o benchmark de un portafolio */
+        patch: operations["portfolios_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/portfolios/{id}/allocation/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar distribución del portafolio por activo, tipo y moneda */
+        get: operations["portfolios_allocation_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolios/{id}/performance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar rendimiento realizado/no realizado y comparativa con benchmark */
+        get: operations["portfolios_performance_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolios/{id}/positions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar posiciones valoradas y costo promedio del portafolio */
+        get: operations["portfolios_positions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolios/{id}/transactions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar transacciones de un portafolio */
+        get: operations["portfolios_transactions_list"];
+        put?: never;
+        /** Registrar operación en el portafolio y actualizar posiciones atómicamente */
+        post: operations["portfolios_transactions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/": {
         parameters: {
             query?: never;
@@ -588,6 +694,14 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AllocationSlice: {
+            label: string;
+            key: string;
+            /** Format: decimal */
+            value: string;
+            /** Format: decimal */
+            weight_percent: string;
+        };
         AuthErrorDetail: {
             code: string;
             message: string;
@@ -1132,6 +1246,13 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        PatchedPortfolioUpdate: {
+            name?: string;
+            description?: string;
+            /** Format: uuid */
+            benchmark_instrument_id?: string | null;
+            benchmark_instrument_slug?: string | null;
+        };
         PatchedUserMeUpdate: {
             bio?: string;
             country?: string;
@@ -1141,6 +1262,178 @@ export interface components {
             theme_mode?: components["schemas"]["ThemeModeEnum"];
             display_density?: components["schemas"]["DisplayDensityEnum"];
         };
+        PerformancePoint: {
+            date: string;
+            /** Format: decimal */
+            portfolio_value: string;
+            /** Format: decimal */
+            portfolio_return_percent: string;
+            /** Format: decimal */
+            benchmark_value: string | null;
+            /** Format: decimal */
+            benchmark_return_percent: string | null;
+        };
+        Portfolio: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly portfolio_type: components["schemas"]["PortfolioTypeEnum"];
+            readonly base_currency: string;
+            /** Format: decimal */
+            initial_cash: string;
+            readonly description: string;
+            /** Format: uuid */
+            readonly benchmark_instrument_id: string | null;
+            readonly benchmark_instrument_slug: string | null;
+            readonly benchmark_instrument_name: string | null;
+            readonly is_active: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        PortfolioAllocation: {
+            /** Format: uuid */
+            portfolio_id: string;
+            base_currency: string;
+            /** Format: decimal */
+            total_value: string;
+            by_asset: components["schemas"]["AllocationSlice"][];
+            by_type: components["schemas"]["AllocationSlice"][];
+            by_currency: components["schemas"]["AllocationSlice"][];
+        };
+        PortfolioCreate: {
+            name: string;
+            portfolio_type: components["schemas"]["PortfolioTypeEnum"];
+            /** @default USD */
+            base_currency: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            initial_cash: string;
+            /** @default  */
+            description: string;
+            /** Format: uuid */
+            benchmark_instrument_id?: string | null;
+            benchmark_instrument_slug?: string | null;
+        };
+        PortfolioPerformance: {
+            /** Format: uuid */
+            portfolio_id: string;
+            portfolio_type: string;
+            base_currency: string;
+            /** Format: decimal */
+            cash_balance: string;
+            /** Format: decimal */
+            invested_amount: string;
+            /** Format: decimal */
+            holdings_market_value: string;
+            /** Format: decimal */
+            total_value: string;
+            /** Format: decimal */
+            unrealized_pnl: string;
+            /** Format: decimal */
+            realized_pnl: string;
+            /** Format: decimal */
+            total_pnl: string;
+            /** Format: decimal */
+            total_return_percent: string;
+            benchmark_slug: string | null;
+            benchmark_name: string | null;
+            series: components["schemas"]["PerformancePoint"][];
+        };
+        PortfolioPosition: {
+            /** Format: uuid */
+            instrument_id: string;
+            instrument_slug: string;
+            instrument_name: string;
+            instrument_type: string;
+            ticker: string;
+            instrument_currency: string;
+            /** Format: decimal */
+            quantity: string;
+            /** Format: decimal */
+            average_cost: string;
+            /** Format: decimal */
+            invested_amount: string;
+            /** Format: decimal */
+            realized_pnl: string;
+            /** Format: decimal */
+            current_price: string | null;
+            /** Format: decimal */
+            fx_rate_to_base: string | null;
+            /** Format: decimal */
+            market_price_base: string | null;
+            /** Format: decimal */
+            market_value: string | null;
+            /** Format: decimal */
+            unrealized_pnl: string | null;
+            /** Format: decimal */
+            unrealized_pnl_percent: string | null;
+            data_status: string | null;
+            /** Format: date-time */
+            price_timestamp: string | null;
+        };
+        PortfolioTransaction: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly portfolio_id: string;
+            /** Format: uuid */
+            readonly instrument_id: string | null;
+            readonly instrument_slug: string | null;
+            readonly instrument_name: string | null;
+            readonly transaction_type: components["schemas"]["TransactionTypeEnum"];
+            /** Format: decimal */
+            quantity: string;
+            /** Format: decimal */
+            unit_price: string;
+            readonly currency: string;
+            /** Format: decimal */
+            commission: string;
+            /** Format: decimal */
+            exchange_rate_to_base: string;
+            /** Format: date-time */
+            readonly transaction_date: string;
+            readonly notes: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        PortfolioTransactionCreate: {
+            transaction_type: components["schemas"]["TransactionTypeEnum"];
+            /** Format: uuid */
+            instrument_id?: string | null;
+            instrument_slug?: string | null;
+            /**
+             * Format: decimal
+             * @default 0.00000000
+             */
+            quantity: string;
+            /**
+             * Format: decimal
+             * @default 0.00000000
+             */
+            unit_price: string;
+            currency?: string | null;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            commission: string;
+            /** Format: decimal */
+            exchange_rate_to_base?: string | null;
+            /** Format: date-time */
+            transaction_date?: string;
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `VIRTUAL` - Virtual
+         *     * `PERSONAL` - Personal
+         * @enum {string}
+         */
+        PortfolioTypeEnum: "VIRTUAL" | "PERSONAL";
         PositionSizeRequest: {
             /** Format: decimal */
             account_balance: string;
@@ -1363,6 +1656,17 @@ export interface components {
          * @enum {string}
          */
         ThemeModeEnum: "light" | "dark" | "system";
+        /**
+         * @description * `BUY` - Buy
+         *     * `SELL` - Sell
+         *     * `DIVIDEND` - Dividend
+         *     * `DEPOSIT` - Deposit
+         *     * `WITHDRAWAL` - Withdrawal
+         *     * `FEE` - Fee
+         *     * `SPLIT_ADJUSTMENT` - Split Adjustment
+         * @enum {string}
+         */
+        TransactionTypeEnum: "BUY" | "SELL" | "DIVIDEND" | "DEPOSIT" | "WITHDRAWAL" | "FEE" | "SPLIT_ADJUSTMENT";
         UserMe: {
             /** Format: uuid */
             readonly id: string;
@@ -2275,6 +2579,232 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketOverview"];
+                };
+            };
+        };
+    };
+    portfolios_list: {
+        parameters: {
+            query?: {
+                /** @description Filtrar estrictamente por VIRTUAL o PERSONAL */
+                portfolio_type?: "PERSONAL" | "VIRTUAL";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portfolio"][];
+                };
+            };
+        };
+    };
+    portfolios_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortfolioCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PortfolioCreate"];
+                "multipart/form-data": components["schemas"]["PortfolioCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portfolio"];
+                };
+            };
+        };
+    };
+    portfolios_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portfolio"];
+                };
+            };
+        };
+    };
+    portfolios_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    portfolios_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPortfolioUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPortfolioUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedPortfolioUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portfolio"];
+                };
+            };
+        };
+    };
+    portfolios_allocation_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioAllocation"];
+                };
+            };
+        };
+    };
+    portfolios_performance_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioPerformance"];
+                };
+            };
+        };
+    };
+    portfolios_positions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioPosition"][];
+                };
+            };
+        };
+    };
+    portfolios_transactions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioTransaction"][];
+                };
+            };
+        };
+    };
+    portfolios_transactions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortfolioTransactionCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PortfolioTransactionCreate"];
+                "multipart/form-data": components["schemas"]["PortfolioTransactionCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioTransaction"];
                 };
             };
         };

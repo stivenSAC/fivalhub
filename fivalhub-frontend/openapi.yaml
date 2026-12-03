@@ -945,6 +945,254 @@ paths:
               schema:
                 $ref: '#/components/schemas/MarketOverview'
           description: ''
+  /api/v1/portfolios/:
+    get:
+      operationId: portfolios_list
+      summary: Listar portafolios del usuario autenticado (Virtual o Personal)
+      parameters:
+      - in: query
+        name: portfolio_type
+        schema:
+          type: string
+          enum:
+          - PERSONAL
+          - VIRTUAL
+        description: Filtrar estrictamente por VIRTUAL o PERSONAL
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Portfolio'
+          description: ''
+    post:
+      operationId: portfolios_create
+      summary: Crear un portafolio virtual o personal
+      tags:
+      - Portfolios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PortfolioCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PortfolioCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PortfolioCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+          description: ''
+  /api/v1/portfolios/{id}/:
+    get:
+      operationId: portfolios_retrieve
+      summary: Consultar detalle de un portafolio
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+          description: ''
+    patch:
+      operationId: portfolios_partial_update
+      summary: Actualizar metadatos o benchmark de un portafolio
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioUpdate'
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+          description: ''
+    delete:
+      operationId: portfolios_destroy
+      summary: Eliminar lógicamente un portafolio
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/portfolios/{id}/allocation/:
+    get:
+      operationId: portfolios_allocation_retrieve
+      summary: Consultar distribución del portafolio por activo, tipo y moneda
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioAllocation'
+          description: ''
+  /api/v1/portfolios/{id}/performance/:
+    get:
+      operationId: portfolios_performance_retrieve
+      summary: Consultar rendimiento realizado/no realizado y comparativa con benchmark
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioPerformance'
+          description: ''
+  /api/v1/portfolios/{id}/positions/:
+    get:
+      operationId: portfolios_positions_list
+      summary: Consultar posiciones valoradas y costo promedio del portafolio
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PortfolioPosition'
+          description: ''
+  /api/v1/portfolios/{id}/transactions/:
+    get:
+      operationId: portfolios_transactions_list
+      summary: Listar transacciones de un portafolio
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PortfolioTransaction'
+          description: ''
+    post:
+      operationId: portfolios_transactions_create
+      summary: Registrar operación en el portafolio y actualizar posiciones atómicamente
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Portfolios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PortfolioTransactionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PortfolioTransactionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PortfolioTransactionCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioTransaction'
+          description: ''
   /api/v1/users/me/:
     get:
       operationId: users_me_retrieve
@@ -987,6 +1235,26 @@ paths:
           description: ''
 components:
   schemas:
+    AllocationSlice:
+      type: object
+      properties:
+        label:
+          type: string
+        key:
+          type: string
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        weight_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - key
+      - label
+      - value
+      - weight_percent
     AuthErrorDetail:
       type: object
       properties:
@@ -2273,6 +2541,22 @@ components:
           format: email
       required:
       - email
+    PatchedPortfolioUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+        benchmark_instrument_id:
+          type: string
+          format: uuid
+          nullable: true
+        benchmark_instrument_slug:
+          type: string
+          nullable: true
+          pattern: ^[-a-zA-Z0-9_]+$
     PatchedUserMeUpdate:
       type: object
       properties:
@@ -2293,6 +2577,441 @@ components:
           $ref: '#/components/schemas/ThemeModeEnum'
         display_density:
           $ref: '#/components/schemas/DisplayDensityEnum'
+    PerformancePoint:
+      type: object
+      properties:
+        date:
+          type: string
+        portfolio_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        portfolio_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        benchmark_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        benchmark_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+      required:
+      - benchmark_return_percent
+      - benchmark_value
+      - date
+      - portfolio_return_percent
+      - portfolio_value
+    Portfolio:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        portfolio_type:
+          allOf:
+          - $ref: '#/components/schemas/PortfolioTypeEnum'
+          readOnly: true
+        base_currency:
+          type: string
+          readOnly: true
+        initial_cash:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        description:
+          type: string
+          readOnly: true
+        benchmark_instrument_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        benchmark_instrument_slug:
+          type: string
+          nullable: true
+          readOnly: true
+        benchmark_instrument_name:
+          type: string
+          nullable: true
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - base_currency
+      - benchmark_instrument_id
+      - benchmark_instrument_name
+      - benchmark_instrument_slug
+      - created_at
+      - description
+      - id
+      - initial_cash
+      - is_active
+      - name
+      - portfolio_type
+      - updated_at
+    PortfolioAllocation:
+      type: object
+      properties:
+        portfolio_id:
+          type: string
+          format: uuid
+        base_currency:
+          type: string
+        total_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        by_asset:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllocationSlice'
+        by_type:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllocationSlice'
+        by_currency:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllocationSlice'
+      required:
+      - base_currency
+      - by_asset
+      - by_currency
+      - by_type
+      - portfolio_id
+      - total_value
+    PortfolioCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        portfolio_type:
+          $ref: '#/components/schemas/PortfolioTypeEnum'
+        base_currency:
+          type: string
+          default: USD
+          maxLength: 3
+          minLength: 3
+        initial_cash:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        description:
+          type: string
+          default: ''
+        benchmark_instrument_id:
+          type: string
+          format: uuid
+          nullable: true
+        benchmark_instrument_slug:
+          type: string
+          nullable: true
+          pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - name
+      - portfolio_type
+    PortfolioPerformance:
+      type: object
+      properties:
+        portfolio_id:
+          type: string
+          format: uuid
+        portfolio_type:
+          type: string
+        base_currency:
+          type: string
+        cash_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        invested_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        holdings_market_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        unrealized_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        realized_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        benchmark_slug:
+          type: string
+          nullable: true
+        benchmark_name:
+          type: string
+          nullable: true
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/PerformancePoint'
+      required:
+      - base_currency
+      - benchmark_name
+      - benchmark_slug
+      - cash_balance
+      - holdings_market_value
+      - invested_amount
+      - portfolio_id
+      - portfolio_type
+      - realized_pnl
+      - series
+      - total_pnl
+      - total_return_percent
+      - total_value
+      - unrealized_pnl
+    PortfolioPosition:
+      type: object
+      properties:
+        instrument_id:
+          type: string
+          format: uuid
+        instrument_slug:
+          type: string
+        instrument_name:
+          type: string
+        instrument_type:
+          type: string
+        ticker:
+          type: string
+        instrument_currency:
+          type: string
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        average_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        invested_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        realized_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+          nullable: true
+        fx_rate_to_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+          nullable: true
+        market_price_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+          nullable: true
+        market_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        unrealized_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        unrealized_pnl_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+        data_status:
+          type: string
+          nullable: true
+        price_timestamp:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - average_cost
+      - current_price
+      - data_status
+      - fx_rate_to_base
+      - instrument_currency
+      - instrument_id
+      - instrument_name
+      - instrument_slug
+      - instrument_type
+      - invested_amount
+      - market_price_base
+      - market_value
+      - price_timestamp
+      - quantity
+      - realized_pnl
+      - ticker
+      - unrealized_pnl
+      - unrealized_pnl_percent
+    PortfolioTransaction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        portfolio_id:
+          type: string
+          format: uuid
+          readOnly: true
+        instrument_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        instrument_slug:
+          type: string
+          nullable: true
+          readOnly: true
+        instrument_name:
+          type: string
+          nullable: true
+          readOnly: true
+        transaction_type:
+          allOf:
+          - $ref: '#/components/schemas/TransactionTypeEnum'
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        currency:
+          type: string
+          readOnly: true
+        commission:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        exchange_rate_to_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        transaction_date:
+          type: string
+          format: date-time
+          readOnly: true
+        notes:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - commission
+      - created_at
+      - currency
+      - exchange_rate_to_base
+      - id
+      - instrument_id
+      - instrument_name
+      - instrument_slug
+      - notes
+      - portfolio_id
+      - quantity
+      - transaction_date
+      - transaction_type
+      - unit_price
+    PortfolioTransactionCreate:
+      type: object
+      properties:
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        instrument_id:
+          type: string
+          format: uuid
+          nullable: true
+        instrument_slug:
+          type: string
+          nullable: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+          default: '0.00000000'
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          default: '0.00000000'
+        currency:
+          type: string
+          nullable: true
+          maxLength: 3
+          minLength: 3
+        commission:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        exchange_rate_to_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+        transaction_date:
+          type: string
+          format: date-time
+        notes:
+          type: string
+          default: ''
+      required:
+      - transaction_type
+    PortfolioTypeEnum:
+      enum:
+      - VIRTUAL
+      - PERSONAL
+      type: string
+      description: |-
+        * `VIRTUAL` - Virtual
+        * `PERSONAL` - Personal
     PositionSizeRequest:
       type: object
       properties:
@@ -2757,6 +3476,24 @@ components:
         * `light` - Light
         * `dark` - Dark
         * `system` - System
+    TransactionTypeEnum:
+      enum:
+      - BUY
+      - SELL
+      - DIVIDEND
+      - DEPOSIT
+      - WITHDRAWAL
+      - FEE
+      - SPLIT_ADJUSTMENT
+      type: string
+      description: |-
+        * `BUY` - Buy
+        * `SELL` - Sell
+        * `DIVIDEND` - Dividend
+        * `DEPOSIT` - Deposit
+        * `WITHDRAWAL` - Withdrawal
+        * `FEE` - Fee
+        * `SPLIT_ADJUSTMENT` - Split Adjustment
     UserMe:
       type: object
       properties:

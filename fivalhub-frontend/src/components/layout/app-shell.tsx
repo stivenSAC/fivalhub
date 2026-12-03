@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
+  Briefcase,
   Calculator,
   ChevronLeft,
   ChevronRight,
@@ -85,6 +86,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
 
   const navSpace = [
     { href: `/${locale}/dashboard`, label: dict.nav.dashboard, icon: LayoutDashboard, exact: false },
+    { href: `/${locale}/portfolios`, label: dict.nav.portfolios, icon: Briefcase, exact: false },
   ];
 
   const isActive = (href: string, exact: boolean) => {
