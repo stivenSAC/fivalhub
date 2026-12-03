@@ -14,6 +14,7 @@ import {
   ChevronRight,
   GitCompareArrows,
   Globe,
+  GraduationCap,
   Home,
   LayoutDashboard,
   LogIn,
@@ -92,6 +93,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     { href: `/${locale}/news`, label: dict.nav.news, icon: Newspaper, exact: false },
     { href: `/${locale}/calendar`, label: dict.nav.calendar, icon: CalendarDays, exact: false },
     { href: `/${locale}/brokers`, label: dict.nav.brokers, icon: Building2, exact: false },
+    { href: `/${locale}/academy`, label: dict.nav.academy, icon: GraduationCap, exact: false },
   ];
 
   const navSpace = [

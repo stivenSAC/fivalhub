@@ -5,6 +5,142 @@ info:
   description: API REST modular de FivalHub (Mercados, Finanzas Personales, Portafolios,
     Macro, IA)
 paths:
+  /api/v1/academy/courses/:
+    get:
+      operationId: academy_courses_list
+      summary: Listar cursos publicados de la Academia Financiera
+      parameters:
+      - in: query
+        name: level
+        schema:
+          type: string
+          enum:
+          - ADVANCED
+          - BEGINNER
+          - INTERMEDIATE
+      tags:
+      - Academy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseList'
+          description: ''
+  /api/v1/academy/courses/{slug}/:
+    get:
+      operationId: academy_courses_retrieve
+      summary: Consultar curso y sus lecciones por slug
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Academy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+          description: ''
+  /api/v1/academy/glossary/:
+    get:
+      operationId: academy_glossary_list
+      summary: Listar términos del glosario financiero interactivo
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - Academy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GlossaryTerm'
+          description: ''
+  /api/v1/academy/glossary/{slug}/:
+    get:
+      operationId: academy_glossary_retrieve
+      summary: Consultar definición de un término del glosario por slug (para tooltips
+        Modo Esencial)
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Academy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlossaryTerm'
+          description: ''
+  /api/v1/academy/progress/:
+    get:
+      operationId: academy_progress_retrieve
+      summary: Consultar progreso del usuario autenticado en los cursos
+      tags:
+      - Academy
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademyProgressSummary'
+          description: ''
+    post:
+      operationId: academy_progress_create
+      summary: Marcar lección como completada o pendiente para el usuario autenticado
+      tags:
+      - Academy
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonProgressUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LessonProgressUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LessonProgressUpdate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserLessonProgress'
+          description: ''
   /api/v1/alerts/:
     get:
       operationId: alerts_list
@@ -2206,6 +2342,21 @@ paths:
           description: ''
 components:
   schemas:
+    AcademyProgressSummary:
+      type: object
+      properties:
+        completed_lesson_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        courses:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseProgressItem'
+      required:
+      - completed_lesson_ids
+      - courses
     AccountTypeEnum:
       enum:
       - BANK
@@ -2893,6 +3044,125 @@ components:
         * `PRICE_BELOW` - Price Below
         * `CHANGE_PERCENT_UP` - Change % Up
         * `CHANGE_PERCENT_DOWN` - Change % Down
+    CourseDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        title_es:
+          type: string
+          readOnly: true
+        title_en:
+          type: string
+          readOnly: true
+        summary_es:
+          type: string
+          readOnly: true
+        summary_en:
+          type: string
+          readOnly: true
+        level:
+          allOf:
+          - $ref: '#/components/schemas/LevelEnum'
+          readOnly: true
+        estimated_minutes:
+          type: integer
+          readOnly: true
+        order:
+          type: integer
+          readOnly: true
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lesson'
+          readOnly: true
+      required:
+      - estimated_minutes
+      - id
+      - lessons
+      - level
+      - order
+      - slug
+      - summary_en
+      - summary_es
+      - title_en
+      - title_es
+    CourseList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        title_es:
+          type: string
+          readOnly: true
+        title_en:
+          type: string
+          readOnly: true
+        summary_es:
+          type: string
+          readOnly: true
+        summary_en:
+          type: string
+          readOnly: true
+        level:
+          allOf:
+          - $ref: '#/components/schemas/LevelEnum'
+          readOnly: true
+        estimated_minutes:
+          type: integer
+          readOnly: true
+        order:
+          type: integer
+          readOnly: true
+        lessons_count:
+          type: integer
+          readOnly: true
+      required:
+      - estimated_minutes
+      - id
+      - lessons_count
+      - level
+      - order
+      - slug
+      - summary_en
+      - summary_es
+      - title_en
+      - title_es
+    CourseProgressItem:
+      type: object
+      properties:
+        course_id:
+          type: string
+          format: uuid
+        course_slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        completed_lessons:
+          type: integer
+        total_lessons:
+          type: integer
+        progress_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+      required:
+      - completed_lessons
+      - course_id
+      - course_slug
+      - progress_percent
+      - total_lessons
     CurrencyConversionRequest:
       type: object
       properties:
@@ -3719,6 +3989,48 @@ components:
       required:
       - account_type
       - name
+    GlossaryTerm:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        term_es:
+          type: string
+          readOnly: true
+        term_en:
+          type: string
+          readOnly: true
+        short_definition_es:
+          type: string
+          readOnly: true
+        short_definition_en:
+          type: string
+          readOnly: true
+        full_explanation_es:
+          type: string
+          readOnly: true
+        full_explanation_en:
+          type: string
+          readOnly: true
+        category:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - full_explanation_en
+      - full_explanation_es
+      - id
+      - short_definition_en
+      - short_definition_es
+      - slug
+      - term_en
+      - term_es
     HealthCheck:
       type: object
       properties:
@@ -4122,6 +4434,65 @@ components:
       - net_profit
       - roi_percent
       - total_final_value
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        title_es:
+          type: string
+          readOnly: true
+        title_en:
+          type: string
+          readOnly: true
+        content_es:
+          type: string
+          readOnly: true
+        content_en:
+          type: string
+          readOnly: true
+        order:
+          type: integer
+          readOnly: true
+        estimated_minutes:
+          type: integer
+          readOnly: true
+      required:
+      - content_en
+      - content_es
+      - estimated_minutes
+      - id
+      - order
+      - slug
+      - title_en
+      - title_es
+    LessonProgressUpdate:
+      type: object
+      properties:
+        lesson_id:
+          type: string
+          format: uuid
+        is_completed:
+          type: boolean
+          default: true
+      required:
+      - lesson_id
+    LevelEnum:
+      enum:
+      - BEGINNER
+      - INTERMEDIATE
+      - ADVANCED
+      type: string
+      description: |-
+        * `BEGINNER` - Beginner
+        * `INTERMEDIATE` - Intermediate
+        * `ADVANCED` - Advanced
     LoanMonth:
       type: object
       properties:
@@ -5846,6 +6217,39 @@ components:
         * `light` - Light
         * `dark` - Dark
         * `system` - System
+    UserLessonProgress:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        lesson_id:
+          type: string
+          format: uuid
+          readOnly: true
+        course_slug:
+          type: string
+          readOnly: true
+        is_completed:
+          type: boolean
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - completed_at
+      - course_slug
+      - id
+      - is_completed
+      - lesson_id
+      - updated_at
     UserMe:
       type: object
       properties:

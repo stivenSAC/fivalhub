@@ -4,6 +4,92 @@
  */
 
 export interface paths {
+    "/api/v1/academy/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar cursos publicados de la Academia Financiera */
+        get: operations["academy_courses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academy/courses/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar curso y sus lecciones por slug */
+        get: operations["academy_courses_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academy/glossary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar términos del glosario financiero interactivo */
+        get: operations["academy_glossary_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academy/glossary/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar definición de un término del glosario por slug (para tooltips Modo Esencial) */
+        get: operations["academy_glossary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academy/progress/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar progreso del usuario autenticado en los cursos */
+        get: operations["academy_progress_retrieve"];
+        put?: never;
+        /** Marcar lección como completada o pendiente para el usuario autenticado */
+        post: operations["academy_progress_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/alerts/": {
         parameters: {
             query?: never;
@@ -1148,6 +1234,10 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcademyProgressSummary: {
+            completed_lesson_ids: string[];
+            courses: components["schemas"]["CourseProgressItem"][];
+        };
         /**
          * @description * `BANK` - Bank
          *     * `CASH` - Cash
@@ -1421,6 +1511,41 @@ export interface components {
          * @enum {string}
          */
         ConditionTypeEnum: "PRICE_ABOVE" | "PRICE_BELOW" | "CHANGE_PERCENT_UP" | "CHANGE_PERCENT_DOWN";
+        CourseDetail: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly slug: string;
+            readonly title_es: string;
+            readonly title_en: string;
+            readonly summary_es: string;
+            readonly summary_en: string;
+            readonly level: components["schemas"]["LevelEnum"];
+            readonly estimated_minutes: number;
+            readonly order: number;
+            readonly lessons: components["schemas"]["Lesson"][];
+        };
+        CourseList: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly slug: string;
+            readonly title_es: string;
+            readonly title_en: string;
+            readonly summary_es: string;
+            readonly summary_en: string;
+            readonly level: components["schemas"]["LevelEnum"];
+            readonly estimated_minutes: number;
+            readonly order: number;
+            readonly lessons_count: number;
+        };
+        CourseProgressItem: {
+            /** Format: uuid */
+            course_id: string;
+            course_slug: string;
+            completed_lessons: number;
+            total_lessons: number;
+            /** Format: decimal */
+            progress_percent: string;
+        };
         CurrencyConversionRequest: {
             /** Format: decimal */
             amount: string;
@@ -1747,6 +1872,18 @@ export interface components {
              */
             initial_balance: string;
         };
+        GlossaryTerm: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly slug: string;
+            readonly term_es: string;
+            readonly term_en: string;
+            readonly short_definition_es: string;
+            readonly short_definition_en: string;
+            readonly full_explanation_es: string;
+            readonly full_explanation_en: string;
+            readonly category: string;
+        };
         HealthCheck: {
             status: string;
             database: string;
@@ -1913,6 +2050,30 @@ export interface components {
             /** Format: decimal */
             cagr_percent: string | null;
         };
+        Lesson: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly slug: string;
+            readonly title_es: string;
+            readonly title_en: string;
+            readonly content_es: string;
+            readonly content_en: string;
+            readonly order: number;
+            readonly estimated_minutes: number;
+        };
+        LessonProgressUpdate: {
+            /** Format: uuid */
+            lesson_id: string;
+            /** @default true */
+            is_completed: boolean;
+        };
+        /**
+         * @description * `BEGINNER` - Beginner
+         *     * `INTERMEDIATE` - Intermediate
+         *     * `ADVANCED` - Advanced
+         * @enum {string}
+         */
+        LevelEnum: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
         LoanMonth: {
             month: number;
             /** Format: decimal */
@@ -2656,6 +2817,18 @@ export interface components {
          * @enum {string}
          */
         ThemeModeEnum: "light" | "dark" | "system";
+        UserLessonProgress: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly lesson_id: string;
+            readonly course_slug: string;
+            readonly is_completed: boolean;
+            /** Format: date-time */
+            readonly completed_at: string | null;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
         UserMe: {
             /** Format: uuid */
             readonly id: string;
@@ -2703,6 +2876,135 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    academy_courses_list: {
+        parameters: {
+            query?: {
+                level?: "ADVANCED" | "BEGINNER" | "INTERMEDIATE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseList"][];
+                };
+            };
+        };
+    };
+    academy_courses_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+        };
+    };
+    academy_glossary_list: {
+        parameters: {
+            query?: {
+                category?: string;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlossaryTerm"][];
+                };
+            };
+        };
+    };
+    academy_glossary_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlossaryTerm"];
+                };
+            };
+        };
+    };
+    academy_progress_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademyProgressSummary"];
+                };
+            };
+        };
+    };
+    academy_progress_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonProgressUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["LessonProgressUpdate"];
+                "multipart/form-data": components["schemas"]["LessonProgressUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserLessonProgress"];
+                };
+            };
+        };
+    };
     alerts_list: {
         parameters: {
             query?: {

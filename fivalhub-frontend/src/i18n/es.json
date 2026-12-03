@@ -17,6 +17,7 @@
     "news": "Noticias",
     "calendar": "Calendario",
     "brokers": "Brokers",
+    "academy": "Academia",
     "dashboard": "Mi Espacio",
     "portfolios": "Portafolios",
     "finance": "Finanzas",
@@ -502,5 +503,20 @@
     "lowestBadge": "Más bajo",
     "empty": "No se encontraron brokers para los filtros seleccionados.",
     "errorGeneric": "No se pudo cargar la información de brokers."
+  },
+  "academy": {
+    "title": "Academia Financiera",
+    "subtitle": "Cursos estructurados con progreso guardado y glosario interactivo conectado al Modo Esencial.",
+    "tabCourses": "Cursos",
+    "tabGlossary": "Glosario Interactivo",
+    "allLevels": "Todos los niveles",
+    "searchGlossary": "Buscar término financiero (ej. PER, CAGR)...",
+    "openCourse": "Ver lecciones",
+    "markCompleted": "Marcar completada",
+    "completed": "Completada",
+    "loginForProgress": "Inicia sesión para guardar tu progreso en los cursos.",
+    "emptyCourses": "No hay cursos publicados para este nivel.",
+    "emptyGlossary": "No se encontraron términos en el glosario.",
+    "errorGeneric": "No se pudo cargar el contenido de la academia."
   }
 }
