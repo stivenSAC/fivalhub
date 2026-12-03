@@ -206,6 +206,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthErrorResponse'
           description: ''
+  /api/v1/calculators/break-even/:
+    post:
+      operationId: calculators_break_even_create
+      summary: Calcular punto de equilibrio en unidades e ingresos
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BreakEvenRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BreakEvenRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BreakEvenRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BreakEvenResponse'
+          description: ''
   /api/v1/calculators/compound-interest/:
     post:
       operationId: calculators_compound_interest_create
@@ -232,6 +259,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CompoundInterestResponse'
+          description: ''
+  /api/v1/calculators/currency-conversion/:
+    post:
+      operationId: calculators_currency_conversion_create
+      summary: Calcular conversión de divisas con comisiones y tipo efectivo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CurrencyConversionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CurrencyConversionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CurrencyConversionRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyConversionResponse'
           description: ''
   /api/v1/calculators/dca/:
     post:
@@ -286,6 +340,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DividendResponse'
+          description: ''
+  /api/v1/calculators/emergency-fund/:
+    post:
+      operationId: calculators_emergency_fund_create
+      summary: Calcular tamaño y progreso de fondo de emergencia
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyFundRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyFundRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyFundRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyFundResponse'
           description: ''
   /api/v1/calculators/inflation/:
     post:
@@ -367,6 +448,244 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoanResponse'
+          description: ''
+  /api/v1/calculators/mortgage/:
+    post:
+      operationId: calculators_mortgage_create
+      summary: Calcular hipoteca con impuestos, seguro y HOA
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MortgageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MortgageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MortgageRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MortgageResponse'
+          description: ''
+  /api/v1/calculators/position-size/:
+    post:
+      operationId: calculators_position_size_create
+      summary: Calcular tamaño de posición y relación riesgo/beneficio
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PositionSizeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PositionSizeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PositionSizeRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PositionSizeResponse'
+          description: ''
+  /api/v1/calculators/real-return/:
+    post:
+      operationId: calculators_real_return_create
+      summary: Calcular rendimiento real ajustado por inflación e impuestos (Fisher)
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealReturnRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RealReturnRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RealReturnRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealReturnResponse'
+          description: ''
+  /api/v1/calculators/retirement/:
+    post:
+      operationId: calculators_retirement_create
+      summary: Calcular proyección de jubilación y meta FIRE
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetirementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RetirementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RetirementRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetirementResponse'
+          description: ''
+  /api/v1/calculators/saved/:
+    get:
+      operationId: calculators_saved_list
+      summary: Listar simulaciones guardadas del usuario autenticado
+      parameters:
+      - in: query
+        name: calculator_type
+        schema:
+          type: string
+          enum:
+          - break-even
+          - compound-interest
+          - currency-conversion
+          - dca
+          - dividend
+          - emergency-fund
+          - inflation
+          - investment-return
+          - loan
+          - mortgage
+          - position-size
+          - real-return
+          - retirement
+          - savings-goal
+        description: Filtrar por tipo de calculadora
+      tags:
+      - Calculators
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SavedCalculation'
+          description: ''
+    post:
+      operationId: calculators_saved_create
+      summary: Guardar una simulación determinista en la cuenta del usuario
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavedCalculationCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SavedCalculationCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SavedCalculationCreate'
+        required: true
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavedCalculation'
+          description: ''
+  /api/v1/calculators/saved/{id}/:
+    get:
+      operationId: calculators_saved_retrieve
+      summary: Consultar una simulación guardada por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Calculators
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavedCalculation'
+          description: ''
+    delete:
+      operationId: calculators_saved_destroy
+      summary: Eliminar una simulación guardada por ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Calculators
+      security:
+      - cookieJWTAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/calculators/savings-goal/:
+    post:
+      operationId: calculators_savings_goal_create
+      summary: Calcular aporte mensual requerido para meta de ahorro
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SavingsGoalRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SavingsGoalResponse'
           description: ''
   /api/v1/comparisons/instruments/:
     post:
@@ -685,6 +1004,81 @@ components:
           $ref: '#/components/schemas/AuthErrorDetail'
       required:
       - error
+    BreakEvenRequest:
+      type: object
+      properties:
+        fixed_costs:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        variable_cost_per_unit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        price_per_unit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - fixed_costs
+      - price_per_unit
+      - variable_cost_per_unit
+    BreakEvenResponse:
+      type: object
+      properties:
+        contribution_margin_per_unit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        contribution_margin_ratio_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        break_even_units:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        break_even_revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - break_even_revenue
+      - break_even_units
+      - contribution_margin_per_unit
+      - contribution_margin_ratio_percent
+    CalculatorTypeEnum:
+      enum:
+      - compound-interest
+      - loan
+      - investment-return
+      - inflation
+      - dividend
+      - dca
+      - mortgage
+      - retirement
+      - savings-goal
+      - emergency-fund
+      - currency-conversion
+      - break-even
+      - position-size
+      - real-return
+      type: string
+      description: |-
+        * `compound-interest` - Compound Interest
+        * `loan` - Loan Amortization
+        * `investment-return` - Investment Return (ROI & CAGR)
+        * `inflation` - Inflation & Purchasing Power
+        * `dividend` - Dividend Projection
+        * `dca` - Dollar-Cost Averaging (DCA)
+        * `mortgage` - Mortgage
+        * `retirement` - Retirement / FIRE
+        * `savings-goal` - Savings Goal
+        * `emergency-fund` - Emergency Fund
+        * `currency-conversion` - Currency Conversion
+        * `break-even` - Break-Even Analysis
+        * `position-size` - Position Size & Risk/Reward
+        * `real-return` - Real Return (Fisher)
     ComparedInstrument:
       type: object
       properties:
@@ -817,6 +1211,69 @@ components:
         * `4` - 4
         * `12` - 12
         * `365` - 365
+    CurrencyConversionRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        exchange_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        fee_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '0.0000'
+        fixed_fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - amount
+      - exchange_rate
+    CurrencyConversionResponse:
+      type: object
+      properties:
+        gross_converted_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        percentage_fee_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        fixed_fee_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_fee_in_source:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_source_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        net_converted_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        effective_exchange_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+      required:
+      - effective_exchange_rate
+      - fixed_fee_amount
+      - gross_converted_amount
+      - net_converted_amount
+      - net_source_amount
+      - percentage_fee_amount
+      - total_fee_in_source
     DCAPeriod:
       type: object
       properties:
@@ -1011,6 +1468,60 @@ components:
       - cumulative_dividends
       - portfolio_value
       - year
+    EmergencyFundRequest:
+      type: object
+      properties:
+        monthly_essential_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        target_months:
+          type: integer
+          maximum: 60
+          minimum: 1
+          default: 6
+        current_emergency_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        monthly_savings_capacity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - monthly_essential_expenses
+    EmergencyFundResponse:
+      type: object
+      properties:
+        target_fund:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        amount_remaining:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        coverage_months_current:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        months_to_goal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        funding_progress_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - amount_remaining
+      - coverage_months_current
+      - funding_progress_percent
+      - months_to_goal
+      - target_fund
     Exchange:
       type: object
       properties:
@@ -1590,6 +2101,111 @@ components:
       - featured_instruments
       - fx_rates
       - markets
+    MortgageRequest:
+      type: object
+      properties:
+        home_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        down_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        term_years:
+          type: integer
+          maximum: 50
+          minimum: 1
+        annual_property_tax:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_insurance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        monthly_hoa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - annual_rate_percent
+      - home_price
+      - term_years
+    MortgageResponse:
+      type: object
+      properties:
+        loan_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        down_payment_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        monthly_principal_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        monthly_tax_insurance_hoa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/MortgageYear'
+      required:
+      - down_payment_percent
+      - loan_amount
+      - monthly_principal_interest
+      - monthly_tax_insurance_hoa
+      - schedule
+      - total_cost
+      - total_interest
+      - total_monthly_payment
+    MortgageYear:
+      type: object
+      properties:
+        year:
+          type: integer
+        principal_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        interest_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        remaining_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - interest_paid
+      - principal_paid
+      - remaining_balance
+      - year
     NormalizedSeriesPoint:
       type: object
       properties:
@@ -1677,6 +2293,76 @@ components:
           $ref: '#/components/schemas/ThemeModeEnum'
         display_density:
           $ref: '#/components/schemas/DisplayDensityEnum'
+    PositionSizeRequest:
+      type: object
+      properties:
+        account_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        risk_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        entry_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        stop_loss_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        target_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+      required:
+      - account_balance
+      - entry_price
+      - risk_percent
+      - stop_loss_price
+    PositionSizeResponse:
+      type: object
+      properties:
+        risk_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        risk_per_unit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        position_units:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        position_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        position_percent_of_account:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        potential_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        risk_reward_ratio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+      required:
+      - position_percent_of_account
+      - position_units
+      - position_value
+      - potential_profit
+      - risk_amount
+      - risk_per_unit
+      - risk_reward_ratio
     PreferredLanguageEnum:
       enum:
       - es
@@ -1760,6 +2446,64 @@ components:
         * `1Y` - 1Y
         * `5Y` - 5Y
         * `MAX` - MAX
+    RealReturnRequest:
+      type: object
+      properties:
+        nominal_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        inflation_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '0.0000'
+        initial_investment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '10000.00'
+        years:
+          type: integer
+          maximum: 100
+          minimum: 0
+          default: 1
+      required:
+      - inflation_percent
+      - nominal_return_percent
+    RealReturnResponse:
+      type: object
+      properties:
+        after_tax_nominal_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        real_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        nominal_final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        after_tax_final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        real_final_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - after_tax_final_value
+      - after_tax_nominal_return_percent
+      - nominal_final_value
+      - real_final_value
+      - real_return_percent
     Register:
       type: object
       properties:
@@ -1789,6 +2533,210 @@ components:
       required:
       - email
       - message
+    RetirementRequest:
+      type: object
+      properties:
+        current_age:
+          type: integer
+          maximum: 100
+          minimum: 1
+        retirement_age:
+          type: integer
+          maximum: 110
+          minimum: 1
+        current_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        monthly_contribution:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        annual_inflation_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '0.0000'
+        desired_annual_income:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        safe_withdrawal_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '4.0000'
+      required:
+      - annual_return_percent
+      - current_age
+      - retirement_age
+    RetirementResponse:
+      type: object
+      properties:
+        years_to_retirement:
+          type: integer
+        projected_nominal_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        projected_real_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        fire_target_number:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        sustainable_annual_withdrawal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        sustainable_monthly_withdrawal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        funding_gap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        is_on_track:
+          type: boolean
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetirementYear'
+      required:
+      - fire_target_number
+      - funding_gap
+      - is_on_track
+      - projected_nominal_balance
+      - projected_real_balance
+      - schedule
+      - sustainable_annual_withdrawal
+      - sustainable_monthly_withdrawal
+      - years_to_retirement
+    RetirementYear:
+      type: object
+      properties:
+        year:
+          type: integer
+        age:
+          type: integer
+        nominal_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        real_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+      required:
+      - age
+      - nominal_balance
+      - real_balance
+      - year
+    SavedCalculation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        calculator_type:
+          allOf:
+          - $ref: '#/components/schemas/CalculatorTypeEnum'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        input_parameters:
+          readOnly: true
+        result:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - calculator_type
+      - created_at
+      - id
+      - input_parameters
+      - result
+      - title
+    SavedCalculationCreate:
+      type: object
+      properties:
+        calculator_type:
+          $ref: '#/components/schemas/CalculatorTypeEnum'
+        title:
+          type: string
+          maxLength: 160
+        input_parameters:
+          type: object
+          additionalProperties: {}
+      required:
+      - calculator_type
+      - input_parameters
+      - title
+    SavingsGoalRequest:
+      type: object
+      properties:
+        target_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        current_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '0.0000'
+        years:
+          type: integer
+          maximum: 100
+          minimum: 0
+      required:
+      - target_amount
+      - years
+    SavingsGoalResponse:
+      type: object
+      properties:
+        required_monthly_contribution:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_contributions:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        total_interest_earned:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        future_value_of_current_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+        is_already_funded:
+          type: boolean
+      required:
+      - future_value_of_current_savings
+      - is_already_funded
+      - required_monthly_contribution
+      - total_contributions
+      - total_interest_earned
     StatusEnum:
       enum:
       - ACTIVE

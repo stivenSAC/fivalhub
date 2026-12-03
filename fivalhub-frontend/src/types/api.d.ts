@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/break-even/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular punto de equilibrio en unidades e ingresos */
+        post: operations["calculators_break_even_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/compound-interest/": {
         parameters: {
             query?: never;
@@ -134,6 +151,23 @@ export interface paths {
         put?: never;
         /** Calcular interés compuesto determinista */
         post: operations["calculators_compound_interest_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/currency-conversion/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular conversión de divisas con comisiones y tipo efectivo */
+        post: operations["calculators_currency_conversion_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -168,6 +202,23 @@ export interface paths {
         put?: never;
         /** Calcular proyección de dividendos y Yield on Cost */
         post: operations["calculators_dividend_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/emergency-fund/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular tamaño y progreso de fondo de emergencia */
+        post: operations["calculators_emergency_fund_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -219,6 +270,127 @@ export interface paths {
         put?: never;
         /** Calcular amortización de préstamo */
         post: operations["calculators_loan_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/mortgage/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular hipoteca con impuestos, seguro y HOA */
+        post: operations["calculators_mortgage_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/position-size/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular tamaño de posición y relación riesgo/beneficio */
+        post: operations["calculators_position_size_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/real-return/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular rendimiento real ajustado por inflación e impuestos (Fisher) */
+        post: operations["calculators_real_return_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/retirement/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular proyección de jubilación y meta FIRE */
+        post: operations["calculators_retirement_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/saved/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar simulaciones guardadas del usuario autenticado */
+        get: operations["calculators_saved_list"];
+        put?: never;
+        /** Guardar una simulación determinista en la cuenta del usuario */
+        post: operations["calculators_saved_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/saved/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar una simulación guardada por ID */
+        get: operations["calculators_saved_retrieve"];
+        put?: never;
+        post?: never;
+        /** Eliminar una simulación guardada por ID */
+        delete: operations["calculators_saved_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/savings-goal/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calcular aporte mensual requerido para meta de ahorro */
+        post: operations["calculators_savings_goal_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -423,6 +595,42 @@ export interface components {
         AuthErrorResponse: {
             error: components["schemas"]["AuthErrorDetail"];
         };
+        BreakEvenRequest: {
+            /** Format: decimal */
+            fixed_costs: string;
+            /** Format: decimal */
+            variable_cost_per_unit: string;
+            /** Format: decimal */
+            price_per_unit: string;
+        };
+        BreakEvenResponse: {
+            /** Format: decimal */
+            contribution_margin_per_unit: string;
+            /** Format: decimal */
+            contribution_margin_ratio_percent: string;
+            /** Format: decimal */
+            break_even_units: string;
+            /** Format: decimal */
+            break_even_revenue: string;
+        };
+        /**
+         * @description * `compound-interest` - Compound Interest
+         *     * `loan` - Loan Amortization
+         *     * `investment-return` - Investment Return (ROI & CAGR)
+         *     * `inflation` - Inflation & Purchasing Power
+         *     * `dividend` - Dividend Projection
+         *     * `dca` - Dollar-Cost Averaging (DCA)
+         *     * `mortgage` - Mortgage
+         *     * `retirement` - Retirement / FIRE
+         *     * `savings-goal` - Savings Goal
+         *     * `emergency-fund` - Emergency Fund
+         *     * `currency-conversion` - Currency Conversion
+         *     * `break-even` - Break-Even Analysis
+         *     * `position-size` - Position Size & Risk/Reward
+         *     * `real-return` - Real Return (Fisher)
+         * @enum {string}
+         */
+        CalculatorTypeEnum: "compound-interest" | "loan" | "investment-return" | "inflation" | "dividend" | "dca" | "mortgage" | "retirement" | "savings-goal" | "emergency-fund" | "currency-conversion" | "break-even" | "position-size" | "real-return";
         ComparedInstrument: {
             /** Format: uuid */
             id: string;
@@ -478,6 +686,38 @@ export interface components {
          * @enum {integer}
          */
         CompoundingPerYearEnum: 1 | 2 | 4 | 12 | 365;
+        CurrencyConversionRequest: {
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            exchange_rate: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            fee_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            fixed_fee: string;
+        };
+        CurrencyConversionResponse: {
+            /** Format: decimal */
+            gross_converted_amount: string;
+            /** Format: decimal */
+            percentage_fee_amount: string;
+            /** Format: decimal */
+            fixed_fee_amount: string;
+            /** Format: decimal */
+            total_fee_in_source: string;
+            /** Format: decimal */
+            net_source_amount: string;
+            /** Format: decimal */
+            net_converted_amount: string;
+            /** Format: decimal */
+            effective_exchange_rate: string;
+        };
         DCAPeriod: {
             period: number;
             /** Format: decimal */
@@ -561,6 +801,34 @@ export interface components {
             cumulative_dividends: string;
             /** Format: decimal */
             portfolio_value: string;
+        };
+        EmergencyFundRequest: {
+            /** Format: decimal */
+            monthly_essential_expenses: string;
+            /** @default 6 */
+            target_months: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            current_emergency_savings: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            monthly_savings_capacity: string;
+        };
+        EmergencyFundResponse: {
+            /** Format: decimal */
+            target_fund: string;
+            /** Format: decimal */
+            amount_remaining: string;
+            /** Format: decimal */
+            coverage_months_current: string;
+            /** Format: decimal */
+            months_to_goal: string | null;
+            /** Format: decimal */
+            funding_progress_percent: string;
         };
         Exchange: {
             /** Format: uuid */
@@ -785,6 +1053,59 @@ export interface components {
             featured_instruments: components["schemas"]["OverviewInstrument"][];
             fx_rates: components["schemas"]["FXRate"][];
         };
+        MortgageRequest: {
+            /** Format: decimal */
+            home_price: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            down_payment: string;
+            /** Format: decimal */
+            annual_rate_percent: string;
+            term_years: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            annual_property_tax: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            annual_insurance: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            monthly_hoa: string;
+        };
+        MortgageResponse: {
+            /** Format: decimal */
+            loan_amount: string;
+            /** Format: decimal */
+            down_payment_percent: string;
+            /** Format: decimal */
+            monthly_principal_interest: string;
+            /** Format: decimal */
+            monthly_tax_insurance_hoa: string;
+            /** Format: decimal */
+            total_monthly_payment: string;
+            /** Format: decimal */
+            total_interest: string;
+            /** Format: decimal */
+            total_cost: string;
+            schedule: components["schemas"]["MortgageYear"][];
+        };
+        MortgageYear: {
+            year: number;
+            /** Format: decimal */
+            principal_paid: string;
+            /** Format: decimal */
+            interest_paid: string;
+            /** Format: decimal */
+            remaining_balance: string;
+        };
         NormalizedSeriesPoint: {
             /** Format: date-time */
             timestamp: string;
@@ -819,6 +1140,34 @@ export interface components {
             base_currency?: string;
             theme_mode?: components["schemas"]["ThemeModeEnum"];
             display_density?: components["schemas"]["DisplayDensityEnum"];
+        };
+        PositionSizeRequest: {
+            /** Format: decimal */
+            account_balance: string;
+            /** Format: decimal */
+            risk_percent: string;
+            /** Format: decimal */
+            entry_price: string;
+            /** Format: decimal */
+            stop_loss_price: string;
+            /** Format: decimal */
+            target_price?: string | null;
+        };
+        PositionSizeResponse: {
+            /** Format: decimal */
+            risk_amount: string;
+            /** Format: decimal */
+            risk_per_unit: string;
+            /** Format: decimal */
+            position_units: string;
+            /** Format: decimal */
+            position_value: string;
+            /** Format: decimal */
+            position_percent_of_account: string;
+            /** Format: decimal */
+            potential_profit: string | null;
+            /** Format: decimal */
+            risk_reward_ratio: string | null;
         };
         /**
          * @description * `es` - Español
@@ -859,6 +1208,36 @@ export interface components {
          * @enum {string}
          */
         RangeEnum: "1M" | "3M" | "1Y" | "5Y" | "MAX";
+        RealReturnRequest: {
+            /** Format: decimal */
+            nominal_return_percent: string;
+            /** Format: decimal */
+            inflation_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            tax_rate_percent: string;
+            /**
+             * Format: decimal
+             * @default 10000.00
+             */
+            initial_investment: string;
+            /** @default 1 */
+            years: number;
+        };
+        RealReturnResponse: {
+            /** Format: decimal */
+            after_tax_nominal_return_percent: string;
+            /** Format: decimal */
+            real_return_percent: string;
+            /** Format: decimal */
+            nominal_final_value: string;
+            /** Format: decimal */
+            after_tax_final_value: string;
+            /** Format: decimal */
+            real_final_value: string;
+        };
         Register: {
             /** Format: email */
             email: string;
@@ -870,6 +1249,105 @@ export interface components {
             /** Format: email */
             email: string;
             message: string;
+        };
+        RetirementRequest: {
+            current_age: number;
+            retirement_age: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            current_savings: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            monthly_contribution: string;
+            /** Format: decimal */
+            annual_return_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            annual_inflation_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            desired_annual_income: string;
+            /**
+             * Format: decimal
+             * @default 4.0000
+             */
+            safe_withdrawal_rate_percent: string;
+        };
+        RetirementResponse: {
+            years_to_retirement: number;
+            /** Format: decimal */
+            projected_nominal_balance: string;
+            /** Format: decimal */
+            projected_real_balance: string;
+            /** Format: decimal */
+            fire_target_number: string;
+            /** Format: decimal */
+            sustainable_annual_withdrawal: string;
+            /** Format: decimal */
+            sustainable_monthly_withdrawal: string;
+            /** Format: decimal */
+            funding_gap: string;
+            is_on_track: boolean;
+            schedule: components["schemas"]["RetirementYear"][];
+        };
+        RetirementYear: {
+            year: number;
+            age: number;
+            /** Format: decimal */
+            nominal_balance: string;
+            /** Format: decimal */
+            real_balance: string;
+        };
+        SavedCalculation: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly calculator_type: components["schemas"]["CalculatorTypeEnum"];
+            readonly title: string;
+            readonly input_parameters: unknown;
+            readonly result: unknown;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        SavedCalculationCreate: {
+            calculator_type: components["schemas"]["CalculatorTypeEnum"];
+            title: string;
+            input_parameters: {
+                [key: string]: unknown;
+            };
+        };
+        SavingsGoalRequest: {
+            /** Format: decimal */
+            target_amount: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            current_savings: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            annual_rate_percent: string;
+            years: number;
+        };
+        SavingsGoalResponse: {
+            /** Format: decimal */
+            required_monthly_contribution: string;
+            /** Format: decimal */
+            total_contributions: string;
+            /** Format: decimal */
+            total_interest_earned: string;
+            /** Format: decimal */
+            future_value_of_current_savings: string;
+            is_already_funded: boolean;
         };
         /**
          * @description * `ACTIVE` - Active
@@ -1143,6 +1621,31 @@ export interface operations {
             };
         };
     };
+    calculators_break_even_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BreakEvenRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BreakEvenRequest"];
+                "multipart/form-data": components["schemas"]["BreakEvenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BreakEvenResponse"];
+                };
+            };
+        };
+    };
     calculators_compound_interest_create: {
         parameters: {
             query?: never;
@@ -1164,6 +1667,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompoundInterestResponse"];
+                };
+            };
+        };
+    };
+    calculators_currency_conversion_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrencyConversionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CurrencyConversionRequest"];
+                "multipart/form-data": components["schemas"]["CurrencyConversionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrencyConversionResponse"];
                 };
             };
         };
@@ -1214,6 +1742,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DividendResponse"];
+                };
+            };
+        };
+    };
+    calculators_emergency_fund_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmergencyFundRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EmergencyFundRequest"];
+                "multipart/form-data": components["schemas"]["EmergencyFundRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmergencyFundResponse"];
                 };
             };
         };
@@ -1289,6 +1842,219 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LoanResponse"];
+                };
+            };
+        };
+    };
+    calculators_mortgage_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MortgageRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MortgageRequest"];
+                "multipart/form-data": components["schemas"]["MortgageRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MortgageResponse"];
+                };
+            };
+        };
+    };
+    calculators_position_size_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PositionSizeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PositionSizeRequest"];
+                "multipart/form-data": components["schemas"]["PositionSizeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PositionSizeResponse"];
+                };
+            };
+        };
+    };
+    calculators_real_return_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealReturnRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RealReturnRequest"];
+                "multipart/form-data": components["schemas"]["RealReturnRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealReturnResponse"];
+                };
+            };
+        };
+    };
+    calculators_retirement_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetirementRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RetirementRequest"];
+                "multipart/form-data": components["schemas"]["RetirementRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetirementResponse"];
+                };
+            };
+        };
+    };
+    calculators_saved_list: {
+        parameters: {
+            query?: {
+                /** @description Filtrar por tipo de calculadora */
+                calculator_type?: "break-even" | "compound-interest" | "currency-conversion" | "dca" | "dividend" | "emergency-fund" | "inflation" | "investment-return" | "loan" | "mortgage" | "position-size" | "real-return" | "retirement" | "savings-goal";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedCalculation"][];
+                };
+            };
+        };
+    };
+    calculators_saved_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedCalculationCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["SavedCalculationCreate"];
+                "multipart/form-data": components["schemas"]["SavedCalculationCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedCalculation"];
+                };
+            };
+        };
+    };
+    calculators_saved_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedCalculation"];
+                };
+            };
+        };
+    };
+    calculators_saved_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    calculators_savings_goal_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavingsGoalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SavingsGoalRequest"];
+                "multipart/form-data": components["schemas"]["SavingsGoalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavingsGoalResponse"];
                 };
             };
         };

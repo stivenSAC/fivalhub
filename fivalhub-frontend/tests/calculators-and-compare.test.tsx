@@ -46,6 +46,95 @@ describe("Phase 4 Calculators and Comparator UI", () => {
     fireEvent.click(screen.getByRole("button", { name: dict.calculators.calculate }));
     expect(await screen.findByTestId("echarts-mock")).toBeInTheDocument();
     expect(screen.getByText(/1210,00|1\.210,00/)).toBeInTheDocument();
+    expect(screen.getByText(dict.calculators.loginToSave)).toBeInTheDocument();
+  });
+
+  it("CalculatorsWorkspace renders all 14 tabs and lets authenticated users save and delete simulations", async () => {
+    const fetchMock = vi
+      .fn()
+      // Initial AuthProvider /users/me/ -> 200 authenticated
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          id: "u1",
+          email: "ana@example.com",
+          first_name: "Ana",
+          last_name: "Perez",
+          is_verified: true,
+          profile: { bio: "", country: "US", phone_number: "" },
+          preference: {
+            preferred_language: "es",
+            base_currency: "USD",
+            theme_mode: "light",
+            display_density: "essential",
+          },
+        }),
+      })
+      // Initial GET /calculators/saved/ -> []
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => [],
+      })
+      // POST /calculators/real-return/ -> 200
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          after_tax_nominal_return_percent: "8.5000",
+          real_return_percent: "5.3398",
+          nominal_final_value: "25937.42",
+          after_tax_final_value: "22609.83",
+          real_final_value: "16823.75",
+        }),
+      })
+      // POST /calculators/saved/ -> 201
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 201,
+        json: async () => ({
+          id: "calc-1",
+          calculator_type: "real-return",
+          title: "Mi simulación Fisher",
+          input_parameters: { nominal_return_percent: "10" },
+          result: { real_return_percent: "5.3398" },
+          created_at: "2026-12-02T12:00:00Z",
+        }),
+      })
+      // DELETE /calculators/saved/calc-1/ -> 204
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 204,
+        json: async () => undefined,
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <AuthProvider>
+        <CalculatorsWorkspace locale="es" dict={dict} />
+      </AuthProvider>,
+    );
+
+    expect(screen.getAllByRole("tab")).toHaveLength(14);
+    expect(await screen.findByText(dict.calculators.savedEmpty)).toBeInTheDocument();
+
+    // Switch to Real Return tab and calculate
+    fireEvent.click(screen.getByRole("tab", { name: dict.calculators.tabs.realReturn }));
+    fireEvent.click(screen.getByRole("button", { name: dict.calculators.calculate }));
+    expect(await screen.findByText(/5,34%/)).toBeInTheDocument();
+
+    // Save calculation
+    const titleInput = screen.getByPlaceholderText(dict.calculators.savePlaceholder);
+    fireEvent.change(titleInput, { target: { value: "Mi simulación Fisher" } });
+    fireEvent.click(screen.getByRole("button", { name: dict.calculators.saveButton }));
+
+    expect(await screen.findByText("Mi simulación Fisher")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(dict.calculators.savedSuccess);
+
+    // Delete saved calculation
+    fireEvent.click(screen.getByRole("button", { name: dict.calculators.deleteSaved }));
+    expect(await screen.findByText(dict.calculators.savedEmpty)).toBeInTheDocument();
   });
 
   it("ComparatorWorkspace enforces min 2 assets and shows mixed currency warning", async () => {
