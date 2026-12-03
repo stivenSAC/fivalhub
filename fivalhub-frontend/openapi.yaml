@@ -499,6 +499,28 @@ paths:
               schema:
                 $ref: '#/components/schemas/InstrumentDetail'
           description: ''
+  /api/v1/instruments/{id_or_slug}/fundamentals/:
+    get:
+      operationId: instruments_fundamentals_retrieve
+      summary: Obtener métricas fundamentales según tipo de instrumento (N/D si no
+        aplica)
+      parameters:
+      - in: path
+        name: id_or_slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Instruments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentFundamentals'
+          description: ''
   /api/v1/instruments/{id_or_slug}/history/:
     get:
       operationId: instruments_history_list
@@ -1251,6 +1273,45 @@ components:
       - latest_quote
       - name
       - slug
+    InstrumentFundamentals:
+      type: object
+      properties:
+        instrument_id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        instrument_type:
+          type: string
+        currency:
+          type: string
+        applicable:
+          type: boolean
+        source:
+          type: string
+          nullable: true
+        form_type:
+          type: string
+          nullable: true
+        period_end:
+          type: string
+          nullable: true
+        metrics:
+          type: object
+          additionalProperties:
+            type: string
+            nullable: true
+      required:
+      - applicable
+      - currency
+      - form_type
+      - instrument_id
+      - instrument_type
+      - metrics
+      - period_end
+      - slug
+      - source
     InstrumentIdentifier:
       type: object
       properties:

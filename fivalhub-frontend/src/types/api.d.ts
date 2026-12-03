@@ -309,6 +309,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/instruments/{id_or_slug}/fundamentals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener métricas fundamentales según tipo de instrumento (N/D si no aplica) */
+        get: operations["instruments_fundamentals_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/instruments/{id_or_slug}/history/": {
         parameters: {
             query?: never;
@@ -642,6 +659,20 @@ export interface components {
             metadata?: unknown;
             readonly identifiers: components["schemas"]["InstrumentIdentifier"][];
             readonly latest_quote: components["schemas"]["Quote"] | null;
+        };
+        InstrumentFundamentals: {
+            /** Format: uuid */
+            instrument_id: string;
+            slug: string;
+            instrument_type: string;
+            currency: string;
+            applicable: boolean;
+            source: string | null;
+            form_type: string | null;
+            period_end: string | null;
+            metrics: {
+                [key: string]: string | null;
+            };
         };
         InstrumentIdentifier: {
             /** Format: uuid */
@@ -1372,6 +1403,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InstrumentDetail"];
+                };
+            };
+        };
+    };
+    instruments_fundamentals_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id_or_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentFundamentals"];
                 };
             };
         };

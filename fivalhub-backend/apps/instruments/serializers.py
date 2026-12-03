@@ -92,3 +92,15 @@ class InstrumentDetailSerializer(serializers.ModelSerializer):
         if quote is None:
             return None
         return QuoteSerializer(quote).data
+
+
+class InstrumentFundamentalsSerializer(serializers.Serializer):
+    instrument_id = serializers.UUIDField()
+    slug = serializers.SlugField()
+    instrument_type = serializers.CharField()
+    currency = serializers.CharField()
+    applicable = serializers.BooleanField()
+    source = serializers.CharField(allow_null=True)
+    form_type = serializers.CharField(allow_null=True)
+    period_end = serializers.CharField(allow_null=True)
+    metrics = serializers.DictField(child=serializers.CharField(allow_null=True))

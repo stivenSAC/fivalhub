@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 from apps.instruments.selectors import get_instrument_by_id_or_slug, search_instruments
 from apps.instruments.serializers import (
     InstrumentDetailSerializer,
+    InstrumentFundamentalsSerializer,
     InstrumentListSerializer,
 )
 from apps.market_data.models import HistoricalPrice
@@ -182,5 +183,51 @@ class InstrumentHistoryView(APIView):
         )
         return Response(
             HistoricalPriceSerializer(prices, many=True).data,
+            status=status.HTTP_200_OK,
+        )
+
+
+FUNDAMENTALS_APPLICABLE_TYPES = {"STOCK", "ETF", "REIT", "FUND"}
+
+
+class InstrumentFundamentalsView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(
+        tags=["Instruments"],
+        summary="Obtener métricas fundamentales según tipo de instrumento (N/D si no aplica)",
+        responses={200: InstrumentFundamentalsSerializer},
+    )
+    def get(self, request, id_or_slug: str):
+        instrument = get_instrument_by_id_or_slug(id_or_slug)
+        if instrument is None:
+            return Response(
+                {
+                    "error": {
+                        "code": "INSTRUMENT_NOT_FOUND",
+                        "message": "Instrument not found.",
+                    }
+                },
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        applicable = instrument.instrument_type in FUNDAMENTALS_APPLICABLE_TYPES
+        raw = (instrument.metadata or {}).get("fundamentals") or {}
+        metrics = raw.get("metrics") if (applicable and isinstance(raw.get("metrics"), dict)) else {}
+
+        payload = {
+            "instrument_id": instrument.id,
+            "slug": instrument.slug,
+            "instrument_type": instrument.instrument_type,
+            "currency": instrument.currency,
+            "applicable": applicable,
+            "source": raw.get("source") if applicable else None,
+            "form_type": raw.get("form_type") if applicable else None,
+            "period_end": raw.get("period_end") if applicable else None,
+            "metrics": metrics,
+        }
+        return Response(
+            InstrumentFundamentalsSerializer(payload).data,
             status=status.HTTP_200_OK,
         )
