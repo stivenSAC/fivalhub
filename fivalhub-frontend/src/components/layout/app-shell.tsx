@@ -18,6 +18,7 @@ import {
   LogOut,
   Monitor,
   Moon,
+  Newspaper,
   SlidersHorizontal,
   Sun,
   UserPlus,
@@ -86,6 +87,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     { href: `/${locale}/compare`, label: dict.nav.compare, icon: GitCompareArrows, exact: false },
     { href: `/${locale}/calculators`, label: dict.nav.calculators, icon: Calculator, exact: false },
     { href: `/${locale}/economy`, label: dict.nav.economy, icon: Globe, exact: false },
+    { href: `/${locale}/news`, label: dict.nav.news, icon: Newspaper, exact: false },
   ];
 
   const navSpace = [

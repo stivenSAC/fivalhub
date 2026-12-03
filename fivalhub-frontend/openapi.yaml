@@ -1640,6 +1640,71 @@ paths:
               schema:
                 $ref: '#/components/schemas/MarketOverview'
           description: ''
+  /api/v1/news/:
+    get:
+      operationId: news_list
+      summary: Listar noticias financieras con fuente original, licencia y atribución
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - CRYPTO
+          - EARNINGS
+          - GENERAL
+          - MACRO
+          - MARKETS
+          - PERSONAL_FINANCE
+      - in: query
+        name: instrument
+        schema:
+          type: string
+        description: Slug del instrumento
+      - in: query
+        name: language
+        schema:
+          type: string
+        description: es o en
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: source
+        schema:
+          type: string
+        description: Código de la fuente
+      tags:
+      - News
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NewsArticle'
+          description: ''
+  /api/v1/news/sources/:
+    get:
+      operationId: news_sources_list
+      summary: Listar fuentes de noticias activas y su tipo de licencia
+      tags:
+      - News
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NewsSource'
+          description: ''
   /api/v1/notifications/:
     get:
       operationId: notifications_list
@@ -3868,6 +3933,129 @@ components:
       - principal_paid
       - remaining_balance
       - year
+    NewsArticle:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        original_url:
+          type: string
+          format: uri
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+        language:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/NewsCategoryEnum'
+          readOnly: true
+        source_name:
+          type: string
+          readOnly: true
+        source_code:
+          type: string
+          readOnly: true
+        source_website:
+          type: string
+          readOnly: true
+        license_type:
+          type: string
+          readOnly: true
+        attribution_required:
+          type: boolean
+          readOnly: true
+        related_instruments:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelatedInstrumentSummary'
+          readOnly: true
+      required:
+      - attribution_required
+      - category
+      - id
+      - language
+      - license_type
+      - original_url
+      - published_at
+      - related_instruments
+      - source_code
+      - source_name
+      - source_website
+      - summary
+      - title
+    NewsCategoryEnum:
+      enum:
+      - MARKETS
+      - MACRO
+      - CRYPTO
+      - EARNINGS
+      - PERSONAL_FINANCE
+      - GENERAL
+      type: string
+      description: |-
+        * `MARKETS` - Markets
+        * `MACRO` - Macroeconomy
+        * `CRYPTO` - Crypto
+        * `EARNINGS` - Earnings
+        * `PERSONAL_FINANCE` - Personal Finance
+        * `GENERAL` - General
+    NewsSource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        website:
+          type: string
+          format: uri
+          readOnly: true
+        license_type:
+          type: string
+          readOnly: true
+        attribution_required:
+          type: boolean
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/NewsSourceStatusEnum'
+          readOnly: true
+      required:
+      - attribution_required
+      - code
+      - id
+      - license_type
+      - name
+      - status
+      - website
+    NewsSourceStatusEnum:
+      enum:
+      - ACTIVE
+      - PAUSED
+      - DISABLED
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `PAUSED` - Paused
+        * `DISABLED` - Disabled
     NormalizedSeriesPoint:
       type: object
       properties:
@@ -4906,6 +5094,20 @@ components:
       required:
       - email
       - message
+    RelatedInstrumentSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+      required:
+      - id
+      - name
+      - slug
     RetirementRequest:
       type: object
       properties:

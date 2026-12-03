@@ -867,6 +867,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/news/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar noticias financieras con fuente original, licencia y atribución */
+        get: operations["news_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/news/sources/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar fuentes de noticias activas y su tipo de licencia */
+        get: operations["news_sources_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/": {
         parameters: {
             query?: never;
@@ -1818,6 +1852,52 @@ export interface components {
             /** Format: decimal */
             remaining_balance: string;
         };
+        NewsArticle: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly title: string;
+            readonly summary: string;
+            /** Format: uri */
+            readonly original_url: string;
+            /** Format: date-time */
+            readonly published_at: string;
+            readonly language: string;
+            readonly category: components["schemas"]["NewsCategoryEnum"];
+            readonly source_name: string;
+            readonly source_code: string;
+            readonly source_website: string;
+            readonly license_type: string;
+            readonly attribution_required: boolean;
+            readonly related_instruments: components["schemas"]["RelatedInstrumentSummary"][];
+        };
+        /**
+         * @description * `MARKETS` - Markets
+         *     * `MACRO` - Macroeconomy
+         *     * `CRYPTO` - Crypto
+         *     * `EARNINGS` - Earnings
+         *     * `PERSONAL_FINANCE` - Personal Finance
+         *     * `GENERAL` - General
+         * @enum {string}
+         */
+        NewsCategoryEnum: "MARKETS" | "MACRO" | "CRYPTO" | "EARNINGS" | "PERSONAL_FINANCE" | "GENERAL";
+        NewsSource: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly code: string;
+            /** Format: uri */
+            readonly website: string;
+            readonly license_type: string;
+            readonly attribution_required: boolean;
+            readonly status: components["schemas"]["NewsSourceStatusEnum"];
+        };
+        /**
+         * @description * `ACTIVE` - Active
+         *     * `PAUSED` - Paused
+         *     * `DISABLED` - Disabled
+         * @enum {string}
+         */
+        NewsSourceStatusEnum: "ACTIVE" | "PAUSED" | "DISABLED";
         NormalizedSeriesPoint: {
             /** Format: date-time */
             timestamp: string;
@@ -2259,6 +2339,12 @@ export interface components {
             /** Format: email */
             email: string;
             message: string;
+        };
+        RelatedInstrumentSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
         };
         RetirementRequest: {
             current_age: number;
@@ -3977,6 +4063,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketOverview"];
+                };
+            };
+        };
+    };
+    news_list: {
+        parameters: {
+            query?: {
+                category?: "CRYPTO" | "EARNINGS" | "GENERAL" | "MACRO" | "MARKETS" | "PERSONAL_FINANCE";
+                /** @description Slug del instrumento */
+                instrument?: string;
+                /** @description es o en */
+                language?: string;
+                q?: string;
+                /** @description Código de la fuente */
+                source?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsArticle"][];
+                };
+            };
+        };
+    };
+    news_sources_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsSource"][];
                 };
             };
         };

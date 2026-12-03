@@ -14,6 +14,7 @@
     "compare": "Compare",
     "calculators": "Calculators",
     "economy": "Economy",
+    "news": "News",
     "dashboard": "My Space",
     "portfolios": "Portfolios",
     "finance": "Finance",
@@ -452,5 +453,14 @@
     "colSource": "Source",
     "publishedLabel": "Published",
     "errorGeneric": "Could not load macroeconomic data."
+  },
+  "news": {
+    "title": "Financial News",
+    "subtitle": "Verified summaries from licensed sources with explicit attribution and direct links to the original article.",
+    "allCategories": "All",
+    "searchPlaceholder": "Search headlines or topics...",
+    "readOriginal": "Read original source",
+    "empty": "No news articles available for the selected filter.",
+    "errorGeneric": "Could not load financial news."
   }
 }

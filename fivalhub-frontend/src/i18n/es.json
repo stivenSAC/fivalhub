@@ -14,6 +14,7 @@
     "compare": "Comparador",
     "calculators": "Calculadoras",
     "economy": "Economía",
+    "news": "Noticias",
     "dashboard": "Mi Espacio",
     "portfolios": "Portafolios",
     "finance": "Finanzas",
@@ -452,5 +453,14 @@
     "colSource": "Fuente",
     "publishedLabel": "Publicado",
     "errorGeneric": "No se pudieron cargar los datos macroeconómicos."
+  },
+  "news": {
+    "title": "Noticias Financieras",
+    "subtitle": "Resúmenes verificados de fuentes licenciadas con atribución explícita y enlace directo al artículo original.",
+    "allCategories": "Todas",
+    "searchPlaceholder": "Buscar titulares o temas...",
+    "readOriginal": "Leer fuente original",
+    "empty": "No hay noticias disponibles para el filtro seleccionado.",
+    "errorGeneric": "No se pudieron cargar las noticias."
   }
 }

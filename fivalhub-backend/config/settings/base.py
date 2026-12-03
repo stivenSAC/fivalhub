@@ -173,6 +173,8 @@ SPECTACULAR_SETTINGS = {
         "SavingsGoalStatusEnum": "apps.personal_finance.models.SavingsGoal.Status",
         "AlertFrequencyEnum": "apps.alerts.models.Alert.Frequency",
         "EconomicFrequencyEnum": "apps.economic_data.models.EconomicIndicator.Frequency",
+        "NewsSourceStatusEnum": "apps.news.models.NewsSource.Status",
+        "NewsCategoryEnum": "apps.news.models.NewsArticle.Category",
     },
 }
 
