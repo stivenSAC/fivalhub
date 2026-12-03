@@ -160,6 +160,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/brokers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar directorio de brokers por país, regulación y activos soportados */
+        get: operations["brokers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/brokers/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar ficha detallada de un broker por slug */
+        get: operations["brokers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/break-even/": {
         parameters: {
             query?: never;
@@ -445,6 +479,23 @@ export interface paths {
         get: operations["calendar_events_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comparisons/brokers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comparar 2 a 5 brokers por país, comisiones, depósito mínimo y regulación */
+        post: operations["comparisons_brokers_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1177,6 +1228,45 @@ export interface components {
             /** Format: decimal */
             break_even_revenue: string;
         };
+        Broker: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly slug: string;
+            /** Format: uri */
+            readonly website: string;
+            /** Format: uri */
+            readonly logo_url: string;
+            readonly description_es: string;
+            readonly description_en: string;
+            readonly headquarters_country: string;
+            readonly supported_countries: unknown;
+            readonly regulators: unknown;
+            readonly supported_assets: unknown;
+            readonly base_currencies: unknown;
+            /** Format: decimal */
+            min_deposit: string;
+            readonly min_deposit_currency: string;
+            readonly stock_commission_text: string;
+            /** Format: decimal */
+            fx_fee_percent: string;
+            readonly inactivity_fee_text: string;
+            readonly has_fractional_shares: boolean;
+            readonly has_demo_account: boolean;
+            /** Format: uri */
+            readonly affiliate_url: string;
+        };
+        BrokerComparisonRequest: {
+            brokers: string[];
+            country_code?: string | null;
+        };
+        BrokerComparisonResponse: {
+            country_code: string | null;
+            lowest_min_deposit_slug: string;
+            lowest_fx_fee_slug: string;
+            common_regulators: string[];
+            brokers: components["schemas"]["ComparedBroker"][];
+        };
         Budget: {
             /** Format: uuid */
             readonly id: string;
@@ -1245,6 +1335,29 @@ export interface components {
          * @enum {string}
          */
         CategoryTypeEnum: "INCOME" | "EXPENSE";
+        ComparedBroker: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            /** Format: uri */
+            website: string;
+            headquarters_country: string;
+            supported_countries: string[];
+            regulators: string[];
+            supported_assets: string[];
+            base_currencies: string[];
+            /** Format: decimal */
+            min_deposit: string;
+            min_deposit_currency: string;
+            stock_commission_text: string;
+            /** Format: decimal */
+            fx_fee_percent: string;
+            inactivity_fee_text: string;
+            has_fractional_shares: boolean;
+            has_demo_account: boolean;
+            available_in_country: boolean | null;
+        };
         ComparedInstrument: {
             /** Format: uuid */
             id: string;
@@ -2915,6 +3028,54 @@ export interface operations {
             };
         };
     };
+    brokers_list: {
+        parameters: {
+            query?: {
+                /** @description Ej. STOCK, ETF, CRYPTO */
+                asset_type?: string;
+                /** @description ISO-2 (ej. US, CO, ES) */
+                country?: string;
+                q?: string;
+                /** @description Ej. SEC, FINRA, FCA, CNMV */
+                regulator?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Broker"][];
+                };
+            };
+        };
+    };
+    brokers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Broker"];
+                };
+            };
+        };
+    };
     calculators_break_even_create: {
         parameters: {
             query?: never;
@@ -3378,6 +3539,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EconomicEvent"][];
+                };
+            };
+        };
+    };
+    comparisons_brokers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrokerComparisonRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BrokerComparisonRequest"];
+                "multipart/form-data": components["schemas"]["BrokerComparisonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrokerComparisonResponse"];
                 };
             };
         };

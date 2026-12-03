@@ -16,6 +16,7 @@
     "economy": "Economy",
     "news": "News",
     "calendar": "Calendar",
+    "brokers": "Brokers",
     "dashboard": "My Space",
     "portfolios": "Portfolios",
     "finance": "Finance",
@@ -479,5 +480,27 @@
     "colActual": "Actual",
     "empty": "No events scheduled for the selected filters.",
     "errorGeneric": "Could not load economic calendar."
+  },
+  "brokers": {
+    "title": "Broker Directory & Comparator",
+    "subtitle": "Inspect regulation, commissions, minimum deposit, and country availability, and compare up to 5 brokers side by side.",
+    "countryPlaceholder": "Country (e.g. US, CO, ES)",
+    "searchPlaceholder": "Search broker...",
+    "compareButton": "Compare selected",
+    "comparing": "Comparing...",
+    "minTwo": "Select at least 2 brokers to compare.",
+    "comparisonTitle": "Broker Comparison",
+    "colBroker": "Broker",
+    "colRegulators": "Regulation",
+    "colMinDeposit": "Min. deposit",
+    "colCommission": "Stock commission",
+    "colFxFee": "FX fee",
+    "colFractional": "Fractional shares",
+    "colDemo": "Demo account",
+    "yes": "Yes",
+    "no": "No",
+    "lowestBadge": "Lowest",
+    "empty": "No brokers matched the selected filters.",
+    "errorGeneric": "Could not load broker directory."
   }
 }

@@ -105,3 +105,90 @@ def compare_instruments(*, identifiers: list[str], range_key: str = "1M") -> dic
         "mixed_currencies": len(currencies) > 1,
         "instruments": items,
     }
+
+
+def _resolve_broker(identifier: str):
+    from uuid import UUID
+
+    from apps.brokers.models import Broker
+
+    try:
+        uid = UUID(str(identifier))
+        broker = Broker.objects.filter(id=uid, is_active=True).first()
+    except (ValueError, TypeError):
+        broker = Broker.objects.filter(slug=identifier, is_active=True).first()
+
+    if broker is None:
+        raise ComparisonError(
+            "BROKER_NOT_FOUND",
+            f"Broker '{identifier}' was not found.",
+            status_code=404,
+        )
+    return broker
+
+
+def compare_brokers(
+    *,
+    identifiers: list[str],
+    country_code: str | None = None,
+) -> dict:
+    resolved = []
+    seen_ids = set()
+    for ident in identifiers:
+        broker = _resolve_broker(ident)
+        if broker.id in seen_ids:
+            continue
+        seen_ids.add(broker.id)
+        resolved.append(broker)
+
+    if len(resolved) < 2:
+        raise ComparisonError(
+            "MIN_BROKERS_REQUIRED",
+            "At least 2 distinct brokers are required for comparison.",
+            status_code=400,
+        )
+
+    ccy_filter = country_code.upper() if country_code else None
+    lowest_deposit = min(resolved, key=lambda b: b.min_deposit)
+    lowest_fx = min(resolved, key=lambda b: b.fx_fee_percent)
+
+    reg_sets = [set(str(r).upper() for r in (b.regulators or [])) for b in resolved]
+    common_regulators = sorted(set.intersection(*reg_sets)) if reg_sets else []
+
+    items = []
+    for b in resolved:
+        supported_upper = [str(c).upper() for c in (b.supported_countries or [])]
+        avail = (
+            (ccy_filter in supported_upper or b.headquarters_country.upper() == ccy_filter)
+            if ccy_filter
+            else None
+        )
+        items.append(
+            {
+                "id": b.id,
+                "name": b.name,
+                "slug": b.slug,
+                "website": b.website,
+                "headquarters_country": b.headquarters_country,
+                "supported_countries": b.supported_countries,
+                "regulators": b.regulators,
+                "supported_assets": b.supported_assets,
+                "base_currencies": b.base_currencies,
+                "min_deposit": b.min_deposit,
+                "min_deposit_currency": b.min_deposit_currency,
+                "stock_commission_text": b.stock_commission_text,
+                "fx_fee_percent": b.fx_fee_percent,
+                "inactivity_fee_text": b.inactivity_fee_text,
+                "has_fractional_shares": b.has_fractional_shares,
+                "has_demo_account": b.has_demo_account,
+                "available_in_country": avail,
+            }
+        )
+
+    return {
+        "country_code": ccy_filter,
+        "lowest_min_deposit_slug": lowest_deposit.slug,
+        "lowest_fx_fee_slug": lowest_fx.slug,
+        "common_regulators": common_regulators,
+        "brokers": items,
+    }

@@ -325,6 +325,64 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthErrorResponse'
           description: ''
+  /api/v1/brokers/:
+    get:
+      operationId: brokers_list
+      summary: Listar directorio de brokers por país, regulación y activos soportados
+      parameters:
+      - in: query
+        name: asset_type
+        schema:
+          type: string
+        description: Ej. STOCK, ETF, CRYPTO
+      - in: query
+        name: country
+        schema:
+          type: string
+        description: ISO-2 (ej. US, CO, ES)
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: regulator
+        schema:
+          type: string
+        description: Ej. SEC, FINRA, FCA, CNMV
+      tags:
+      - Brokers
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Broker'
+          description: ''
+  /api/v1/brokers/{slug}/:
+    get:
+      operationId: brokers_retrieve
+      summary: Consultar ficha detallada de un broker por slug
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Brokers
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Broker'
+          description: ''
   /api/v1/calculators/break-even/:
     post:
       operationId: calculators_break_even_create
@@ -860,6 +918,33 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/EconomicEvent'
+          description: ''
+  /api/v1/comparisons/brokers/:
+    post:
+      operationId: comparisons_brokers_create
+      summary: Comparar 2 a 5 brokers por país, comisiones, depósito mínimo y regulación
+      tags:
+      - Comparisons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrokerComparisonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrokerComparisonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BrokerComparisonRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrokerComparisonResponse'
           description: ''
   /api/v1/comparisons/instruments/:
     post:
@@ -2315,6 +2400,135 @@ components:
       - break_even_units
       - contribution_margin_per_unit
       - contribution_margin_ratio_percent
+    Broker:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        website:
+          type: string
+          format: uri
+          readOnly: true
+        logo_url:
+          type: string
+          format: uri
+          readOnly: true
+        description_es:
+          type: string
+          readOnly: true
+        description_en:
+          type: string
+          readOnly: true
+        headquarters_country:
+          type: string
+          readOnly: true
+        supported_countries:
+          readOnly: true
+        regulators:
+          readOnly: true
+        supported_assets:
+          readOnly: true
+        base_currencies:
+          readOnly: true
+        min_deposit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        min_deposit_currency:
+          type: string
+          readOnly: true
+        stock_commission_text:
+          type: string
+          readOnly: true
+        fx_fee_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        inactivity_fee_text:
+          type: string
+          readOnly: true
+        has_fractional_shares:
+          type: boolean
+          readOnly: true
+        has_demo_account:
+          type: boolean
+          readOnly: true
+        affiliate_url:
+          type: string
+          format: uri
+          readOnly: true
+      required:
+      - affiliate_url
+      - base_currencies
+      - description_en
+      - description_es
+      - fx_fee_percent
+      - has_demo_account
+      - has_fractional_shares
+      - headquarters_country
+      - id
+      - inactivity_fee_text
+      - logo_url
+      - min_deposit
+      - min_deposit_currency
+      - name
+      - regulators
+      - slug
+      - stock_commission_text
+      - supported_assets
+      - supported_countries
+      - website
+    BrokerComparisonRequest:
+      type: object
+      properties:
+        brokers:
+          type: array
+          items:
+            type: string
+            maxLength: 140
+          maxItems: 5
+          minItems: 2
+        country_code:
+          type: string
+          nullable: true
+          maxLength: 3
+      required:
+      - brokers
+    BrokerComparisonResponse:
+      type: object
+      properties:
+        country_code:
+          type: string
+          nullable: true
+        lowest_min_deposit_slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        lowest_fx_fee_slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        common_regulators:
+          type: array
+          items:
+            type: string
+        brokers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComparedBroker'
+      required:
+      - brokers
+      - common_regulators
+      - country_code
+      - lowest_fx_fee_slug
+      - lowest_min_deposit_slug
     Budget:
       type: object
       properties:
@@ -2464,6 +2678,77 @@ components:
       description: |-
         * `INCOME` - Income
         * `EXPENSE` - Expense
+    ComparedBroker:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        website:
+          type: string
+          format: uri
+        headquarters_country:
+          type: string
+        supported_countries:
+          type: array
+          items:
+            type: string
+        regulators:
+          type: array
+          items:
+            type: string
+        supported_assets:
+          type: array
+          items:
+            type: string
+        base_currencies:
+          type: array
+          items:
+            type: string
+        min_deposit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        min_deposit_currency:
+          type: string
+        stock_commission_text:
+          type: string
+        fx_fee_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        inactivity_fee_text:
+          type: string
+        has_fractional_shares:
+          type: boolean
+        has_demo_account:
+          type: boolean
+        available_in_country:
+          type: boolean
+          nullable: true
+      required:
+      - available_in_country
+      - base_currencies
+      - fx_fee_percent
+      - has_demo_account
+      - has_fractional_shares
+      - headquarters_country
+      - id
+      - inactivity_fee_text
+      - min_deposit
+      - min_deposit_currency
+      - name
+      - regulators
+      - slug
+      - stock_commission_text
+      - supported_assets
+      - supported_countries
+      - website
     ComparedInstrument:
       type: object
       properties:

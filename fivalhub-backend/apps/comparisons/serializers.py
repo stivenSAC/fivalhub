@@ -46,3 +46,46 @@ class InstrumentComparisonResponseSerializer(serializers.Serializer):
     currencies = serializers.ListField(child=serializers.CharField())
     mixed_currencies = serializers.BooleanField()
     instruments = ComparedInstrumentSerializer(many=True)
+
+
+class BrokerComparisonRequestSerializer(serializers.Serializer):
+    brokers = serializers.ListField(
+        child=serializers.CharField(max_length=140),
+        min_length=2,
+        max_length=5,
+    )
+    country_code = serializers.CharField(
+        max_length=3, required=False, allow_null=True, allow_blank=True, default=None
+    )
+
+
+class ComparedBrokerSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    slug = serializers.SlugField()
+    website = serializers.URLField()
+    headquarters_country = serializers.CharField()
+    supported_countries = serializers.ListField(child=serializers.CharField())
+    regulators = serializers.ListField(child=serializers.CharField())
+    supported_assets = serializers.ListField(child=serializers.CharField())
+    base_currencies = serializers.ListField(child=serializers.CharField())
+    min_deposit = serializers.DecimalField(
+        max_digits=14, decimal_places=2, coerce_to_string=True
+    )
+    min_deposit_currency = serializers.CharField()
+    stock_commission_text = serializers.CharField()
+    fx_fee_percent = serializers.DecimalField(
+        max_digits=8, decimal_places=4, coerce_to_string=True
+    )
+    inactivity_fee_text = serializers.CharField()
+    has_fractional_shares = serializers.BooleanField()
+    has_demo_account = serializers.BooleanField()
+    available_in_country = serializers.BooleanField(allow_null=True)
+
+
+class BrokerComparisonResponseSerializer(serializers.Serializer):
+    country_code = serializers.CharField(allow_null=True)
+    lowest_min_deposit_slug = serializers.SlugField()
+    lowest_fx_fee_slug = serializers.SlugField()
+    common_regulators = serializers.ListField(child=serializers.CharField())
+    brokers = ComparedBrokerSerializer(many=True)

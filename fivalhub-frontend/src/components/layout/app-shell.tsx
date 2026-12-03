@@ -7,6 +7,7 @@ import {
   BarChart3,
   Bell,
   Briefcase,
+  Building2,
   Calculator,
   CalendarDays,
   ChevronLeft,
@@ -90,6 +91,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     { href: `/${locale}/economy`, label: dict.nav.economy, icon: Globe, exact: false },
     { href: `/${locale}/news`, label: dict.nav.news, icon: Newspaper, exact: false },
     { href: `/${locale}/calendar`, label: dict.nav.calendar, icon: CalendarDays, exact: false },
+    { href: `/${locale}/brokers`, label: dict.nav.brokers, icon: Building2, exact: false },
   ];
 
   const navSpace = [

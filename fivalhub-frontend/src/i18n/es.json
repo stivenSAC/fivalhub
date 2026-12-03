@@ -16,6 +16,7 @@
     "economy": "Economía",
     "news": "Noticias",
     "calendar": "Calendario",
+    "brokers": "Brokers",
     "dashboard": "Mi Espacio",
     "portfolios": "Portafolios",
     "finance": "Finanzas",
@@ -479,5 +480,27 @@
     "colActual": "Actual",
     "empty": "No hay eventos programados para los filtros seleccionados.",
     "errorGeneric": "No se pudo cargar el calendario económico."
+  },
+  "brokers": {
+    "title": "Directorio y Comparador de Brokers",
+    "subtitle": "Consulta regulación, comisiones, depósito mínimo y disponibilidad por país, y compara hasta 5 brokers lado a lado.",
+    "countryPlaceholder": "País (ej. US, CO, ES)",
+    "searchPlaceholder": "Buscar broker...",
+    "compareButton": "Comparar seleccionados",
+    "comparing": "Comparando...",
+    "minTwo": "Selecciona al menos 2 brokers para comparar.",
+    "comparisonTitle": "Comparativa de Brokers",
+    "colBroker": "Broker",
+    "colRegulators": "Regulación",
+    "colMinDeposit": "Depósito mín.",
+    "colCommission": "Comisión acciones",
+    "colFxFee": "Comisión FX",
+    "colFractional": "Fraccionadas",
+    "colDemo": "Cuenta demo",
+    "yes": "Sí",
+    "no": "No",
+    "lowestBadge": "Más bajo",
+    "empty": "No se encontraron brokers para los filtros seleccionados.",
+    "errorGeneric": "No se pudo cargar la información de brokers."
   }
 }
