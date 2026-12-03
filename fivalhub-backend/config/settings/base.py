@@ -171,6 +171,8 @@ SPECTACULAR_SETTINGS = {
         "PersonalTransactionTypeEnum": "apps.personal_finance.models.PersonalTransaction.TransactionType",
         "InstrumentStatusEnum": "apps.instruments.models.Instrument.Status",
         "SavingsGoalStatusEnum": "apps.personal_finance.models.SavingsGoal.Status",
+        "AlertFrequencyEnum": "apps.alerts.models.Alert.Frequency",
+        "EconomicFrequencyEnum": "apps.economic_data.models.EconomicIndicator.Frequency",
     },
 }
 

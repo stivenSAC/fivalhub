@@ -833,6 +833,91 @@ paths:
               schema:
                 $ref: '#/components/schemas/InstrumentComparisonResponse'
           description: ''
+  /api/v1/economy/countries/:
+    get:
+      operationId: economy_countries_list
+      summary: Listar países con cobertura macroeconómica
+      tags:
+      - Economy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EconomyCountry'
+          description: ''
+  /api/v1/economy/indicators/:
+    get:
+      operationId: economy_indicators_list
+      summary: Listar indicadores macroeconómicos con última observación y procedencia
+      parameters:
+      - in: query
+        name: country_code
+        schema:
+          type: string
+      - in: query
+        name: frequency
+        schema:
+          type: string
+          enum:
+          - ANNUAL
+          - DAILY
+          - MONTHLY
+          - QUARTERLY
+          - WEEKLY
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - Economy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EconomicIndicator'
+          description: ''
+  /api/v1/economy/indicators/{id}/history/:
+    get:
+      operationId: economy_indicators_history_retrieve
+      summary: Consultar serie histórica de observaciones macroeconómicas
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+        description: YYYY-MM-DD
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: start_date
+        schema:
+          type: string
+        description: YYYY-MM-DD
+      tags:
+      - Economy
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EconomicIndicatorHistory'
+          description: ''
   /api/v1/exchanges/:
     get:
       operationId: exchanges_list
@@ -1963,7 +2048,7 @@ components:
           readOnly: true
         frequency:
           allOf:
-          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/AlertFrequencyEnum'
           readOnly: true
         last_triggered_at:
           type: string
@@ -2015,11 +2100,21 @@ components:
           minLength: 3
         frequency:
           allOf:
-          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/AlertFrequencyEnum'
           default: ONCE
       required:
       - condition_type
       - threshold
+    AlertFrequencyEnum:
+      enum:
+      - ONCE
+      - DAILY
+      - ALWAYS
+      type: string
+      description: |-
+        * `ONCE` - Once
+        * `DAILY` - Daily
+        * `ALWAYS` - Always
     AllocationSlice:
       type: object
       properties:
@@ -2638,6 +2733,147 @@ components:
       - cumulative_dividends
       - portfolio_value
       - year
+    EconomicFrequencyEnum:
+      enum:
+      - DAILY
+      - WEEKLY
+      - MONTHLY
+      - QUARTERLY
+      - ANNUAL
+      type: string
+      description: |-
+        * `DAILY` - Daily
+        * `WEEKLY` - Weekly
+        * `MONTHLY` - Monthly
+        * `QUARTERLY` - Quarterly
+        * `ANNUAL` - Annual
+    EconomicIndicator:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        unit:
+          type: string
+          readOnly: true
+        frequency:
+          allOf:
+          - $ref: '#/components/schemas/EconomicFrequencyEnum'
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        source_name:
+          type: string
+          readOnly: true
+        source_code:
+          type: string
+          readOnly: true
+        attribution_text:
+          type: string
+          readOnly: true
+        latest_value:
+          type: string
+          nullable: true
+          readOnly: true
+        latest_period_date:
+          type: string
+          nullable: true
+          readOnly: true
+        latest_publication_date:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - attribution_text
+      - code
+      - country_code
+      - description
+      - frequency
+      - id
+      - latest_period_date
+      - latest_publication_date
+      - latest_value
+      - name
+      - source_code
+      - source_name
+      - unit
+    EconomicIndicatorHistory:
+      type: object
+      properties:
+        indicator:
+          $ref: '#/components/schemas/EconomicIndicator'
+        observations:
+          type: array
+          items:
+            $ref: '#/components/schemas/EconomicObservation'
+      required:
+      - indicator
+      - observations
+    EconomicObservation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        period_date:
+          type: string
+          format: date
+          readOnly: true
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,6})?$
+        publication_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        revision_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        source_name:
+          type: string
+          readOnly: true
+        source_code:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - period_date
+      - publication_date
+      - revision_date
+      - source_code
+      - source_name
+      - value
+    EconomyCountry:
+      type: object
+      properties:
+        country_code:
+          type: string
+        indicators_count:
+          type: integer
+        latest_period_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - country_code
+      - indicators_count
+      - latest_period_date
     EmergencyFundRequest:
       type: object
       properties:
@@ -2997,16 +3233,6 @@ components:
       required:
       - account_type
       - name
-    FrequencyEnum:
-      enum:
-      - ONCE
-      - DAILY
-      - ALWAYS
-      type: string
-      description: |-
-        * `ONCE` - Once
-        * `DAILY` - Daily
-        * `ALWAYS` - Always
     HealthCheck:
       type: object
       properties:
@@ -3781,7 +4007,7 @@ components:
         is_active:
           type: boolean
         frequency:
-          $ref: '#/components/schemas/FrequencyEnum'
+          $ref: '#/components/schemas/AlertFrequencyEnum'
     PatchedFinancialAccountUpdate:
       type: object
       properties:

@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   GitCompareArrows,
+  Globe,
   Home,
   LayoutDashboard,
   LogIn,
@@ -84,6 +85,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     { href: `/${locale}/markets`, label: dict.nav.markets, icon: BarChart3, exact: false },
     { href: `/${locale}/compare`, label: dict.nav.compare, icon: GitCompareArrows, exact: false },
     { href: `/${locale}/calculators`, label: dict.nav.calculators, icon: Calculator, exact: false },
+    { href: `/${locale}/economy`, label: dict.nav.economy, icon: Globe, exact: false },
   ];
 
   const navSpace = [

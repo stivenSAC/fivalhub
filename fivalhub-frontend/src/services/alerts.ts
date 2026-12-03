@@ -8,7 +8,7 @@ export type Alert = components["schemas"]["Alert"];
 export type AlertCreate = components["schemas"]["AlertCreate"];
 export type AlertUpdate = components["schemas"]["PatchedAlertUpdate"];
 export type AlertConditionType = components["schemas"]["ConditionTypeEnum"];
-export type AlertFrequency = components["schemas"]["FrequencyEnum"];
+export type AlertFrequency = components["schemas"]["AlertFrequencyEnum"];
 export type Notification = components["schemas"]["Notification"];
 export type MarkAllReadResponse = components["schemas"]["MarkAllReadResponse"];
 

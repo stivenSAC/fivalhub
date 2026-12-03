@@ -451,6 +451,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/economy/countries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar países con cobertura macroeconómica */
+        get: operations["economy_countries_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/economy/indicators/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar indicadores macroeconómicos con última observación y procedencia */
+        get: operations["economy_indicators_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/economy/indicators/{id}/history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar serie histórica de observaciones macroeconómicas */
+        get: operations["economy_indicators_history_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exchanges/": {
         parameters: {
             query?: never;
@@ -1016,7 +1067,7 @@ export interface components {
             threshold: string;
             readonly currency: string;
             readonly is_active: boolean;
-            readonly frequency: components["schemas"]["FrequencyEnum"];
+            readonly frequency: components["schemas"]["AlertFrequencyEnum"];
             /** Format: date-time */
             readonly last_triggered_at: string | null;
             /** Format: date-time */
@@ -1033,8 +1084,15 @@ export interface components {
             threshold: string;
             currency?: string | null;
             /** @default ONCE */
-            frequency: components["schemas"]["FrequencyEnum"];
+            frequency: components["schemas"]["AlertFrequencyEnum"];
         };
+        /**
+         * @description * `ONCE` - Once
+         *     * `DAILY` - Daily
+         *     * `ALWAYS` - Always
+         * @enum {string}
+         */
+        AlertFrequencyEnum: "ONCE" | "DAILY" | "ALWAYS";
         AllocationSlice: {
             label: string;
             key: string;
@@ -1307,6 +1365,55 @@ export interface components {
             /** Format: decimal */
             portfolio_value: string;
         };
+        /**
+         * @description * `DAILY` - Daily
+         *     * `WEEKLY` - Weekly
+         *     * `MONTHLY` - Monthly
+         *     * `QUARTERLY` - Quarterly
+         *     * `ANNUAL` - Annual
+         * @enum {string}
+         */
+        EconomicFrequencyEnum: "DAILY" | "WEEKLY" | "MONTHLY" | "QUARTERLY" | "ANNUAL";
+        EconomicIndicator: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly code: string;
+            readonly country_code: string;
+            readonly unit: string;
+            readonly frequency: components["schemas"]["EconomicFrequencyEnum"];
+            readonly description: string;
+            readonly source_name: string;
+            readonly source_code: string;
+            readonly attribution_text: string;
+            readonly latest_value: string | null;
+            readonly latest_period_date: string | null;
+            readonly latest_publication_date: string | null;
+        };
+        EconomicIndicatorHistory: {
+            indicator: components["schemas"]["EconomicIndicator"];
+            observations: components["schemas"]["EconomicObservation"][];
+        };
+        EconomicObservation: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date */
+            readonly period_date: string;
+            /** Format: decimal */
+            value: string;
+            /** Format: date */
+            readonly publication_date: string | null;
+            /** Format: date */
+            readonly revision_date: string | null;
+            readonly source_name: string;
+            readonly source_code: string;
+        };
+        EconomyCountry: {
+            country_code: string;
+            indicators_count: number;
+            /** Format: date */
+            latest_period_date: string | null;
+        };
         EmergencyFundRequest: {
             /** Format: decimal */
             monthly_essential_expenses: string;
@@ -1449,13 +1556,6 @@ export interface components {
              */
             initial_balance: string;
         };
-        /**
-         * @description * `ONCE` - Once
-         *     * `DAILY` - Daily
-         *     * `ALWAYS` - Always
-         * @enum {string}
-         */
-        FrequencyEnum: "ONCE" | "DAILY" | "ALWAYS";
         HealthCheck: {
             status: string;
             database: string;
@@ -1776,7 +1876,7 @@ export interface components {
             /** Format: decimal */
             threshold?: string;
             is_active?: boolean;
-            frequency?: components["schemas"]["FrequencyEnum"];
+            frequency?: components["schemas"]["AlertFrequencyEnum"];
         };
         PatchedFinancialAccountUpdate: {
             name?: string;
@@ -3137,6 +3237,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InstrumentComparisonResponse"];
+                };
+            };
+        };
+    };
+    economy_countries_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EconomyCountry"][];
+                };
+            };
+        };
+    };
+    economy_indicators_list: {
+        parameters: {
+            query?: {
+                country_code?: string;
+                frequency?: "ANNUAL" | "DAILY" | "MONTHLY" | "QUARTERLY" | "WEEKLY";
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EconomicIndicator"][];
+                };
+            };
+        };
+    };
+    economy_indicators_history_retrieve: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DD */
+                end_date?: string;
+                /** @description YYYY-MM-DD */
+                start_date?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EconomicIndicatorHistory"];
                 };
             };
         };

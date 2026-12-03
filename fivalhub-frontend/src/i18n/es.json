@@ -13,6 +13,7 @@
     "markets": "Mercados",
     "compare": "Comparador",
     "calculators": "Calculadoras",
+    "economy": "Economía",
     "dashboard": "Mi Espacio",
     "portfolios": "Portafolios",
     "finance": "Finanzas",
@@ -435,5 +436,21 @@
     "favoritesEmpty": "Aún no tienes favoritos guardados.",
     "delete": "Eliminar",
     "errorGeneric": "No se pudo completar la operación de alertas."
+  },
+  "economy": {
+    "title": "Economía Macro",
+    "subtitle": "Indicadores macroeconómicos oficiales con procedencia verificada (FRED y Banco Mundial), fecha de periodo y publicación.",
+    "allCountries": "Todos los países",
+    "indicatorsTitle": "Indicadores disponibles",
+    "historyTitle": "Serie histórica",
+    "emptyIndicators": "No hay indicadores macroeconómicos disponibles para el filtro seleccionado.",
+    "selectHint": "Selecciona un indicador para explorar su serie histórica.",
+    "colIndicator": "Indicador",
+    "colCountry": "País",
+    "colLatest": "Último valor",
+    "colPeriod": "Periodo",
+    "colSource": "Fuente",
+    "publishedLabel": "Publicado",
+    "errorGeneric": "No se pudieron cargar los datos macroeconómicos."
   }
 }

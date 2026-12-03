@@ -13,6 +13,7 @@
     "markets": "Markets",
     "compare": "Compare",
     "calculators": "Calculators",
+    "economy": "Economy",
     "dashboard": "My Space",
     "portfolios": "Portfolios",
     "finance": "Finance",
@@ -435,5 +436,21 @@
     "favoritesEmpty": "You don't have any saved favorites yet.",
     "delete": "Delete",
     "errorGeneric": "Could not complete the alerts request."
+  },
+  "economy": {
+    "title": "Macro Economy",
+    "subtitle": "Official macroeconomic indicators with verified provenance (FRED & World Bank), period date, and publication date.",
+    "allCountries": "All countries",
+    "indicatorsTitle": "Available indicators",
+    "historyTitle": "Historical series",
+    "emptyIndicators": "No macroeconomic indicators available for the selected filter.",
+    "selectHint": "Select an indicator to inspect its historical series.",
+    "colIndicator": "Indicator",
+    "colCountry": "Country",
+    "colLatest": "Latest value",
+    "colPeriod": "Period",
+    "colSource": "Source",
+    "publishedLabel": "Published",
+    "errorGeneric": "Could not load macroeconomic data."
   }
 }
