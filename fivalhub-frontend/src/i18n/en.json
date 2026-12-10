@@ -9,6 +9,26 @@
       "mySpace": "My Space",
       "account": "Account"
     },
+    "sections": {
+      "markets": "Markets",
+      "tools": "Tools",
+      "insights": "Insights",
+      "mySpace": "My Space"
+    },
+    "descriptions": {
+      "markets": "Global quotes for stocks, ETFs, cryptocurrencies, FX pairs, and commodities.",
+      "compare": "Compare performance, volatility, and key metrics side by side.",
+      "calendar": "Upcoming interest rate decisions, inflation, and macro releases.",
+      "calculators": "14 exact calculators: compound interest, loans, FX conversion, and FIRE.",
+      "brokers": "Fees, regulation, and investment platforms directory.",
+      "economy": "Global macroeconomic indicators: inflation, GDP, and policy rates.",
+      "news": "Curated financial headlines across global markets.",
+      "academy": "Practical guides to understand investing and personal finance.",
+      "dashboard": "Unified overview of your portfolios, finances, and alerts.",
+      "portfolios": "Track holdings, transactions, and portfolio performance.",
+      "finance": "Manage monthly income, expenses, and savings goals.",
+      "alerts": "Set price alerts and manage your watchlist."
+    },
     "home": "Home",
     "markets": "Markets",
     "compare": "Compare",
@@ -18,15 +38,17 @@
     "calendar": "Calendar",
     "brokers": "Brokers",
     "academy": "Academy",
-    "dashboard": "My Space",
+    "dashboard": "Overview",
     "portfolios": "Portfolios",
-    "finance": "Finance",
-    "alerts": "Alerts",
+    "finance": "Personal Finance",
+    "alerts": "Alerts & Watchlist",
     "login": "Sign in",
     "register": "Create account",
     "logout": "Sign out",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "header": {
     "searchPlaceholder": "Search tickers, assets or calculators...",
@@ -43,8 +65,8 @@
     "guest": "Guest"
   },
   "home": {
-    "title": "Foundation Workspace",
-    "subtitle": "Modular financial workspace with tabular precision, dual Essential/Pro density, and HttpOnly cookie authentication.",
+    "title": "Your complete financial hub in one place",
+    "subtitle": "Track quotes and historical charts for global stocks, ETFs, cryptocurrencies, currencies, and commodities; run 14 deterministic calculators and manage your portfolios and personal finances.",
     "backendStatus": "Backend Status",
     "statusOk": "Connected",
     "statusError": "Unavailable",
@@ -52,8 +74,13 @@
     "densityEssentialDesc": "Essential layer active: displays only the core indicators with clear labels and zero visual clutter.",
     "densityProDesc": "Detailed / Pro mode active: expanded tabular density, risk metrics, and technical ratios visible.",
     "sampleBadge": "Sample data · v0.1",
-    "quickActionsTitle": "Connected v0.1 flows",
-    "quickActionsSubtitle": "Verify the complete authentication, email verification, and preference synchronization cycle.",
+    "quickActionsTitle": "Explore by area",
+    "quickActionsSubtitle": "Everything is grouped into four connected areas to analyze markets, run numbers, and manage your money.",
+    "liveMarketsTitle": "Featured markets & currencies",
+    "liveMarketsSubtitle": "Click any asset or currency pair to explore its interactive historical chart up to 1 year.",
+    "viewAllMarkets": "Browse all markets",
+    "openCalculators": "Open calculators",
+    "compareAssets": "Compare assets",
     "kpiPrice": "Reference price",
     "kpiChange": "24h change",
     "kpiVolume": "Volume",
@@ -85,9 +112,12 @@
     "watchlistRemove": "Remove from watchlist"
   },
   "search": {
-    "dialogTitle": "Global instrument search",
-    "searching": "Searching instruments...",
-    "noResults": "No matching instruments found.",
+    "dialogTitle": "Global search for assets, currencies, and calculators",
+    "searching": "Searching...",
+    "noResults": "No matching results found.",
+    "instrumentsGroup": "Assets & Currencies",
+    "calculatorsGroup": "Financial Calculators",
+    "calculatorBadge": "Calculator",
     "close": "Close search"
   },
   "instrument": {
@@ -99,6 +129,11 @@
     "chartTitle": "Historical performance",
     "chartModeEssential": "Essential Mode · Line & reference",
     "chartModePro": "Pro Mode · OHLC Candlesticks + Volume",
+    "chartArea": "Area",
+    "chartCandles": "Candles",
+    "previousClose": "Prev. close",
+    "fullscreen": "Full chart",
+    "exitFullscreen": "Exit fullscreen",
     "noHistory": "No historical series stored for this range yet.",
     "volume": "Volume",
     "change24h": "Change",

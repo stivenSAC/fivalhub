@@ -53,11 +53,20 @@ type CalcTab = CalculatorTypeEnum;
 interface CalculatorsWorkspaceProps {
   locale: Locale;
   dict: Dictionary;
+  initialTab?: CalcTab;
 }
 
-export function CalculatorsWorkspace({ locale, dict }: CalculatorsWorkspaceProps) {
+export function CalculatorsWorkspace({
+  locale,
+  dict,
+  initialTab = "compound-interest",
+}: CalculatorsWorkspaceProps) {
   const { user, baseCurrency, themeMode } = useAuth();
-  const [activeTab, setActiveTab] = React.useState<CalcTab>("compound-interest");
+  const [activeTab, setActiveTab] = React.useState<CalcTab>(initialTab);
+
+  React.useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 

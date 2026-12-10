@@ -68,9 +68,28 @@ def test_seed_initial_data_is_idempotent_and_fundamentals_endpoint_works() -> No
     first_count = Instrument.objects.count()
     call_command("seed_initial_data")
     assert Instrument.objects.count() == first_count
-    assert first_count == 6
+    assert first_count == 30
 
     client = APIClient()
+
+    # Forex USD/COP is searchable and has 1Y (365d) + 1D (24h) historical candles
+    fx_search = client.get(reverse("instruments-list"), {"search": "colombiano"})
+    assert fx_search.status_code == 200
+    assert any(item["slug"] == "usd-cop" for item in fx_search.json()["results"])
+
+    fx_hist_1y = client.get(
+        reverse("instruments-history", kwargs={"id_or_slug": "usd-cop"}),
+        {"interval": "1d", "range": "1Y"},
+    )
+    assert fx_hist_1y.status_code == 200
+    assert len(fx_hist_1y.json()) >= 360
+
+    btc_hist_1d = client.get(
+        reverse("instruments-history", kwargs={"id_or_slug": "bitcoin"}),
+        {"interval": "1h", "range": "1D"},
+    )
+    assert btc_hist_1d.status_code == 200
+    assert len(btc_hist_1d.json()) >= 20
 
     # Stock has applicable fundamentals
     aapl_res = client.get(reverse("instruments-fundamentals", kwargs={"id_or_slug": "apple-inc"}))

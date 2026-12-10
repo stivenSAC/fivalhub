@@ -2,6 +2,24 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { CalculatorsWorkspace } from "@/features/finance/calculators-workspace";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
+import type { CalculatorTypeEnum } from "@/services/calculators";
+
+const VALID_TABS = new Set<CalculatorTypeEnum>([
+  "compound-interest",
+  "loan",
+  "investment-return",
+  "inflation",
+  "dividend",
+  "dca",
+  "mortgage",
+  "retirement",
+  "savings-goal",
+  "emergency-fund",
+  "currency-conversion",
+  "break-even",
+  "position-size",
+  "real-return",
+]);
 
 export async function generateMetadata({
   params,
@@ -28,12 +46,16 @@ export async function generateMetadata({
 
 export default async function CalculatorsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
-  const { locale: rawLocale } = await params;
+  const [{ locale: rawLocale }, resolvedSearch] = await Promise.all([params, searchParams]);
   const locale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const dict = getDictionary(locale);
+  const rawTab = resolvedSearch.tab as CalculatorTypeEnum | undefined;
+  const initialTab = rawTab && VALID_TABS.has(rawTab) ? rawTab : "compound-interest";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -58,7 +80,7 @@ export default async function CalculatorsPage({
         <Badge variant="default">{dict.calculators.badge}</Badge>
       </div>
 
-      <CalculatorsWorkspace locale={locale} dict={dict} />
+      <CalculatorsWorkspace locale={locale} dict={dict} initialTab={initialTab} />
     </section>
   );
 }

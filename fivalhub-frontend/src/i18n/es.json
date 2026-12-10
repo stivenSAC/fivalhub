@@ -9,6 +9,26 @@
       "mySpace": "Mi Espacio",
       "account": "Cuenta"
     },
+    "sections": {
+      "markets": "Mercados",
+      "tools": "Herramientas",
+      "insights": "Actualidad",
+      "mySpace": "Mi Espacio"
+    },
+    "descriptions": {
+      "markets": "Cotizaciones globales de acciones, ETFs, criptomonedas, divisas y materias primas.",
+      "compare": "Compara rendimiento, volatilidad y métricas clave lado a lado.",
+      "calendar": "Fechas clave de tasas de interés, inflación y eventos macro.",
+      "calculators": "14 calculadoras exactas: interés compuesto, préstamos, divisas y FIRE.",
+      "brokers": "Comisiones, regulación y plataformas para invertir.",
+      "economy": "Indicadores macroeconómicos globales: inflación, PIB y tasas.",
+      "news": "Noticias financieras curadas de los principales mercados.",
+      "academy": "Guías prácticas y glosario para entender las finanzas sin jerga.",
+      "dashboard": "Resumen unificado de tus portafolios, finanzas y alertas.",
+      "portfolios": "Registra posiciones, compras, ventas y evalúa tu rentabilidad.",
+      "finance": "Controla tus ingresos, gastos mensuales y metas de ahorro.",
+      "alerts": "Configura alertas de precio y gestiona tu lista de favoritos."
+    },
     "home": "Inicio",
     "markets": "Mercados",
     "compare": "Comparador",
@@ -18,15 +38,17 @@
     "calendar": "Calendario",
     "brokers": "Brokers",
     "academy": "Academia",
-    "dashboard": "Mi Espacio",
+    "dashboard": "Resumen",
     "portfolios": "Portafolios",
-    "finance": "Finanzas",
-    "alerts": "Alertas",
+    "finance": "Finanzas Personales",
+    "alerts": "Alertas y Favoritos",
     "login": "Iniciar sesión",
     "register": "Crear cuenta",
     "logout": "Cerrar sesión",
     "collapse": "Contraer barra lateral",
-    "expand": "Expandir barra lateral"
+    "expand": "Expandir barra lateral",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "header": {
     "searchPlaceholder": "Buscar tickers, activos o calculadoras...",
@@ -43,8 +65,8 @@
     "guest": "Visitante"
   },
   "home": {
-    "title": "Panel de Fundación",
-    "subtitle": "Entorno financiero modular con precisión tabular, modo dual Esencial/Pro y autenticación segura por cookies HttpOnly.",
+    "title": "Tu centro financiero en un solo lugar",
+    "subtitle": "Consulta cotizaciones e históricos de acciones, ETFs, criptomonedas, divisas y materias primas; simula decisiones con 14 calculadoras exactas y organiza tus portafolios y finanzas personales.",
     "backendStatus": "Estado del Backend",
     "statusOk": "Conectado",
     "statusError": "No disponible",
@@ -52,8 +74,13 @@
     "densityEssentialDesc": "Capa Esencial activa: muestra únicamente los indicadores vitales con etiquetas claras y sin ruido visual.",
     "densityProDesc": "Modo Detallado / Pro activo: densidad tabular ampliada, métricas de riesgo y ratios técnicos visibles.",
     "sampleBadge": "Datos demostrativos · v0.1",
-    "quickActionsTitle": "Flujos v0.1 conectados",
-    "quickActionsSubtitle": "Valida el ciclo completo de autenticación, verificación de correo y sincronización de preferencias.",
+    "quickActionsTitle": "Explora por área",
+    "quickActionsSubtitle": "Todo está organizado en cuatro ámbitos conectados para analizar mercados, simular números y gestionar tu dinero.",
+    "liveMarketsTitle": "Mercados y divisas destacados",
+    "liveMarketsSubtitle": "Haz clic en cualquier activo o par de divisas para ver su evolución histórica hasta 1 año.",
+    "viewAllMarkets": "Ver todos los mercados",
+    "openCalculators": "Abrir calculadoras",
+    "compareAssets": "Comparar activos",
     "kpiPrice": "Precio de referencia",
     "kpiChange": "Variación 24h",
     "kpiVolume": "Volumen",
@@ -85,9 +112,12 @@
     "watchlistRemove": "Quitar de favoritos"
   },
   "search": {
-    "dialogTitle": "Búsqueda global de instrumentos",
-    "searching": "Buscando instrumentos...",
+    "dialogTitle": "Búsqueda global de activos, divisas y calculadoras",
+    "searching": "Buscando...",
     "noResults": "No encontramos coincidencias para tu búsqueda.",
+    "instrumentsGroup": "Activos y Divisas",
+    "calculatorsGroup": "Calculadoras Financieras",
+    "calculatorBadge": "Calculadora",
     "close": "Cerrar buscador"
   },
   "instrument": {
@@ -99,6 +129,11 @@
     "chartTitle": "Evolución histórica",
     "chartModeEssential": "Modo Esencial · Línea y referencia",
     "chartModePro": "Modo Pro · Velas OHLC + Volumen",
+    "chartArea": "Área",
+    "chartCandles": "Velas",
+    "previousClose": "Cierre anterior",
+    "fullscreen": "Gráfico completo",
+    "exitFullscreen": "Salir de pantalla completa",
     "noHistory": "Aún no hay serie histórica almacenada para este rango.",
     "volume": "Volumen",
     "change24h": "Variación",

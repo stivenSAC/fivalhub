@@ -74,7 +74,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name='portfolio',
-            index=models.Index(fields=['owner', 'is_active', 'portfolio_type'], name='portfolios_owner_active_type_idx'),
+            index=models.Index(fields=['owner', 'is_active', 'portfolio_type'], name='portfolios_owner_act_type_idx'),
         ),
         migrations.AddConstraint(
             model_name='portfolioasset',
@@ -82,7 +82,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name='portfoliotransaction',
-            index=models.Index(fields=['portfolio', 'transaction_date'], name='portfolios_tx_portfolio_date_idx'),
+            index=models.Index(fields=['portfolio', 'transaction_date'], name='portfolios_tx_port_date_idx'),
         ),
         migrations.AddIndex(
             model_name='portfoliotransaction',

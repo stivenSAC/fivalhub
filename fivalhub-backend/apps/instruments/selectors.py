@@ -33,6 +33,7 @@ def search_instruments(
         qs = qs.filter(
             Q(name__icontains=search)
             | Q(slug__icontains=search)
+            | Q(description__icontains=search)
             | Q(identifiers__identifier_value__icontains=search)
         )
 

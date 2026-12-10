@@ -45,7 +45,7 @@ class Portfolio(models.Model):
         indexes = [
             models.Index(
                 fields=["owner", "is_active", "portfolio_type"],
-                name="portfolios_owner_active_type_idx",
+                name="portfolios_owner_act_type_idx",
             ),
         ]
 
@@ -111,7 +111,7 @@ class PortfolioTransaction(models.Model):
         indexes = [
             models.Index(
                 fields=["portfolio", "transaction_date"],
-                name="portfolios_tx_portfolio_date_idx",
+                name="portfolios_tx_port_date_idx",
             ),
             models.Index(
                 fields=["portfolio", "instrument", "transaction_date"],

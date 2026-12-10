@@ -56,19 +56,23 @@ export function TickerBar({ locale, instruments, fxRates }: TickerBarProps) {
           );
         })}
 
-        {fxRates.slice(0, 4).map((fx) => (
-          <div
-            key={fx.id}
-            className="inline-flex items-center gap-1.5 border-l border-[var(--border)] pl-4"
-          >
-            <span className="font-mono-num font-semibold text-[var(--secondary-brand)]">
-              {fx.base_currency}/{fx.quote_currency}
-            </span>
-            <span className="font-mono-num text-[var(--foreground)]">
-              {formatDecimal(fx.rate, locale, 4)}
-            </span>
-          </div>
-        ))}
+        {fxRates.slice(0, 4).map((fx) => {
+          const fxSlug = `${fx.base_currency.toLowerCase()}-${fx.quote_currency.toLowerCase()}`;
+          return (
+            <Link
+              key={fx.id}
+              href={`/${locale}/instruments/${fxSlug}`}
+              className="inline-flex items-center gap-1.5 border-l border-[var(--border)] pl-4 hover:text-[var(--primary)] transition-colors"
+            >
+              <span className="font-mono-num font-semibold text-[var(--secondary-brand)]">
+                {fx.base_currency}/{fx.quote_currency}
+              </span>
+              <span className="font-mono-num text-[var(--foreground)]">
+                {formatDecimal(fx.rate, locale, 4)}
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

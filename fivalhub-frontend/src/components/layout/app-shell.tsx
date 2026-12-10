@@ -10,15 +10,14 @@ import {
   Building2,
   Calculator,
   CalendarDays,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
   GitCompareArrows,
   Globe,
   GraduationCap,
-  Home,
   LayoutDashboard,
   LogIn,
   LogOut,
+  Menu,
   Monitor,
   Moon,
   Newspaper,
@@ -26,19 +25,33 @@ import {
   Sun,
   UserPlus,
   Wallet,
+  X,
 } from "lucide-react";
 import { CommandSearch } from "@/components/navigation/command-search";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { SUPPORTED_CURRENCIES, useAuth } from "@/features/auth/auth-provider";
 import type { Dictionary, Locale } from "@/i18n/config";
-import type { ThemeMode } from "@/services/users";
 import { cn } from "@/lib/utils";
+import type { ThemeMode } from "@/services/users";
 
 interface AppShellProps {
   locale: Locale;
   dict: Dictionary;
   children: React.ReactNode;
+}
+
+interface NavSubItem {
+  href: string;
+  label: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+interface NavSection {
+  id: string;
+  label: string;
+  items: NavSubItem[];
 }
 
 const THEME_CYCLE: ThemeMode[] = ["light", "dark", "system"];
@@ -58,9 +71,144 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     logout,
   } = useAuth();
 
-  const [collapsed, setCollapsed] = React.useState(false);
+  const [openSection, setOpenSection] = React.useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const navRef = React.useRef<HTMLElement | null>(null);
 
   const otherLocale: Locale = locale === "es" ? "en" : "es";
+
+  const sections: NavSection[] = React.useMemo(
+    () => [
+      {
+        id: "markets",
+        label: dict.nav.sections.markets,
+        items: [
+          {
+            href: `/${locale}/markets`,
+            label: dict.nav.markets,
+            description: dict.nav.descriptions.markets,
+            icon: BarChart3,
+          },
+          {
+            href: `/${locale}/compare`,
+            label: dict.nav.compare,
+            description: dict.nav.descriptions.compare,
+            icon: GitCompareArrows,
+          },
+          {
+            href: `/${locale}/calendar`,
+            label: dict.nav.calendar,
+            description: dict.nav.descriptions.calendar,
+            icon: CalendarDays,
+          },
+        ],
+      },
+      {
+        id: "tools",
+        label: dict.nav.sections.tools,
+        items: [
+          {
+            href: `/${locale}/calculators`,
+            label: dict.nav.calculators,
+            description: dict.nav.descriptions.calculators,
+            icon: Calculator,
+          },
+          {
+            href: `/${locale}/brokers`,
+            label: dict.nav.brokers,
+            description: dict.nav.descriptions.brokers,
+            icon: Building2,
+          },
+        ],
+      },
+      {
+        id: "insights",
+        label: dict.nav.sections.insights,
+        items: [
+          {
+            href: `/${locale}/economy`,
+            label: dict.nav.economy,
+            description: dict.nav.descriptions.economy,
+            icon: Globe,
+          },
+          {
+            href: `/${locale}/news`,
+            label: dict.nav.news,
+            description: dict.nav.descriptions.news,
+            icon: Newspaper,
+          },
+          {
+            href: `/${locale}/academy`,
+            label: dict.nav.academy,
+            description: dict.nav.descriptions.academy,
+            icon: GraduationCap,
+          },
+        ],
+      },
+      {
+        id: "mySpace",
+        label: dict.nav.sections.mySpace,
+        items: [
+          {
+            href: `/${locale}/dashboard`,
+            label: dict.nav.dashboard,
+            description: dict.nav.descriptions.dashboard,
+            icon: LayoutDashboard,
+          },
+          {
+            href: `/${locale}/portfolios`,
+            label: dict.nav.portfolios,
+            description: dict.nav.descriptions.portfolios,
+            icon: Briefcase,
+          },
+          {
+            href: `/${locale}/finance`,
+            label: dict.nav.finance,
+            description: dict.nav.descriptions.finance,
+            icon: Wallet,
+          },
+          {
+            href: `/${locale}/alerts`,
+            label: dict.nav.alerts,
+            description: dict.nav.descriptions.alerts,
+            icon: Bell,
+          },
+        ],
+      },
+    ],
+    [dict, locale],
+  );
+
+  // Close menus on route change
+  React.useEffect(() => {
+    setOpenSection(null);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Close desktop dropdown on outside click or Escape
+  React.useEffect(() => {
+    const handlePointerDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenSection(null);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenSection(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const isItemActive = (href: string) => pathname.startsWith(href);
+  const isSectionActive = (section: NavSection) =>
+    section.items.some((item) => isItemActive(item.href));
 
   const handleLocaleSwitch = async () => {
     await syncLanguage(otherLocale);
@@ -84,30 +232,6 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
     router.push(`/${locale}/login`);
   };
 
-  const navExplore = [
-    { href: `/${locale}`, label: dict.nav.home, icon: Home, exact: true },
-    { href: `/${locale}/markets`, label: dict.nav.markets, icon: BarChart3, exact: false },
-    { href: `/${locale}/compare`, label: dict.nav.compare, icon: GitCompareArrows, exact: false },
-    { href: `/${locale}/calculators`, label: dict.nav.calculators, icon: Calculator, exact: false },
-    { href: `/${locale}/economy`, label: dict.nav.economy, icon: Globe, exact: false },
-    { href: `/${locale}/news`, label: dict.nav.news, icon: Newspaper, exact: false },
-    { href: `/${locale}/calendar`, label: dict.nav.calendar, icon: CalendarDays, exact: false },
-    { href: `/${locale}/brokers`, label: dict.nav.brokers, icon: Building2, exact: false },
-    { href: `/${locale}/academy`, label: dict.nav.academy, icon: GraduationCap, exact: false },
-  ];
-
-  const navSpace = [
-    { href: `/${locale}/dashboard`, label: dict.nav.dashboard, icon: LayoutDashboard, exact: false },
-    { href: `/${locale}/portfolios`, label: dict.nav.portfolios, icon: Briefcase, exact: false },
-    { href: `/${locale}/finance`, label: dict.nav.finance, icon: Wallet, exact: false },
-    { href: `/${locale}/alerts`, label: dict.nav.alerts, icon: Bell, exact: false },
-  ];
-
-  const isActive = (href: string, exact: boolean) => {
-    if (exact) return pathname === href || pathname === `${href}/`;
-    return pathname.startsWith(href);
-  };
-
   const ThemeIcon = themeMode === "dark" ? Moon : themeMode === "system" ? Monitor : Sun;
   const themeLabel =
     themeMode === "dark"
@@ -117,174 +241,127 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
         : dict.header.themeLight;
 
   return (
-    <div className="min-h-screen flex bg-[var(--background)] text-[var(--foreground)]">
-      {/* Desktop Sidebar */}
-      <aside
-        className={cn(
-          "hidden lg:flex flex-col border-r border-[var(--border)] bg-[var(--surface)] transition-[width] duration-150 shrink-0",
-          collapsed ? "w-[68px]" : "w-[240px]",
-        )}
-      >
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border)]">
-          <Link
-            href={`/${locale}`}
-            className="flex items-center gap-2 font-bold tracking-tight text-[var(--primary)] truncate"
-          >
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[var(--primary)] text-xs font-bold text-[var(--primary-foreground)]">
-              FH
-            </span>
-            {!collapsed && <span className="text-base">{dict.brand.name}</span>}
-          </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setCollapsed((prev) => !prev)}
-            aria-label={collapsed ? dict.nav.expand : dict.nav.collapse}
-            className="h-7 w-7"
-          >
-            {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-          </Button>
-        </div>
-
-        <nav className="flex-1 p-3 space-y-5 overflow-y-auto">
-          <div>
-            {!collapsed && (
-              <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-                {dict.nav.groups.explore}
-              </p>
-            )}
-            <ul className="space-y-1">
-              {navExplore.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href, item.exact);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors",
-                        active
-                          ? "bg-[var(--surface-muted)] text-[var(--primary)]"
-                          : "text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]",
-                      )}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div>
-            {!collapsed && (
-              <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-                {dict.nav.groups.mySpace}
-              </p>
-            )}
-            <ul className="space-y-1">
-              {navSpace.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href, item.exact);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors",
-                        active
-                          ? "bg-[var(--surface-muted)] text-[var(--primary)]"
-                          : "text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]",
-                      )}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div>
-            {!collapsed && (
-              <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-                {dict.nav.groups.account}
-              </p>
-            )}
-            <ul className="space-y-1">
-              {user ? (
-                <li>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4 shrink-0" />
-                    {!collapsed && <span className="truncate">{dict.nav.logout}</span>}
-                  </button>
-                </li>
-              ) : (
-                <>
-                  <li>
-                    <Link
-                      href={`/${locale}/login`}
-                      className={cn(
-                        "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors",
-                        isActive(`/${locale}/login`, false)
-                          ? "bg-[var(--surface-muted)] text-[var(--primary)]"
-                          : "text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]",
-                      )}
-                    >
-                      <LogIn className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{dict.nav.login}</span>}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${locale}/register`}
-                      className={cn(
-                        "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-sm font-medium transition-colors",
-                        isActive(`/${locale}/register`, false)
-                          ? "bg-[var(--surface-muted)] text-[var(--primary)]"
-                          : "text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]",
-                      )}
-                    >
-                      <UserPlus className="h-4 w-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{dict.nav.register}</span>}
-                    </Link>
-                  </li>
-                </>
-              )}
-            </ul>
-          </div>
-        </nav>
-      </aside>
-
-      {/* Main Column */}
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Sticky Top Header (56px) */}
-        <header className="sticky top-0 z-30 h-14 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur px-4 lg:px-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+      {/* Sticky Top Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur">
+        <div className="mx-auto w-full max-w-7xl h-14 px-4 lg:px-6 flex items-center justify-between gap-3">
+          {/* Left: Brand + Top-Level Sections with Dropdown Subsections */}
+          <div className="flex items-center gap-4 min-w-0">
             <Link
               href={`/${locale}`}
-              className="lg:hidden flex items-center gap-2 font-bold text-[var(--primary)] shrink-0"
+              className="flex items-center gap-2 font-bold tracking-tight text-[var(--primary)] shrink-0"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--primary)] text-xs font-bold text-[var(--primary-foreground)]">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[var(--primary)] text-xs font-bold text-[var(--primary-foreground)]">
                 FH
               </span>
-              <span className="text-sm">{dict.brand.name}</span>
+              <span className="text-base">{dict.brand.name}</span>
             </Link>
 
-            <CommandSearch locale={locale} dict={dict} />
+            <nav
+              ref={navRef}
+              aria-label="Main navigation"
+              className="hidden lg:flex items-center gap-1"
+            >
+              {sections.map((section) => {
+                const active = isSectionActive(section);
+                const isOpen = openSection === section.id;
+
+                return (
+                  <div
+                    key={section.id}
+                    className="relative"
+                    onMouseEnter={() => setOpenSection(section.id)}
+                    onMouseLeave={() => setOpenSection((prev) => (prev === section.id ? null : prev))}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setOpenSection((prev) => (prev === section.id ? null : section.id))}
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-[6px] px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+                        active || isOpen
+                          ? "bg-[var(--surface-muted)] text-[var(--primary)]"
+                          : "text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]",
+                      )}
+                    >
+                      <span>{section.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 transition-transform duration-150",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div
+                        role="menu"
+                        className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
+                      >
+                        <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg">
+                          <div className="space-y-1">
+                            {section.items.map((item) => {
+                              const Icon = item.icon;
+                              const itemActive = isItemActive(item.href);
+                              return (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  role="menuitem"
+                                  onClick={() => setOpenSection(null)}
+                                  className={cn(
+                                    "flex items-start gap-3 rounded-[6px] p-2.5 transition-colors",
+                                    itemActive
+                                      ? "bg-[var(--surface-muted)]"
+                                      : "hover:bg-[var(--surface-muted)]/70",
+                                  )}
+                                >
+                                  <span
+                                    className={cn(
+                                      "mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--background)]",
+                                      itemActive
+                                        ? "text-[var(--primary)] border-[var(--primary)]/30"
+                                        : "text-[var(--muted-foreground)]",
+                                    )}
+                                  >
+                                    <Icon className="h-4 w-4" />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span
+                                      className={cn(
+                                        "block text-sm font-semibold leading-tight",
+                                        itemActive
+                                          ? "text-[var(--primary)]"
+                                          : "text-[var(--foreground)]",
+                                      )}
+                                    >
+                                      {item.label}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs leading-snug text-[var(--muted-foreground)]">
+                                      {item.description}
+                                    </span>
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
           </div>
 
-          {/* Global Controls */}
+          {/* Right: Search + Global Controls + Account */}
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <CommandSearch locale={locale} dict={dict} />
+
             {/* Density Toggle: Essential / Pro */}
             <div
-              className="inline-flex items-center rounded-[6px] border border-[var(--border)] bg-[var(--background)] p-0.5"
+              className="hidden sm:inline-flex items-center rounded-[6px] border border-[var(--border)] bg-[var(--background)] p-0.5"
               role="group"
               aria-label={dict.header.densityLabel}
             >
@@ -320,7 +397,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
               aria-label={dict.header.currencyLabel}
               value={baseCurrency}
               onChange={(e) => void setBaseCurrency(e.target.value)}
-              className="hidden sm:inline-flex h-8 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--foreground)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer"
+              className="hidden md:inline-flex h-8 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--foreground)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer"
             >
               {SUPPORTED_CURRENCIES.map((cur) => (
                 <option key={cur} value={cur}>
@@ -335,7 +412,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
               size="sm"
               onClick={() => void handleLocaleSwitch()}
               aria-label={dict.header.languageLabel}
-              className="h-8 px-2.5 text-xs uppercase font-semibold"
+              className="h-8 px-2 text-xs uppercase font-semibold"
             >
               {locale}
             </Button>
@@ -350,81 +427,130 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
               className="h-8 px-2"
             >
               <ThemeIcon className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline text-xs">{themeLabel}</span>
             </Button>
 
-            {/* User status */}
+            {/* Account Actions */}
             {user ? (
-              <Link href={`/${locale}/dashboard`} className="hidden sm:inline-flex">
-                <Badge variant="secondary" className="h-8 px-2.5 text-xs">
-                  {user.first_name || user.email}
-                </Badge>
-              </Link>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Link href={`/${locale}/dashboard`}>
+                  <Badge variant="secondary" className="h-8 px-2.5 text-xs">
+                    {user.first_name || user.email}
+                  </Badge>
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleLogout}
+                  aria-label={dict.nav.logout}
+                  title={dict.nav.logout}
+                  className="h-8 w-8 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
             ) : (
-              <Button asChild size="sm" className="hidden sm:inline-flex h-8">
-                <Link href={`/${locale}/login`}>{dict.nav.login}</Link>
-              </Button>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Button asChild size="sm" className="h-8">
+                  <Link href={`/${locale}/login`}>{dict.nav.login}</Link>
+                </Button>
+              </div>
             )}
+
+            {/* Mobile Menu Trigger */}
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden h-8 w-8"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </Button>
           </div>
-        </header>
+        </div>
 
-        {/* Main Content Area */}
-        <main className="flex-1 mx-auto w-full max-w-7xl px-4 lg:px-6 py-6 pb-20 lg:pb-8">
-          {children}
-        </main>
-      </div>
+        {/* Mobile Dropdown Drawer with Sections & Subsections */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-4 max-h-[calc(100vh-3.5rem)] overflow-y-auto space-y-5">
+            {sections.map((section) => (
+              <div key={section.id} className="space-y-1.5">
+                <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                  {section.label}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {section.items.map((item) => {
+                    const Icon = item.icon;
+                    const itemActive = isItemActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          "flex items-start gap-2.5 rounded-[6px] p-2.5 border transition-colors",
+                          itemActive
+                            ? "border-[var(--primary)]/30 bg-[var(--surface-muted)]"
+                            : "border-transparent hover:bg-[var(--surface-muted)]/60",
+                        )}
+                      >
+                        <Icon
+                          className={cn(
+                            "h-4 w-4 mt-0.5 shrink-0",
+                            itemActive ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]",
+                          )}
+                        />
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              "block text-sm font-semibold leading-tight",
+                              itemActive ? "text-[var(--primary)]" : "text-[var(--foreground)]",
+                            )}
+                          >
+                            {item.label}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-[var(--muted-foreground)]">
+                            {item.description}
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
 
-      {/* Mobile Bottom Navigation (< 768px / < lg) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-[var(--border)] bg-[var(--surface)] grid grid-cols-4">
-        <Link
-          href={`/${locale}`}
-          className={cn(
-            "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-            isActive(`/${locale}`, true)
-              ? "text-[var(--primary)]"
-              : "text-[var(--muted-foreground)]",
-          )}
-        >
-          <Home className="h-4 w-4" />
-          <span>{dict.nav.home}</span>
-        </Link>
-        <Link
-          href={`/${locale}/markets`}
-          className={cn(
-            "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-            isActive(`/${locale}/markets`, false)
-              ? "text-[var(--primary)]"
-              : "text-[var(--muted-foreground)]",
-          )}
-        >
-          <BarChart3 className="h-4 w-4" />
-          <span>{dict.nav.markets}</span>
-        </Link>
-        <Link
-          href={`/${locale}/dashboard`}
-          className={cn(
-            "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-            isActive(`/${locale}/dashboard`, false)
-              ? "text-[var(--primary)]"
-              : "text-[var(--muted-foreground)]",
-          )}
-        >
-          <LayoutDashboard className="h-4 w-4" />
-          <span>{dict.nav.dashboard}</span>
-        </Link>
-        <Link
-          href={user ? `/${locale}/dashboard` : `/${locale}/login`}
-          className={cn(
-            "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
-            isActive(`/${locale}/login`, false)
-              ? "text-[var(--primary)]"
-              : "text-[var(--muted-foreground)]",
-          )}
-        >
-          <LogIn className="h-4 w-4" />
-          <span>{user ? dict.nav.groups.account : dict.nav.login}</span>
-        </Link>
-      </nav>
+            <div className="border-t border-[var(--border)] pt-3 flex flex-wrap items-center justify-between gap-2">
+              {user ? (
+                <Button variant="outline" size="sm" onClick={handleLogout} className="w-full sm:w-auto">
+                  <LogOut className="h-3.5 w-3.5" />
+                  {dict.nav.logout}
+                </Button>
+              ) : (
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <Button asChild size="sm" className="flex-1 sm:flex-none">
+                    <Link href={`/${locale}/login`}>
+                      <LogIn className="h-3.5 w-3.5" />
+                      {dict.nav.login}
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="sm" className="flex-1 sm:flex-none">
+                    <Link href={`/${locale}/register`}>
+                      <UserPlus className="h-3.5 w-3.5" />
+                      {dict.nav.register}
+                    </Link>
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Main Content Area */}
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 lg:px-6 py-6">
+        {children}
+      </main>
     </div>
   );
 }
