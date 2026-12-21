@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import httpx
@@ -63,9 +63,9 @@ class CoinGeckoProvider(BaseMarketProvider):
 
         ts = payload.get("last_updated_at")
         market_ts = (
-            datetime.fromtimestamp(int(ts), tz=timezone.utc)
+            datetime.fromtimestamp(int(ts), tz=UTC)
             if ts is not None
-            else datetime.now(tz=timezone.utc)
+            else datetime.now(tz=UTC)
         )
         return NormalizedQuote(
             price=Decimal(str(payload["usd"])),
@@ -129,7 +129,7 @@ class CoinGeckoProvider(BaseMarketProvider):
         for point in prices:
             ts_ms, price_val = point[0], point[1]
             price_dec = Decimal(str(price_val))
-            ts = datetime.fromtimestamp(int(ts_ms) / 1000, tz=timezone.utc)
+            ts = datetime.fromtimestamp(int(ts_ms) / 1000, tz=UTC)
             candles.append(
                 NormalizedCandle(
                     interval=interval,

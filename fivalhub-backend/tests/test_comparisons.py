@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -49,7 +49,7 @@ def test_compare_instruments_base100_and_mixed_currencies(client) -> None:
         identifier_value="SAP",
     )
 
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     # AAPL: 100 -> 120 (+20%)
     HistoricalPrice.objects.create(
         instrument=aapl,

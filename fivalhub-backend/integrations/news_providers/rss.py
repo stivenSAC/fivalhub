@@ -1,6 +1,6 @@
 import re
 import xml.etree.ElementTree as ET
-from datetime import timezone as dt_timezone
+from datetime import UTC
 from email.utils import parsedate_to_datetime
 
 import requests
@@ -32,8 +32,8 @@ def _parse_date(raw: str | None):
     try:
         dt = parsedate_to_datetime(raw.strip())
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=dt_timezone.utc)
-        return dt.astimezone(dt_timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
+        return dt.astimezone(UTC)
     except (TypeError, ValueError):
         pass
     try:
@@ -42,8 +42,8 @@ def _parse_date(raw: str | None):
 
         dt = datetime.fromisoformat(iso)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=dt_timezone.utc)
-        return dt.astimezone(dt_timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
+        return dt.astimezone(UTC)
     except ValueError:
         return timezone.now()
 

@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import httpx
@@ -60,7 +60,7 @@ def test_finnhub_ingest_quote_persists_decimal_and_caches() -> None:
         country_code="US",
         currency="USD",
     )
-    now_ts = int(datetime.now(tz=timezone.utc).timestamp())
+    now_ts = int(datetime.now(tz=UTC).timestamp())
     adapter = FinnhubProvider(
         api_key="test-key",
         client=_mock_client(
@@ -101,7 +101,7 @@ def test_coingecko_preserves_fractional_crypto_decimal() -> None:
         slug="micro-token",
         currency="USD",
     )
-    now_ts = int(datetime.now(tz=timezone.utc).timestamp())
+    now_ts = int(datetime.now(tz=UTC).timestamp())
     adapter = CoinGeckoProvider(
         client=_mock_client(
             200,
@@ -137,7 +137,7 @@ def test_circuit_breaker_opens_on_429_and_serves_stale_fallback() -> None:
         country_code="US",
         currency="USD",
     )
-    stale_ts = datetime.now(tz=timezone.utc) - timedelta(hours=2)
+    stale_ts = datetime.now(tz=UTC) - timedelta(hours=2)
     Quote.objects.create(
         instrument=instrument,
         provider=provider,
@@ -186,7 +186,7 @@ def test_circuit_breaker_opens_on_429_and_serves_stale_fallback() -> None:
 
 @pytest.mark.django_db
 def test_validate_quote_rejects_negative_future_and_flags_anomaly() -> None:
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
 
     assert (
         validate_quote(

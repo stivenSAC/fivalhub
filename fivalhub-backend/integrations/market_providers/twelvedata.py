@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import httpx
@@ -83,7 +83,7 @@ class TwelveDataProvider(BaseMarketProvider):
         for item in values:
             dt_str = item["datetime"]
             fmt = "%Y-%m-%d %H:%M:%S" if " " in dt_str else "%Y-%m-%d"
-            ts = datetime.strptime(dt_str, fmt).replace(tzinfo=timezone.utc)
+            ts = datetime.strptime(dt_str, fmt).replace(tzinfo=UTC)
             candles.append(
                 NormalizedCandle(
                     interval=interval,

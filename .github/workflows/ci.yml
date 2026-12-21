@@ -1,10 +1,11 @@
-name: CI
+name: CI/CD
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   backend:
@@ -73,3 +74,59 @@ jobs:
 
       - name: Next.js production build
         run: npm run build
+
+  deploy:
+    name: Deploy to Hostinger VPS (fivalhub.io)
+    needs: [backend, frontend]
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Check required deploy secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "::error::Missing VPS_HOST, VPS_USER, or VPS_SSH_KEY repository secrets."
+            exit 1
+          fi
+
+      - name: Configure SSH and trigger VPS deployment
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGlm8F5iiJ9W9uEg6yK8QYpWIeJI4zwIHoknaoKtbayV\n' "$VPS_HOST" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=12 \
+            "${VPS_USER}@${VPS_HOST}"
+
+      - name: Verify live public healthcheck (fivalhub.io)
+        run: |
+          for i in 1 2 3 4 5; do
+            BODY=$(curl -fsS --max-time 15 https://fivalhub.io/api/v1/health/ || true)
+            echo "Attempt $i: $BODY"
+            if echo "$BODY" | grep -q '"status":"ok"'; then
+              echo "Production live verification passed!"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Public healthcheck at https://fivalhub.io/api/v1/health/ failed."
+          exit 1

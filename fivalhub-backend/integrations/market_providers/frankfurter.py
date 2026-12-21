@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import httpx
@@ -52,7 +52,7 @@ class FrankfurterFXProvider(BaseFXProvider):
         if not date_str or not isinstance(rates, dict):
             raise ProviderError("Frankfurter returned malformed FX payload.")
 
-        ts = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        ts = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=UTC)
         return [
             NormalizedFXRate(
                 base_currency=base,

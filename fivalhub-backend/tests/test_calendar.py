@@ -1,4 +1,4 @@
-from datetime import datetime, timezone as dt_timezone
+from datetime import UTC, datetime
 
 import pytest
 from django.urls import reverse
@@ -33,7 +33,7 @@ def test_calendar_events_timezone_conversion_cross_midnight_and_filters() -> Non
         title="FOMC Minutes Release",
         category=EconomicEvent.Category.CENTRAL_BANK,
         importance=EconomicEvent.Importance.HIGH,
-        scheduled_at=datetime(2026, 12, 3, 1, 30, tzinfo=dt_timezone.utc),
+        scheduled_at=datetime(2026, 12, 3, 1, 30, tzinfo=UTC),
         previous_value="4.75%",
         consensus_value="4.50%",
         actual_value="",
@@ -45,7 +45,7 @@ def test_calendar_events_timezone_conversion_cross_midnight_and_filters() -> Non
         title="Apple Q4 Earnings",
         category=EconomicEvent.Category.EARNINGS,
         importance=EconomicEvent.Importance.MEDIUM,
-        scheduled_at=datetime(2026, 12, 4, 21, 0, tzinfo=dt_timezone.utc),
+        scheduled_at=datetime(2026, 12, 4, 21, 0, tzinfo=UTC),
         currency="USD",
         source=provider,
         instrument=aapl,

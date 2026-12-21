@@ -1,4 +1,4 @@
-from datetime import date, datetime, time, timezone as dt_timezone
+from datetime import UTC, date, datetime, time
 from zoneinfo import ZoneInfo
 
 from django.db.models import QuerySet
@@ -18,10 +18,10 @@ def list_economic_events(
     qs = EconomicEvent.objects.select_related("source", "instrument")
     if start_date is not None:
         local_start = datetime.combine(start_date, time.min, tzinfo=tz)
-        qs = qs.filter(scheduled_at__gte=local_start.astimezone(dt_timezone.utc))
+        qs = qs.filter(scheduled_at__gte=local_start.astimezone(UTC))
     if end_date is not None:
         local_end = datetime.combine(end_date, time.max, tzinfo=tz)
-        qs = qs.filter(scheduled_at__lte=local_end.astimezone(dt_timezone.utc))
+        qs = qs.filter(scheduled_at__lte=local_end.astimezone(UTC))
     if country_code:
         qs = qs.filter(country_code=country_code.upper())
     if category:

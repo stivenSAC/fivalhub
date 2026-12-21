@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import httpx
@@ -52,6 +52,6 @@ class FinnhubProvider(BaseMarketProvider):
             currency="USD",
             change=Decimal(str(data["d"])) if data.get("d") is not None else None,
             change_percent=Decimal(str(data["dp"])) if data.get("dp") is not None else None,
-            market_timestamp=datetime.fromtimestamp(int(ts), tz=timezone.utc),
+            market_timestamp=datetime.fromtimestamp(int(ts), tz=UTC),
             data_status="DELAYED",
         )

@@ -33,7 +33,7 @@ def test_rss_adapter_parses_rss_and_atom_truncates_summary_and_handles_errors() 
         <description><![CDATA[{long_body}]]></description>
         <pubDate>Tue, 02 Dec 2026 14:30:00 GMT</pubDate>
       </item>
-    </channel></rss>""".encode("utf-8")
+    </channel></rss>""".encode()
 
     with patch("integrations.news_providers.rss.requests.get") as mock_get:
         mock_get.return_value = _mock_xml_response(200, rss_xml)
