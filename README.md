@@ -42,3 +42,9 @@ fivalhub/
   ```bash
   docker compose exec frontend pnpm generate:api-types
   ```
+
+## Producción y CI/CD
+
+- **Dominio:** `https://fivalhub.io` (Cloudflare `Full (strict)` + Caddy + Docker Compose en VPS).
+- **Orquestación de producción:** `docker-compose.prod.yml` y `caddy/Caddyfile`.
+- **Despliegue automático:** cada `push` a `main` ejecuta CI (Backend + Frontend) en `.github/workflows/ci.yml` y, si todo pasa en verde, despliega automáticamente vía `scripts/deploy.sh` y verifica `/api/v1/health/`.
