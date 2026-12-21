@@ -3,6 +3,7 @@ import os
 from .base import *  # noqa: F403
 
 DEBUG = False
+ENABLE_LIVE_DISCOVERY = os.environ.get("ENABLE_LIVE_DISCOVERY", "True").lower() == "true"
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 # External HTTPS redirect is enforced by Caddy / Cloudflare. Keep disabled by default

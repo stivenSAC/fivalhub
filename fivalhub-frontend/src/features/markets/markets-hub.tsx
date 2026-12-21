@@ -17,7 +17,18 @@ import {
 } from "@/services/markets";
 import { cn } from "@/lib/utils";
 
-const ASSET_TYPES = ["ALL", "STOCK", "ETF", "CRYPTO", "FOREX", "INDEX", "BOND"] as const;
+const ASSET_TYPES = [
+  "ALL",
+  "INDEX",
+  "STOCK",
+  "ETF",
+  "CRYPTO",
+  "FOREX",
+  "COMMODITY",
+  "REIT",
+  "BOND",
+] as const;
+const PAGE_SIZE = 25;
 const WATCHLIST_STORAGE_KEY = "fivalhub:watchlist";
 
 interface MarketsHubProps {
@@ -51,6 +62,10 @@ export function MarketsHub({
   const [onlyWatchlist, setOnlyWatchlist] = React.useState(false);
   const [search, setSearch] = React.useState("");
   const [exchange, setExchange] = React.useState("");
+  const [page, setPage] = React.useState(1);
+  const [totalCount, setTotalCount] = React.useState(initialInstruments.length);
+  const [hasNext, setHasNext] = React.useState(false);
+  const [hasPrev, setHasPrev] = React.useState(false);
   const [items, setItems] = React.useState<InstrumentListItem[]>(initialInstruments);
   const [loading, setLoading] = React.useState(false);
   const [watchlist, setWatchlist] = React.useState<string[]>([]);
@@ -78,6 +93,10 @@ export function MarketsHub({
   };
 
   React.useEffect(() => {
+    setPage(1);
+  }, [search, activeType, exchange]);
+
+  React.useEffect(() => {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
@@ -85,14 +104,20 @@ export function MarketsHub({
           search: search.trim() || undefined,
           type: activeType !== "ALL" ? activeType : undefined,
           exchange: exchange || undefined,
+          page,
         });
         setItems(res.results);
+        setTotalCount(res.count);
+        setHasNext(Boolean(res.next));
+        setHasPrev(Boolean(res.previous));
       } finally {
         setLoading(false);
       }
     }, 180);
     return () => clearTimeout(timer);
-  }, [search, activeType, exchange]);
+  }, [search, activeType, exchange, page]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   const visibleItems = React.useMemo(
     () => (onlyWatchlist ? items.filter((item) => watchlist.includes(item.slug)) : items),
@@ -273,6 +298,40 @@ export function MarketsHub({
                 })}
               </tbody>
             </table>
+            {!onlyWatchlist && (totalCount > PAGE_SIZE || totalCount > 0) && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted-foreground)]">
+                <span className="font-mono-num">
+                  {totalCount.toLocaleString(locale)} {dict.markets.totalAssetsLabel}
+                </span>
+                {totalPages > 1 && (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-7 px-2.5 text-xs"
+                      disabled={!hasPrev || loading}
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    >
+                      {dict.markets.paginationPrev}
+                    </Button>
+                    <span className="font-mono-num">
+                      {dict.markets.paginationPage} {page} / {totalPages}
+                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-7 px-2.5 text-xs"
+                      disabled={!hasNext || loading}
+                      onClick={() => setPage((p) => p + 1)}
+                    >
+                      {dict.markets.paginationNext}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </CardContent>

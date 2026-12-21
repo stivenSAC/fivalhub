@@ -63,11 +63,25 @@ class MarketOverviewView(APIView):
     )
     def get(self, request):
         markets = list_active_markets()
-        instruments = (
-            Instrument.objects.filter(status=Instrument.Status.ACTIVE)
+        featured_qs = list(
+            Instrument.objects.filter(
+                status=Instrument.Status.ACTIVE,
+                metadata__featured_rank__isnull=False,
+            )
             .prefetch_related("identifiers")
-            .order_by("name")[:12]
+            .order_by("metadata__featured_rank", "name")[:12]
         )
+        if len(featured_qs) < 12:
+            existing_ids = [inst.id for inst in featured_qs]
+            remainder = list(
+                Instrument.objects.filter(status=Instrument.Status.ACTIVE)
+                .exclude(id__in=existing_ids)
+                .prefetch_related("identifiers")
+                .order_by("name")[: 12 - len(featured_qs)]
+            )
+            instruments = featured_qs + remainder
+        else:
+            instruments = featured_qs
 
         featured = []
         for inst in instruments:
@@ -91,10 +105,21 @@ class MarketOverviewView(APIView):
                 }
             )
 
-        fx_qs = FXRate.objects.select_related("provider").order_by("-timestamp")[:10]
+        # Deduplicate latest FX rates by (base_currency, quote_currency)
+        seen_pairs: set[tuple[str, str]] = set()
+        fx_list = []
+        for rate in FXRate.objects.select_related("provider").order_by("-timestamp")[:50]:
+            pair = (rate.base_currency, rate.quote_currency)
+            if pair in seen_pairs:
+                continue
+            seen_pairs.add(pair)
+            fx_list.append(rate)
+            if len(fx_list) >= 12:
+                break
+
         payload = {
             "markets": markets,
             "featured_instruments": featured,
-            "fx_rates": fx_qs,
+            "fx_rates": fx_list,
         }
         return Response(MarketOverviewSerializer(payload).data, status=status.HTTP_200_OK)

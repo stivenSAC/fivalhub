@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from django.conf import settings
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
 from rest_framework.pagination import PageNumberPagination
@@ -7,6 +8,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.data_engine.sync_services import discover_and_ingest_symbol
 from apps.instruments.selectors import get_instrument_by_id_or_slug, search_instruments
 from apps.instruments.serializers import (
     InstrumentDetailSerializer,
@@ -49,14 +51,31 @@ class InstrumentListView(APIView):
         responses={200: InstrumentListSerializer(many=True)},
     )
     def get(self, request):
+        search_q = (request.query_params.get("search") or "").strip()
         qs = search_instruments(
             country=request.query_params.get("country"),
             exchange=request.query_params.get("exchange"),
             instrument_type=request.query_params.get("type"),
             currency=request.query_params.get("currency"),
-            search=request.query_params.get("search"),
+            search=search_q or None,
             ordering=request.query_params.get("ordering"),
         )
+        if (
+            search_q
+            and len(search_q) >= 2
+            and getattr(settings, "ENABLE_LIVE_DISCOVERY", False)
+            and not qs.exists()
+        ):
+            discovered = discover_and_ingest_symbol(search_q)
+            if discovered is not None:
+                qs = search_instruments(
+                    country=request.query_params.get("country"),
+                    exchange=request.query_params.get("exchange"),
+                    instrument_type=request.query_params.get("type"),
+                    currency=request.query_params.get("currency"),
+                    search=search_q,
+                    ordering=request.query_params.get("ordering"),
+                )
         paginator = PageNumberPagination()
         page = paginator.paginate_queryset(qs, request, view=self)
         serializer = InstrumentListSerializer(page, many=True)

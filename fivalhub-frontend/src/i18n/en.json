@@ -109,7 +109,11 @@
     "fxTitle": "Reference FX Rates (ECB)",
     "marketsCoverageTitle": "Market Coverage",
     "watchlistAdd": "Add to watchlist",
-    "watchlistRemove": "Remove from watchlist"
+    "watchlistRemove": "Remove from watchlist",
+    "totalAssetsLabel": "assets available",
+    "paginationPrev": "Previous",
+    "paginationNext": "Next",
+    "paginationPage": "Page"
   },
   "search": {
     "dialogTitle": "Global search for assets, currencies, and calculators",

@@ -2,6 +2,8 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from celery.schedules import crontab
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -197,9 +199,34 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "UTC"
+ENABLE_LIVE_DISCOVERY = os.environ.get("ENABLE_LIVE_DISCOVERY", "False").lower() == "true"
 CELERY_BEAT_SCHEDULE = {
     "evaluate-active-alerts-every-minute": {
         "task": "apps.alerts.tasks.evaluate_alerts_task",
         "schedule": 60.0,
+    },
+    "sync-top-cryptos-every-10-minutes": {
+        "task": "apps.data_engine.tasks.sync_top_cryptos_task",
+        "schedule": 600.0,
+    },
+    "sync-priority-market-quotes-every-15-minutes": {
+        "task": "apps.data_engine.tasks.sync_priority_quotes_task",
+        "schedule": 900.0,
+    },
+    "sync-rss-financial-news-every-20-minutes": {
+        "task": "apps.data_engine.tasks.sync_all_rss_news_task",
+        "schedule": 1200.0,
+    },
+    "sync-global-fx-rates-hourly": {
+        "task": "apps.data_engine.tasks.sync_global_fx_task",
+        "schedule": 3600.0,
+    },
+    "sync-full-catalog-daily-eod": {
+        "task": "apps.data_engine.tasks.sync_full_catalog_daily_task",
+        "schedule": crontab(hour=2, minute=15),
+    },
+    "sync-world-bank-macro-weekly": {
+        "task": "apps.data_engine.tasks.sync_world_bank_macro_task",
+        "schedule": crontab(hour=4, minute=0, day_of_week="sun"),
     },
 }

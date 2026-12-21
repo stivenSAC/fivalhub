@@ -109,7 +109,11 @@
     "fxTitle": "Divisas de referencia (BCE)",
     "marketsCoverageTitle": "Cobertura de mercados",
     "watchlistAdd": "Guardar en favoritos",
-    "watchlistRemove": "Quitar de favoritos"
+    "watchlistRemove": "Quitar de favoritos",
+    "totalAssetsLabel": "activos disponibles",
+    "paginationPrev": "Anterior",
+    "paginationNext": "Siguiente",
+    "paginationPage": "Página"
   },
   "search": {
     "dialogTitle": "Búsqueda global de activos, divisas y calculadoras",
