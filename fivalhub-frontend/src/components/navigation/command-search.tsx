@@ -4,6 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Calculator, Search, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ALL_CALCULATORS } from "@/features/calculators/catalog";
 import type { Dictionary, Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import type { CalculatorTypeEnum } from "@/services/calculators";
@@ -15,7 +16,7 @@ interface CommandSearchProps {
 }
 
 interface CalculatorShortcut {
-  tab: CalculatorTypeEnum;
+  slug: CalculatorTypeEnum;
   label: string;
   keywords: string;
 }
@@ -34,35 +35,25 @@ export function CommandSearch({ locale, dict }: CommandSearchProps) {
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   const calculatorCatalog: CalculatorShortcut[] = React.useMemo(
-    () => [
-      { tab: "compound-interest", label: dict.calculators.tabs.compound, keywords: "interes compuesto compound interest" },
-      { tab: "loan", label: dict.calculators.tabs.loan, keywords: "prestamo credito cuota loan amortization" },
-      { tab: "investment-return", label: dict.calculators.tabs.roi, keywords: "roi cagr retorno inversion return" },
-      { tab: "inflation", label: dict.calculators.tabs.inflation, keywords: "inflacion poder adquisitivo inflation" },
-      { tab: "dividend", label: dict.calculators.tabs.dividend, keywords: "dividendos yield dividend" },
-      { tab: "dca", label: dict.calculators.tabs.dca, keywords: "dca dollar cost averaging aportes" },
-      { tab: "mortgage", label: dict.calculators.tabs.mortgage, keywords: "hipoteca casa vivienda mortgage" },
-      { tab: "retirement", label: dict.calculators.tabs.retirement, keywords: "jubilacion retiro fire pension retirement" },
-      { tab: "savings-goal", label: dict.calculators.tabs.savingsGoal, keywords: "meta ahorro savings goal" },
-      { tab: "emergency-fund", label: dict.calculators.tabs.emergencyFund, keywords: "fondo emergencia emergency fund" },
-      { tab: "currency-conversion", label: dict.calculators.tabs.currencyConversion, keywords: "divisas dolar peso cop eur mxn cambio spread currency fx" },
-      { tab: "break-even", label: dict.calculators.tabs.breakEven, keywords: "punto equilibrio break even" },
-      { tab: "position-size", label: dict.calculators.tabs.positionSize, keywords: "tamano posicion riesgo trading position size" },
-      { tab: "real-return", label: dict.calculators.tabs.realReturn, keywords: "retorno real inflacion impuestos real return" },
-    ],
-    [dict],
+    () =>
+      ALL_CALCULATORS.map((calc) => ({
+        slug: calc.slug,
+        label: calc.title[locale],
+        keywords: `${calc.keywords} ${calc.shortDescription[locale]} ${calc.slug.replace(/-/g, " ")}`,
+      })),
+    [locale],
   );
 
   const matchedCalculators = React.useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-    if (!trimmed) return calculatorCatalog.slice(0, 3);
+    if (!trimmed) return calculatorCatalog.slice(0, 4);
     return calculatorCatalog
       .filter(
         (c) =>
           c.label.toLowerCase().includes(trimmed) ||
           c.keywords.toLowerCase().includes(trimmed),
       )
-      .slice(0, 5);
+      .slice(0, 6);
   }, [calculatorCatalog, query]);
 
   const flatEntries: SearchEntry[] = React.useMemo(
@@ -113,10 +104,10 @@ export function CommandSearch({ locale, dict }: CommandSearchProps) {
     router.push(`/${locale}/instruments/${slug}`);
   };
 
-  const navigateToCalculator = (tab: CalculatorTypeEnum) => {
+  const navigateToCalculator = (slug: CalculatorTypeEnum) => {
     setOpen(false);
     setQuery("");
-    router.push(`/${locale}/calculators?tab=${tab}`);
+    router.push(`/${locale}/calculators/${slug}`);
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -132,7 +123,7 @@ export function CommandSearch({ locale, dict }: CommandSearchProps) {
       if (entry.kind === "instrument") {
         navigateToInstrument(entry.item.slug);
       } else {
-        navigateToCalculator(entry.calc.tab);
+        navigateToCalculator(entry.calc.slug);
       }
     }
   };
@@ -245,10 +236,10 @@ export function CommandSearch({ locale, dict }: CommandSearchProps) {
                         {matchedCalculators.map((calc, calcIdx) => {
                           const globalIdx = instruments.length + calcIdx;
                           return (
-                            <li key={calc.tab}>
+                            <li key={calc.slug}>
                               <button
                                 type="button"
-                                onClick={() => navigateToCalculator(calc.tab)}
+                                onClick={() => navigateToCalculator(calc.slug)}
                                 className={cn(
                                   "w-full flex items-center justify-between gap-3 rounded-[6px] px-3 py-2 text-left text-sm transition-colors cursor-pointer",
                                   globalIdx === selectedIndex

@@ -280,6 +280,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/auto-loan/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulador de crédito vehicular / auto loan */
+        post: operations["calculators_auto_loan_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/break-even/": {
         parameters: {
             query?: never;
@@ -297,6 +314,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/budget-50-30-20/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calculadora de presupuesto 50/30/20 */
+        post: operations["calculators_budget_50_30_20_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/capital-gains-tax/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Impuesto sobre ganancias de capital y ROI neto */
+        post: operations["calculators_capital_gains_tax_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/cd-fixed-deposit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulador de CDT y depósito a plazo fijo */
+        post: operations["calculators_cd_fixed_deposit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/compound-interest/": {
         parameters: {
             query?: never;
@@ -308,6 +376,40 @@ export interface paths {
         put?: never;
         /** Calcular interés compuesto determinista */
         post: operations["calculators_compound_interest_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/credit-card-payoff/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pago y amortización de tarjeta de crédito */
+        post: operations["calculators_credit_card_payoff_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/crypto-profit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calculadora de ganancias, comisiones y break-even cripto */
+        post: operations["calculators_crypto_profit_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -348,6 +450,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/debt-payoff/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Estrategia de pago de deudas (Avalancha vs Bola de Nieve) */
+        post: operations["calculators_debt_payoff_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/dividend/": {
         parameters: {
             query?: never;
@@ -365,6 +484,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/ear-apr-converter/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Conversor de tasas Efectivo Anual (EA) / Nominal (APR) / Periódica */
+        post: operations["calculators_ear_apr_converter_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/emergency-fund/": {
         parameters: {
             query?: never;
@@ -376,6 +512,40 @@ export interface paths {
         put?: never;
         /** Calcular tamaño y progreso de fondo de emergencia */
         post: operations["calculators_emergency_fund_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/fire-number/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Número FIRE (Lean/Standard/Fat) y años a libertad financiera */
+        post: operations["calculators_fire_number_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/hourly-salary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Conversor de salario bruto/neto por hora, mes y año */
+        post: operations["calculators_hourly_salary_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -433,6 +603,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/loan-comparison/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comparador de dos ofertas de préstamo */
+        post: operations["calculators_loan_comparison_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/mortgage/": {
         parameters: {
             query?: never;
@@ -444,6 +631,57 @@ export interface paths {
         put?: never;
         /** Calcular hipoteca con impuestos, seguro y HOA */
         post: operations["calculators_mortgage_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/mortgage-refinance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Punto de equilibrio de refinanciación hipotecaria */
+        post: operations["calculators_mortgage_refinance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/net-worth/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calculadora de patrimonio neto y ratio deuda/activos */
+        post: operations["calculators_net_worth_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/portfolio-rebalance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rebalanceo de portafolio por pesos objetivo */
+        post: operations["calculators_portfolio_rebalance_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -467,6 +705,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/profit-margin/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Margen de ganancia bruto/neto y markup */
+        post: operations["calculators_profit_margin_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/real-return/": {
         parameters: {
             query?: never;
@@ -484,6 +739,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculators/rent-vs-buy/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulador comprar vs. alquilar vivienda */
+        post: operations["calculators_rent_vs_buy_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/rental-yield/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rentabilidad de alquiler, Cap Rate y Cash-on-Cash */
+        post: operations["calculators_rental_yield_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calculators/retirement/": {
         parameters: {
             query?: never;
@@ -495,6 +784,40 @@ export interface paths {
         put?: never;
         /** Calcular proyección de jubilación y meta FIRE */
         post: operations["calculators_retirement_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/risk-of-ruin/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Esperanza matemática, Profit Factor y criterio de Kelly */
+        post: operations["calculators_risk_of_ruin_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/rule-of-72/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Regla del 72 y tiempo exacto para duplicar capital */
+        post: operations["calculators_rule_of_72_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -548,6 +871,40 @@ export interface paths {
         put?: never;
         /** Calcular aporte mensual requerido para meta de ahorro */
         post: operations["calculators_savings_goal_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/stock-average-price/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Precio promedio ponderado de acciones por lotes */
+        post: operations["calculators_stock_average_price_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculators/vat-tax/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Calculadora de IVA / impuesto sobre ventas */
+        post: operations["calculators_vat_tax_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1300,6 +1657,46 @@ export interface components {
         AuthErrorResponse: {
             error: components["schemas"]["AuthErrorDetail"];
         };
+        AutoLoanRequest: {
+            /** Format: decimal */
+            vehicle_price: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            down_payment: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            trade_in_value: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            sales_tax_percent: string;
+            /**
+             * Format: decimal
+             * @default 8.5000
+             */
+            annual_rate_percent: string;
+            /** @default 60 */
+            term_months: number;
+        };
+        AutoLoanResponse: {
+            /** Format: decimal */
+            loan_amount: string;
+            /** Format: decimal */
+            sales_tax_amount: string;
+            /** Format: decimal */
+            monthly_payment: string;
+            /** Format: decimal */
+            total_interest: string;
+            /** Format: decimal */
+            total_loan_payments: string;
+            /** Format: decimal */
+            total_vehicle_cost: string;
+        };
         BreakEvenRequest: {
             /** Format: decimal */
             fixed_costs: string;
@@ -1367,7 +1764,7 @@ export interface components {
             /** Format: decimal */
             amount: string;
             readonly currency: string;
-            readonly period: components["schemas"]["PeriodEnum"];
+            readonly period: components["schemas"]["Period98cEnum"];
             /** Format: date */
             readonly start_date: string;
             /** Format: date */
@@ -1379,6 +1776,39 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
+        Budget503020Request: {
+            /** Format: decimal */
+            monthly_net_income: string;
+            /**
+             * Format: decimal
+             * @default 50.00
+             */
+            needs_percent: string;
+            /**
+             * Format: decimal
+             * @default 30.00
+             */
+            wants_percent: string;
+            /**
+             * Format: decimal
+             * @default 20.00
+             */
+            savings_percent: string;
+        };
+        Budget503020Response: {
+            /** Format: decimal */
+            monthly_needs: string;
+            /** Format: decimal */
+            monthly_wants: string;
+            /** Format: decimal */
+            monthly_savings: string;
+            /** Format: decimal */
+            annual_needs: string;
+            /** Format: decimal */
+            annual_wants: string;
+            /** Format: decimal */
+            annual_savings: string;
+        };
         BudgetCreate: {
             /** Format: uuid */
             category_id: string;
@@ -1387,11 +1817,37 @@ export interface components {
             /** @default USD */
             currency: string;
             /** @default MONTHLY */
-            period: components["schemas"]["PeriodEnum"];
+            period: components["schemas"]["Period98cEnum"];
             /** Format: date */
             start_date: string;
             /** Format: date */
             end_date: string;
+        };
+        CDFixedDepositRequest: {
+            /** Format: decimal */
+            principal: string;
+            /** Format: decimal */
+            annual_effective_rate_percent: string;
+            term_days: number;
+            /**
+             * Format: decimal
+             * @default 4.0000
+             */
+            withholding_tax_percent: string;
+            /** @default 365 */
+            day_count_basis: components["schemas"]["DayCountBasisEnum"];
+        };
+        CDFixedDepositResponse: {
+            /** Format: decimal */
+            gross_interest: string;
+            /** Format: decimal */
+            tax_withheld: string;
+            /** Format: decimal */
+            net_interest: string;
+            /** Format: decimal */
+            final_net_amount: string;
+            /** Format: decimal */
+            net_effective_annual_rate_percent: string;
         };
         /**
          * @description * `compound-interest` - Compound Interest
@@ -1408,9 +1864,30 @@ export interface components {
          *     * `break-even` - Break-Even Analysis
          *     * `position-size` - Position Size & Risk/Reward
          *     * `real-return` - Real Return (Fisher)
+         *     * `rule-of-72` - Rule of 72 & Doubling Time
+         *     * `cd-fixed-deposit` - CD / Fixed Deposit (CDT)
+         *     * `portfolio-rebalance` - Portfolio Rebalancing
+         *     * `credit-card-payoff` - Credit Card Payoff
+         *     * `auto-loan` - Auto Loan
+         *     * `debt-payoff` - Debt Payoff (Avalanche vs. Snowball)
+         *     * `ear-apr-converter` - Effective Annual Rate (EAR / APR)
+         *     * `loan-comparison` - Loan Comparison
+         *     * `rental-yield` - Rental Property Yield & Cap Rate
+         *     * `rent-vs-buy` - Rent vs. Buy Home
+         *     * `mortgage-refinance` - Mortgage Refinance Break-Even
+         *     * `budget-50-30-20` - 50/30/20 Budget
+         *     * `net-worth` - Net Worth
+         *     * `fire-number` - FIRE Number & Years to Freedom
+         *     * `crypto-profit` - Crypto Profit & Fee
+         *     * `stock-average-price` - Stock Average Cost
+         *     * `risk-of-ruin` - Trading Expectancy & Kelly Criterion
+         *     * `profit-margin` - Profit Margin & Markup
+         *     * `vat-tax` - VAT / Sales Tax
+         *     * `capital-gains-tax` - Capital Gains Tax
+         *     * `hourly-salary` - Salary & Hourly Rate Converter
          * @enum {string}
          */
-        CalculatorTypeEnum: "compound-interest" | "loan" | "investment-return" | "inflation" | "dividend" | "dca" | "mortgage" | "retirement" | "savings-goal" | "emergency-fund" | "currency-conversion" | "break-even" | "position-size" | "real-return";
+        CalculatorTypeEnum: "compound-interest" | "loan" | "investment-return" | "inflation" | "dividend" | "dca" | "mortgage" | "retirement" | "savings-goal" | "emergency-fund" | "currency-conversion" | "break-even" | "position-size" | "real-return" | "rule-of-72" | "cd-fixed-deposit" | "portfolio-rebalance" | "credit-card-payoff" | "auto-loan" | "debt-payoff" | "ear-apr-converter" | "loan-comparison" | "rental-yield" | "rent-vs-buy" | "mortgage-refinance" | "budget-50-30-20" | "net-worth" | "fire-number" | "crypto-profit" | "stock-average-price" | "risk-of-ruin" | "profit-margin" | "vat-tax" | "capital-gains-tax" | "hourly-salary";
         /**
          * @description * `MACRO` - Macroeconomic
          *     * `EARNINGS` - Earnings
@@ -1419,6 +1896,38 @@ export interface components {
          * @enum {string}
          */
         CalendarCategoryEnum: "MACRO" | "EARNINGS" | "HOLIDAY" | "CENTRAL_BANK";
+        CapitalGainsTaxRequest: {
+            /** Format: decimal */
+            buy_price: string;
+            /** Format: decimal */
+            sell_price: string;
+            /** Format: decimal */
+            quantity: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            fees: string;
+            /**
+             * Format: decimal
+             * @default 15.00
+             */
+            tax_rate_percent: string;
+        };
+        CapitalGainsTaxResponse: {
+            /** Format: decimal */
+            total_cost_basis: string;
+            /** Format: decimal */
+            gross_proceeds: string;
+            /** Format: decimal */
+            taxable_gain: string;
+            /** Format: decimal */
+            tax_owed: string;
+            /** Format: decimal */
+            net_after_tax_profit: string;
+            /** Format: decimal */
+            after_tax_roi_percent: string;
+        };
         /**
          * @description * `INCOME` - Income
          *     * `EXPENSE` - Expense
@@ -1474,8 +1983,17 @@ export interface components {
             annual_rate_percent: string;
             years: number;
             /** @default 12 */
-            compounding_per_year: components["schemas"]["CompoundingPerYearEnum"];
+            compounding_per_year: components["schemas"]["CompoundInterestRequestCompoundingPerYearEnum"];
         };
+        /**
+         * @description * `1` - 1
+         *     * `2` - 2
+         *     * `4` - 4
+         *     * `12` - 12
+         *     * `365` - 365
+         * @enum {integer}
+         */
+        CompoundInterestRequestCompoundingPerYearEnum: 1 | 2 | 4 | 12 | 365;
         CompoundInterestResponse: {
             /** Format: decimal */
             final_balance: string;
@@ -1494,15 +2012,6 @@ export interface components {
             /** Format: decimal */
             interest_earned: string;
         };
-        /**
-         * @description * `1` - 1
-         *     * `2` - 2
-         *     * `4` - 4
-         *     * `12` - 12
-         *     * `365` - 365
-         * @enum {integer}
-         */
-        CompoundingPerYearEnum: 1 | 2 | 4 | 12 | 365;
         /**
          * @description * `PRICE_ABOVE` - Price Above
          *     * `PRICE_BELOW` - Price Below
@@ -1545,6 +2054,77 @@ export interface components {
             total_lessons: number;
             /** Format: decimal */
             progress_percent: string;
+        };
+        CreditCardPayoffRequest: {
+            /** Format: decimal */
+            balance: string;
+            /** Format: decimal */
+            annual_rate_percent: string;
+            /** Format: decimal */
+            monthly_payment: string;
+        };
+        CreditCardPayoffResponse: {
+            can_pay_off: boolean;
+            months_to_payoff: number;
+            /** Format: decimal */
+            years_to_payoff: string;
+            /** Format: decimal */
+            total_paid: string;
+            /** Format: decimal */
+            total_interest: string;
+            /** Format: decimal */
+            minimum_payment_to_reduce_balance: string;
+            schedule: components["schemas"]["CreditCardSchedulePoint"][];
+        };
+        CreditCardSchedulePoint: {
+            month: number;
+            /** Format: decimal */
+            payment: string;
+            /** Format: decimal */
+            principal: string;
+            /** Format: decimal */
+            interest: string;
+            /** Format: decimal */
+            remaining_balance: string;
+        };
+        CryptoProfitRequest: {
+            /** Format: decimal */
+            investment_amount: string;
+            /** Format: decimal */
+            buy_price: string;
+            /** Format: decimal */
+            sell_price: string;
+            /**
+             * Format: decimal
+             * @default 0.1000
+             */
+            buy_fee_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.1000
+             */
+            sell_fee_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            tax_rate_percent: string;
+        };
+        CryptoProfitResponse: {
+            /** Format: decimal */
+            coins_acquired: string;
+            /** Format: decimal */
+            total_fees: string;
+            /** Format: decimal */
+            gross_exit_value: string;
+            /** Format: decimal */
+            tax_amount: string;
+            /** Format: decimal */
+            net_profit: string;
+            /** Format: decimal */
+            net_roi_percent: string;
+            /** Format: decimal */
+            break_even_sell_price: string;
         };
         CurrencyConversionRequest: {
             /** Format: decimal */
@@ -1619,6 +2199,46 @@ export interface components {
          * @enum {string}
          */
         DataStatusEnum: "REALTIME" | "DELAYED" | "EOD" | "STALE";
+        /**
+         * @description * `360` - 360
+         *     * `365` - 365
+         * @enum {integer}
+         */
+        DayCountBasisEnum: 360 | 365;
+        DebtItemInput: {
+            name: string;
+            /** Format: decimal */
+            balance: string;
+            /** Format: decimal */
+            annual_rate_percent: string;
+            /** Format: decimal */
+            min_payment: string;
+        };
+        DebtPayoffRequest: {
+            debts: components["schemas"]["DebtItemInput"][];
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            extra_monthly_payment: string;
+        };
+        DebtPayoffResponse: {
+            /** Format: decimal */
+            total_initial_debt: string;
+            avalanche_months: number;
+            /** Format: decimal */
+            avalanche_total_interest: string;
+            /** Format: decimal */
+            avalanche_total_paid: string;
+            snowball_months: number;
+            /** Format: decimal */
+            snowball_total_interest: string;
+            /** Format: decimal */
+            snowball_total_paid: string;
+            /** Format: decimal */
+            interest_saved_with_avalanche: string;
+            months_saved_with_avalanche: number;
+        };
         DetailResponse: {
             detail: string;
         };
@@ -1661,6 +2281,37 @@ export interface components {
             cumulative_dividends: string;
             /** Format: decimal */
             portfolio_value: string;
+        };
+        EARAPRConverterRequest: {
+            /** Format: decimal */
+            input_rate_percent: string;
+            /** @default nominal_annual */
+            rate_type: components["schemas"]["RateTypeEnum"];
+            /** @default 12 */
+            compounding_per_year: components["schemas"]["EARAPRConverterRequestCompoundingPerYearEnum"];
+        };
+        /**
+         * @description * `1` - 1
+         *     * `2` - 2
+         *     * `4` - 4
+         *     * `6` - 6
+         *     * `12` - 12
+         *     * `52` - 52
+         *     * `365` - 365
+         * @enum {integer}
+         */
+        EARAPRConverterRequestCompoundingPerYearEnum: 1 | 2 | 4 | 6 | 12 | 52 | 365;
+        EARAPRConverterResponse: {
+            /** Format: decimal */
+            effective_annual_rate_percent: string;
+            /** Format: decimal */
+            nominal_annual_rate_percent: string;
+            /** Format: decimal */
+            periodic_rate_percent: string;
+            /** Format: decimal */
+            monthly_effective_rate_percent: string;
+            /** Format: decimal */
+            daily_effective_rate_percent: string;
         };
         EconomicEvent: {
             /** Format: uuid */
@@ -1780,6 +2431,49 @@ export interface components {
             amount: string;
             /** Format: decimal */
             share_percent: string;
+        };
+        FIRENumberPoint: {
+            year: number;
+            /** Format: decimal */
+            portfolio_value: string;
+            /** Format: decimal */
+            fire_target: string;
+        };
+        FIRENumberRequest: {
+            /** Format: decimal */
+            annual_expenses: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            current_portfolio: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            annual_savings: string;
+            /**
+             * Format: decimal
+             * @default 5.00
+             */
+            expected_real_return_percent: string;
+            /**
+             * Format: decimal
+             * @default 4.00
+             */
+            safe_withdrawal_rate_percent: string;
+        };
+        FIRENumberResponse: {
+            /** Format: decimal */
+            fire_number: string;
+            /** Format: decimal */
+            lean_fire_number: string;
+            /** Format: decimal */
+            fat_fire_number: string;
+            /** Format: decimal */
+            current_progress_percent: string;
+            years_to_fire: number | null;
+            schedule: components["schemas"]["FIRENumberPoint"][];
         };
         FXRate: {
             /** Format: uuid */
@@ -1908,6 +2602,51 @@ export interface components {
             /** Format: decimal */
             volume: string | null;
             readonly provider_code: string;
+        };
+        HourlySalaryRequest: {
+            /** Format: decimal */
+            amount: string;
+            /** @default monthly */
+            period: components["schemas"]["HourlySalaryRequestPeriodEnum"];
+            /**
+             * Format: decimal
+             * @default 40.00
+             */
+            hours_per_week: string;
+            /**
+             * Format: decimal
+             * @default 52.00
+             */
+            weeks_per_year: string;
+            /**
+             * Format: decimal
+             * @default 15.00
+             */
+            deductions_percent: string;
+        };
+        /**
+         * @description * `hourly` - hourly
+         *     * `weekly` - weekly
+         *     * `monthly` - monthly
+         *     * `annual` - annual
+         * @enum {string}
+         */
+        HourlySalaryRequestPeriodEnum: "hourly" | "weekly" | "monthly" | "annual";
+        HourlySalaryResponse: {
+            /** Format: decimal */
+            gross_hourly: string;
+            /** Format: decimal */
+            gross_monthly: string;
+            /** Format: decimal */
+            gross_biweekly: string;
+            /** Format: decimal */
+            gross_annual: string;
+            /** Format: decimal */
+            net_hourly: string;
+            /** Format: decimal */
+            net_monthly: string;
+            /** Format: decimal */
+            net_annual: string;
         };
         /**
          * @description * `TICKER` - Ticker
@@ -2074,6 +2813,45 @@ export interface components {
          * @enum {string}
          */
         LevelEnum: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+        LoanComparisonRequest: {
+            /** Format: decimal */
+            principal: string;
+            /** Format: decimal */
+            rate_a_percent: string;
+            term_months_a: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            fee_a: string;
+            /** Format: decimal */
+            rate_b_percent: string;
+            term_months_b: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            fee_b: string;
+        };
+        LoanComparisonResponse: {
+            /** Format: decimal */
+            monthly_payment_a: string;
+            /** Format: decimal */
+            total_interest_a: string;
+            /** Format: decimal */
+            total_cost_a: string;
+            /** Format: decimal */
+            monthly_payment_b: string;
+            /** Format: decimal */
+            total_interest_b: string;
+            /** Format: decimal */
+            total_cost_b: string;
+            /** Format: decimal */
+            monthly_difference: string;
+            /** Format: decimal */
+            total_savings: string;
+            recommended_option: string;
+        };
         LoanMonth: {
             month: number;
             /** Format: decimal */
@@ -2123,6 +2901,42 @@ export interface components {
             markets: components["schemas"]["Market"][];
             featured_instruments: components["schemas"]["OverviewInstrument"][];
             fx_rates: components["schemas"]["FXRate"][];
+        };
+        /**
+         * @description * `add` - add
+         *     * `remove` - remove
+         * @enum {string}
+         */
+        ModeEnum: "add" | "remove";
+        MortgageRefinanceRequest: {
+            /** Format: decimal */
+            remaining_balance: string;
+            /** Format: decimal */
+            current_rate_percent: string;
+            remaining_months: number;
+            /** Format: decimal */
+            new_rate_percent: string;
+            new_term_months: number;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            closing_costs: string;
+        };
+        MortgageRefinanceResponse: {
+            /** Format: decimal */
+            current_monthly_payment: string;
+            /** Format: decimal */
+            new_monthly_payment: string;
+            /** Format: decimal */
+            monthly_savings: string;
+            /** Format: decimal */
+            break_even_months: string | null;
+            /** Format: decimal */
+            lifetime_interest_savings: string;
+            /** Format: decimal */
+            lifetime_net_savings: string;
+            is_worth_refinancing: boolean;
         };
         MortgageRequest: {
             /** Format: decimal */
@@ -2176,6 +2990,60 @@ export interface components {
             interest_paid: string;
             /** Format: decimal */
             remaining_balance: string;
+        };
+        NetWorthRequest: {
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            cash_and_savings: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            investments: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            crypto: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            real_estate: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            other_assets: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            mortgage_debt: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            credit_card_debt: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            other_loans: string;
+        };
+        NetWorthResponse: {
+            /** Format: decimal */
+            total_assets: string;
+            /** Format: decimal */
+            total_liabilities: string;
+            /** Format: decimal */
+            net_worth: string;
+            /** Format: decimal */
+            liquid_net_worth: string;
+            /** Format: decimal */
+            debt_to_asset_ratio_percent: string;
         };
         NewsArticle: {
             /** Format: uuid */
@@ -2334,7 +3202,7 @@ export interface components {
          *     * `CUSTOM` - Custom
          * @enum {string}
          */
-        PeriodEnum: "MONTHLY" | "YEARLY" | "CUSTOM";
+        Period98cEnum: "MONTHLY" | "YEARLY" | "CUSTOM";
         PersonalTransaction: {
             /** Format: uuid */
             readonly id: string;
@@ -2486,6 +3354,25 @@ export interface components {
             /** Format: date-time */
             price_timestamp: string | null;
         };
+        PortfolioRebalanceRequest: {
+            holdings: components["schemas"]["RebalanceHoldingInput"][];
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            new_contribution: string;
+        };
+        PortfolioRebalanceResponse: {
+            /** Format: decimal */
+            current_total_value: string;
+            /** Format: decimal */
+            new_total_value: string;
+            /** Format: decimal */
+            total_to_buy: string;
+            /** Format: decimal */
+            total_to_sell: string;
+            actions: components["schemas"]["RebalanceActionItem"][];
+        };
         PortfolioTransaction: {
             /** Format: uuid */
             readonly id: string;
@@ -2590,6 +3477,34 @@ export interface components {
          * @enum {string}
          */
         PreferredLanguageEnum: "es" | "en";
+        ProfitMarginRequest: {
+            /** Format: decimal */
+            cost: string;
+            /** Format: decimal */
+            revenue: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            operating_expenses: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            tax_rate_percent: string;
+        };
+        ProfitMarginResponse: {
+            /** Format: decimal */
+            gross_profit: string;
+            /** Format: decimal */
+            gross_margin_percent: string;
+            /** Format: decimal */
+            markup_percent: string;
+            /** Format: decimal */
+            net_profit: string;
+            /** Format: decimal */
+            net_margin_percent: string;
+        };
         Quote: {
             /** Format: uuid */
             id: string;
@@ -2623,6 +3538,13 @@ export interface components {
          * @enum {string}
          */
         RangeEnum: "1M" | "3M" | "1Y" | "5Y" | "MAX";
+        /**
+         * @description * `nominal_annual` - nominal_annual
+         *     * `effective_annual` - effective_annual
+         *     * `periodic` - periodic
+         * @enum {string}
+         */
+        RateTypeEnum: "nominal_annual" | "effective_annual" | "periodic";
         RealReturnRequest: {
             /** Format: decimal */
             nominal_return_percent: string;
@@ -2653,6 +3575,27 @@ export interface components {
             /** Format: decimal */
             real_final_value: string;
         };
+        RebalanceActionItem: {
+            name: string;
+            /** Format: decimal */
+            current_value: string;
+            /** Format: decimal */
+            current_percent: string;
+            /** Format: decimal */
+            target_percent: string;
+            /** Format: decimal */
+            target_value: string;
+            /** Format: decimal */
+            trade_amount: string;
+            action: string;
+        };
+        RebalanceHoldingInput: {
+            name: string;
+            /** Format: decimal */
+            current_value: string;
+            /** Format: decimal */
+            target_percent: string;
+        };
         Register: {
             /** Format: email */
             email: string;
@@ -2670,6 +3613,117 @@ export interface components {
             id: string;
             name: string;
             slug: string;
+        };
+        RentVsBuyPoint: {
+            year: number;
+            /** Format: decimal */
+            buyer_net_worth: string;
+            /** Format: decimal */
+            renter_net_worth: string;
+            /** Format: decimal */
+            home_value: string;
+        };
+        RentVsBuyRequest: {
+            /** Format: decimal */
+            home_price: string;
+            /**
+             * Format: decimal
+             * @default 20.00
+             */
+            down_payment_percent: string;
+            /**
+             * Format: decimal
+             * @default 6.5000
+             */
+            mortgage_rate_percent: string;
+            /** @default 30 */
+            mortgage_term_years: number;
+            /**
+             * Format: decimal
+             * @default 3.50
+             */
+            annual_home_appreciation_percent: string;
+            /**
+             * Format: decimal
+             * @default 1.50
+             */
+            annual_ownership_cost_percent: string;
+            /**
+             * Format: decimal
+             * @default 1800.00
+             */
+            monthly_rent: string;
+            /**
+             * Format: decimal
+             * @default 3.00
+             */
+            annual_rent_increase_percent: string;
+            /**
+             * Format: decimal
+             * @default 7.00
+             */
+            investment_return_percent: string;
+            /** @default 10 */
+            horizon_years: number;
+        };
+        RentVsBuyResponse: {
+            /** Format: decimal */
+            buyer_net_worth: string;
+            /** Format: decimal */
+            renter_net_worth: string;
+            /** Format: decimal */
+            net_advantage: string;
+            recommended_choice: string;
+            break_even_year: number | null;
+            /** Format: decimal */
+            total_buy_outflow: string;
+            /** Format: decimal */
+            total_rent_outflow: string;
+            schedule: components["schemas"]["RentVsBuyPoint"][];
+        };
+        RentalYieldRequest: {
+            /** Format: decimal */
+            property_price: string;
+            /** Format: decimal */
+            down_payment: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            closing_costs: string;
+            /** Format: decimal */
+            monthly_rent: string;
+            /**
+             * Format: decimal
+             * @default 5.0000
+             */
+            vacancy_rate_percent: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            annual_operating_expenses: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            monthly_mortgage_payment: string;
+        };
+        RentalYieldResponse: {
+            /** Format: decimal */
+            gross_annual_rent: string;
+            /** Format: decimal */
+            net_operating_income: string;
+            /** Format: decimal */
+            monthly_cash_flow: string;
+            /** Format: decimal */
+            annual_cash_flow: string;
+            /** Format: decimal */
+            gross_rental_yield_percent: string;
+            /** Format: decimal */
+            cap_rate_percent: string;
+            /** Format: decimal */
+            cash_on_cash_return_percent: string;
         };
         RetirementRequest: {
             current_age: number;
@@ -2726,6 +3780,55 @@ export interface components {
             nominal_balance: string;
             /** Format: decimal */
             real_balance: string;
+        };
+        RiskOfRuinRequest: {
+            /** Format: decimal */
+            win_rate_percent: string;
+            /** Format: decimal */
+            average_win_amount: string;
+            /** Format: decimal */
+            average_loss_amount: string;
+            /**
+             * Format: decimal
+             * @default 1.00
+             */
+            risk_per_trade_percent: string;
+        };
+        RiskOfRuinResponse: {
+            /** Format: decimal */
+            reward_to_risk_ratio: string;
+            /** Format: decimal */
+            expectancy_per_trade: string;
+            /** Format: decimal */
+            expectancy_in_r: string;
+            /** Format: decimal */
+            profit_factor: string;
+            /** Format: decimal */
+            full_kelly_percent: string;
+            /** Format: decimal */
+            half_kelly_percent: string;
+            edge_status: string;
+        };
+        RuleOf72Request: {
+            /** Format: decimal */
+            annual_rate_percent: string;
+            /**
+             * Format: decimal
+             * @default 10000.00
+             */
+            initial_amount: string;
+        };
+        RuleOf72Response: {
+            /** Format: decimal */
+            rule_of_72_years: string;
+            /** Format: decimal */
+            exact_doubling_years: string;
+            /** Format: decimal */
+            tripling_years: string;
+            /** Format: decimal */
+            approximation_difference_years: string;
+            /** Format: decimal */
+            doubled_amount: string;
         };
         SavedCalculation: {
             /** Format: uuid */
@@ -2810,6 +3913,31 @@ export interface components {
          * @enum {string}
          */
         SavingsGoalStatusEnum: "ACTIVE" | "COMPLETED" | "PAUSED";
+        StockAveragePriceRequest: {
+            lots: components["schemas"]["StockLotInput"][];
+            /** Format: decimal */
+            current_price?: string | null;
+        };
+        StockAveragePriceResponse: {
+            /** Format: decimal */
+            total_shares: string;
+            /** Format: decimal */
+            total_cost: string;
+            /** Format: decimal */
+            average_price: string;
+            /** Format: decimal */
+            current_value: string | null;
+            /** Format: decimal */
+            unrealized_pnl: string | null;
+            /** Format: decimal */
+            unrealized_pnl_percent: string | null;
+        };
+        StockLotInput: {
+            /** Format: decimal */
+            shares: string;
+            /** Format: decimal */
+            price: string;
+        };
         /**
          * @description * `light` - Light
          *     * `dark` - Dark
@@ -2851,6 +3979,27 @@ export interface components {
             bio?: string;
             country?: string;
             phone_number?: string;
+        };
+        VATTaxRequest: {
+            /** Format: decimal */
+            amount: string;
+            /**
+             * Format: decimal
+             * @default 19.00
+             */
+            tax_rate_percent: string;
+            /** @default add */
+            mode: components["schemas"]["ModeEnum"];
+        };
+        VATTaxResponse: {
+            /** Format: decimal */
+            net_amount: string;
+            /** Format: decimal */
+            tax_amount: string;
+            /** Format: decimal */
+            gross_amount: string;
+            /** Format: decimal */
+            effective_tax_rate_percent: string;
         };
         /**
          * @description * `VALID` - Valid
@@ -3378,6 +4527,31 @@ export interface operations {
             };
         };
     };
+    calculators_auto_loan_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutoLoanRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AutoLoanRequest"];
+                "multipart/form-data": components["schemas"]["AutoLoanRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoLoanResponse"];
+                };
+            };
+        };
+    };
     calculators_break_even_create: {
         parameters: {
             query?: never;
@@ -3403,6 +4577,81 @@ export interface operations {
             };
         };
     };
+    calculators_budget_50_30_20_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Budget503020Request"];
+                "application/x-www-form-urlencoded": components["schemas"]["Budget503020Request"];
+                "multipart/form-data": components["schemas"]["Budget503020Request"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget503020Response"];
+                };
+            };
+        };
+    };
+    calculators_capital_gains_tax_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CapitalGainsTaxRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CapitalGainsTaxRequest"];
+                "multipart/form-data": components["schemas"]["CapitalGainsTaxRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CapitalGainsTaxResponse"];
+                };
+            };
+        };
+    };
+    calculators_cd_fixed_deposit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CDFixedDepositRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CDFixedDepositRequest"];
+                "multipart/form-data": components["schemas"]["CDFixedDepositRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CDFixedDepositResponse"];
+                };
+            };
+        };
+    };
     calculators_compound_interest_create: {
         parameters: {
             query?: never;
@@ -3424,6 +4673,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompoundInterestResponse"];
+                };
+            };
+        };
+    };
+    calculators_credit_card_payoff_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditCardPayoffRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreditCardPayoffRequest"];
+                "multipart/form-data": components["schemas"]["CreditCardPayoffRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditCardPayoffResponse"];
+                };
+            };
+        };
+    };
+    calculators_crypto_profit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CryptoProfitRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CryptoProfitRequest"];
+                "multipart/form-data": components["schemas"]["CryptoProfitRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CryptoProfitResponse"];
                 };
             };
         };
@@ -3478,6 +4777,31 @@ export interface operations {
             };
         };
     };
+    calculators_debt_payoff_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DebtPayoffRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DebtPayoffRequest"];
+                "multipart/form-data": components["schemas"]["DebtPayoffRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DebtPayoffResponse"];
+                };
+            };
+        };
+    };
     calculators_dividend_create: {
         parameters: {
             query?: never;
@@ -3503,6 +4827,31 @@ export interface operations {
             };
         };
     };
+    calculators_ear_apr_converter_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EARAPRConverterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EARAPRConverterRequest"];
+                "multipart/form-data": components["schemas"]["EARAPRConverterRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EARAPRConverterResponse"];
+                };
+            };
+        };
+    };
     calculators_emergency_fund_create: {
         parameters: {
             query?: never;
@@ -3524,6 +4873,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmergencyFundResponse"];
+                };
+            };
+        };
+    };
+    calculators_fire_number_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FIRENumberRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FIRENumberRequest"];
+                "multipart/form-data": components["schemas"]["FIRENumberRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FIRENumberResponse"];
+                };
+            };
+        };
+    };
+    calculators_hourly_salary_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HourlySalaryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HourlySalaryRequest"];
+                "multipart/form-data": components["schemas"]["HourlySalaryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HourlySalaryResponse"];
                 };
             };
         };
@@ -3603,6 +5002,31 @@ export interface operations {
             };
         };
     };
+    calculators_loan_comparison_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoanComparisonRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LoanComparisonRequest"];
+                "multipart/form-data": components["schemas"]["LoanComparisonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoanComparisonResponse"];
+                };
+            };
+        };
+    };
     calculators_mortgage_create: {
         parameters: {
             query?: never;
@@ -3624,6 +5048,81 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MortgageResponse"];
+                };
+            };
+        };
+    };
+    calculators_mortgage_refinance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MortgageRefinanceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MortgageRefinanceRequest"];
+                "multipart/form-data": components["schemas"]["MortgageRefinanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MortgageRefinanceResponse"];
+                };
+            };
+        };
+    };
+    calculators_net_worth_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NetWorthRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["NetWorthRequest"];
+                "multipart/form-data": components["schemas"]["NetWorthRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetWorthResponse"];
+                };
+            };
+        };
+    };
+    calculators_portfolio_rebalance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortfolioRebalanceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PortfolioRebalanceRequest"];
+                "multipart/form-data": components["schemas"]["PortfolioRebalanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioRebalanceResponse"];
                 };
             };
         };
@@ -3653,6 +5152,31 @@ export interface operations {
             };
         };
     };
+    calculators_profit_margin_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfitMarginRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProfitMarginRequest"];
+                "multipart/form-data": components["schemas"]["ProfitMarginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfitMarginResponse"];
+                };
+            };
+        };
+    };
     calculators_real_return_create: {
         parameters: {
             query?: never;
@@ -3674,6 +5198,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RealReturnResponse"];
+                };
+            };
+        };
+    };
+    calculators_rent_vs_buy_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RentVsBuyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RentVsBuyRequest"];
+                "multipart/form-data": components["schemas"]["RentVsBuyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RentVsBuyResponse"];
+                };
+            };
+        };
+    };
+    calculators_rental_yield_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RentalYieldRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RentalYieldRequest"];
+                "multipart/form-data": components["schemas"]["RentalYieldRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RentalYieldResponse"];
                 };
             };
         };
@@ -3703,11 +5277,61 @@ export interface operations {
             };
         };
     };
+    calculators_risk_of_ruin_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RiskOfRuinRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RiskOfRuinRequest"];
+                "multipart/form-data": components["schemas"]["RiskOfRuinRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskOfRuinResponse"];
+                };
+            };
+        };
+    };
+    calculators_rule_of_72_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleOf72Request"];
+                "application/x-www-form-urlencoded": components["schemas"]["RuleOf72Request"];
+                "multipart/form-data": components["schemas"]["RuleOf72Request"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleOf72Response"];
+                };
+            };
+        };
+    };
     calculators_saved_list: {
         parameters: {
             query?: {
                 /** @description Filtrar por tipo de calculadora */
-                calculator_type?: "break-even" | "compound-interest" | "currency-conversion" | "dca" | "dividend" | "emergency-fund" | "inflation" | "investment-return" | "loan" | "mortgage" | "position-size" | "real-return" | "retirement" | "savings-goal";
+                calculator_type?: "auto-loan" | "break-even" | "budget-50-30-20" | "capital-gains-tax" | "cd-fixed-deposit" | "compound-interest" | "credit-card-payoff" | "crypto-profit" | "currency-conversion" | "dca" | "debt-payoff" | "dividend" | "ear-apr-converter" | "emergency-fund" | "fire-number" | "hourly-salary" | "inflation" | "investment-return" | "loan" | "loan-comparison" | "mortgage" | "mortgage-refinance" | "net-worth" | "portfolio-rebalance" | "position-size" | "profit-margin" | "real-return" | "rent-vs-buy" | "rental-yield" | "retirement" | "risk-of-ruin" | "rule-of-72" | "savings-goal" | "stock-average-price" | "vat-tax";
             };
             header?: never;
             path?: never;
@@ -3812,6 +5436,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SavingsGoalResponse"];
+                };
+            };
+        };
+    };
+    calculators_stock_average_price_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StockAveragePriceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StockAveragePriceRequest"];
+                "multipart/form-data": components["schemas"]["StockAveragePriceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockAveragePriceResponse"];
+                };
+            };
+        };
+    };
+    calculators_vat_tax_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VATTaxRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["VATTaxRequest"];
+                "multipart/form-data": components["schemas"]["VATTaxRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VATTaxResponse"];
                 };
             };
         };

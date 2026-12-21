@@ -41,6 +41,7 @@ from apps.calculators.serializers import (
     SavingsGoalRequestSerializer,
     SavingsGoalResponseSerializer,
 )
+from apps.calculators.views_extended import EXTENDED_CALCULATOR_REGISTRY
 from shared.permissions.owner import IsOwner
 
 CALCULATOR_REGISTRY = {
@@ -114,6 +115,7 @@ CALCULATOR_REGISTRY = {
         services.calculate_real_return,
         RealReturnResponseSerializer,
     ),
+    **EXTENDED_CALCULATOR_REGISTRY,
 }
 
 

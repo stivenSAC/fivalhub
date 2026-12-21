@@ -299,6 +299,8 @@ export function CalculatorsWorkspace({
           initial_investment: rrInitial,
           years: Number(rrYears),
         };
+      default:
+        return {};
     }
   }, [
     activeTab,

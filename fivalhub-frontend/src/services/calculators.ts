@@ -160,3 +160,13 @@ export function deleteSavedCalculation(id: string): Promise<void> {
     method: "DELETE",
   });
 }
+
+export function runCalculatorBySlug(
+  slug: CalculatorTypeEnum,
+  payload: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  return apiFetch<Record<string, unknown>>(`/calculators/${encodeURIComponent(slug)}/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}

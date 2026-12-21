@@ -519,6 +519,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/Broker'
           description: ''
+  /api/v1/calculators/auto-loan/:
+    post:
+      operationId: calculators_auto_loan_create
+      summary: Simulador de crédito vehicular / auto loan
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutoLoanRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AutoLoanRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AutoLoanRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutoLoanResponse'
+          description: ''
   /api/v1/calculators/break-even/:
     post:
       operationId: calculators_break_even_create
@@ -546,6 +573,87 @@ paths:
               schema:
                 $ref: '#/components/schemas/BreakEvenResponse'
           description: ''
+  /api/v1/calculators/budget-50-30-20/:
+    post:
+      operationId: calculators_budget_50_30_20_create
+      summary: Calculadora de presupuesto 50/30/20
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Budget503020Request'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Budget503020Request'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Budget503020Request'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget503020Response'
+          description: ''
+  /api/v1/calculators/capital-gains-tax/:
+    post:
+      operationId: calculators_capital_gains_tax_create
+      summary: Impuesto sobre ganancias de capital y ROI neto
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapitalGainsTaxRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CapitalGainsTaxRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CapitalGainsTaxRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapitalGainsTaxResponse'
+          description: ''
+  /api/v1/calculators/cd-fixed-deposit/:
+    post:
+      operationId: calculators_cd_fixed_deposit_create
+      summary: Simulador de CDT y depósito a plazo fijo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CDFixedDepositRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CDFixedDepositRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CDFixedDepositRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CDFixedDepositResponse'
+          description: ''
   /api/v1/calculators/compound-interest/:
     post:
       operationId: calculators_compound_interest_create
@@ -572,6 +680,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CompoundInterestResponse'
+          description: ''
+  /api/v1/calculators/credit-card-payoff/:
+    post:
+      operationId: calculators_credit_card_payoff_create
+      summary: Pago y amortización de tarjeta de crédito
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditCardPayoffRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreditCardPayoffRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreditCardPayoffRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditCardPayoffResponse'
+          description: ''
+  /api/v1/calculators/crypto-profit/:
+    post:
+      operationId: calculators_crypto_profit_create
+      summary: Calculadora de ganancias, comisiones y break-even cripto
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CryptoProfitRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CryptoProfitRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CryptoProfitRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CryptoProfitResponse'
           description: ''
   /api/v1/calculators/currency-conversion/:
     post:
@@ -627,6 +789,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/DCAResponse'
           description: ''
+  /api/v1/calculators/debt-payoff/:
+    post:
+      operationId: calculators_debt_payoff_create
+      summary: Estrategia de pago de deudas (Avalancha vs Bola de Nieve)
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebtPayoffRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DebtPayoffRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DebtPayoffRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebtPayoffResponse'
+          description: ''
   /api/v1/calculators/dividend/:
     post:
       operationId: calculators_dividend_create
@@ -654,6 +843,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/DividendResponse'
           description: ''
+  /api/v1/calculators/ear-apr-converter/:
+    post:
+      operationId: calculators_ear_apr_converter_create
+      summary: Conversor de tasas Efectivo Anual (EA) / Nominal (APR) / Periódica
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EARAPRConverterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EARAPRConverterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EARAPRConverterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EARAPRConverterResponse'
+          description: ''
   /api/v1/calculators/emergency-fund/:
     post:
       operationId: calculators_emergency_fund_create
@@ -680,6 +896,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EmergencyFundResponse'
+          description: ''
+  /api/v1/calculators/fire-number/:
+    post:
+      operationId: calculators_fire_number_create
+      summary: Número FIRE (Lean/Standard/Fat) y años a libertad financiera
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FIRENumberRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FIRENumberRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FIRENumberRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FIRENumberResponse'
+          description: ''
+  /api/v1/calculators/hourly-salary/:
+    post:
+      operationId: calculators_hourly_salary_create
+      summary: Conversor de salario bruto/neto por hora, mes y año
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HourlySalaryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HourlySalaryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HourlySalaryRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HourlySalaryResponse'
           description: ''
   /api/v1/calculators/inflation/:
     post:
@@ -762,6 +1032,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/LoanResponse'
           description: ''
+  /api/v1/calculators/loan-comparison/:
+    post:
+      operationId: calculators_loan_comparison_create
+      summary: Comparador de dos ofertas de préstamo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanComparisonRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoanComparisonRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoanComparisonRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanComparisonResponse'
+          description: ''
   /api/v1/calculators/mortgage/:
     post:
       operationId: calculators_mortgage_create
@@ -788,6 +1085,86 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MortgageResponse'
+          description: ''
+  /api/v1/calculators/mortgage-refinance/:
+    post:
+      operationId: calculators_mortgage_refinance_create
+      summary: Punto de equilibrio de refinanciación hipotecaria
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MortgageRefinanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MortgageRefinanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MortgageRefinanceRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MortgageRefinanceResponse'
+          description: ''
+  /api/v1/calculators/net-worth/:
+    post:
+      operationId: calculators_net_worth_create
+      summary: Calculadora de patrimonio neto y ratio deuda/activos
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NetWorthRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NetWorthRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NetWorthRequest'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetWorthResponse'
+          description: ''
+  /api/v1/calculators/portfolio-rebalance/:
+    post:
+      operationId: calculators_portfolio_rebalance_create
+      summary: Rebalanceo de portafolio por pesos objetivo
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PortfolioRebalanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PortfolioRebalanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PortfolioRebalanceRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioRebalanceResponse'
           description: ''
   /api/v1/calculators/position-size/:
     post:
@@ -816,6 +1193,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/PositionSizeResponse'
           description: ''
+  /api/v1/calculators/profit-margin/:
+    post:
+      operationId: calculators_profit_margin_create
+      summary: Margen de ganancia bruto/neto y markup
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfitMarginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProfitMarginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProfitMarginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfitMarginResponse'
+          description: ''
   /api/v1/calculators/real-return/:
     post:
       operationId: calculators_real_return_create
@@ -842,6 +1246,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RealReturnResponse'
+          description: ''
+  /api/v1/calculators/rent-vs-buy/:
+    post:
+      operationId: calculators_rent_vs_buy_create
+      summary: Simulador comprar vs. alquilar vivienda
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentVsBuyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RentVsBuyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RentVsBuyRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RentVsBuyResponse'
+          description: ''
+  /api/v1/calculators/rental-yield/:
+    post:
+      operationId: calculators_rental_yield_create
+      summary: Rentabilidad de alquiler, Cap Rate y Cash-on-Cash
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentalYieldRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RentalYieldRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RentalYieldRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RentalYieldResponse'
           description: ''
   /api/v1/calculators/retirement/:
     post:
@@ -870,6 +1328,60 @@ paths:
               schema:
                 $ref: '#/components/schemas/RetirementResponse'
           description: ''
+  /api/v1/calculators/risk-of-ruin/:
+    post:
+      operationId: calculators_risk_of_ruin_create
+      summary: Esperanza matemática, Profit Factor y criterio de Kelly
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RiskOfRuinRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RiskOfRuinRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RiskOfRuinRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RiskOfRuinResponse'
+          description: ''
+  /api/v1/calculators/rule-of-72/:
+    post:
+      operationId: calculators_rule_of_72_create
+      summary: Regla del 72 y tiempo exacto para duplicar capital
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleOf72Request'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RuleOf72Request'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RuleOf72Request'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleOf72Response'
+          description: ''
   /api/v1/calculators/saved/:
     get:
       operationId: calculators_saved_list
@@ -880,20 +1392,41 @@ paths:
         schema:
           type: string
           enum:
+          - auto-loan
           - break-even
+          - budget-50-30-20
+          - capital-gains-tax
+          - cd-fixed-deposit
           - compound-interest
+          - credit-card-payoff
+          - crypto-profit
           - currency-conversion
           - dca
+          - debt-payoff
           - dividend
+          - ear-apr-converter
           - emergency-fund
+          - fire-number
+          - hourly-salary
           - inflation
           - investment-return
           - loan
+          - loan-comparison
           - mortgage
+          - mortgage-refinance
+          - net-worth
+          - portfolio-rebalance
           - position-size
+          - profit-margin
           - real-return
+          - rent-vs-buy
+          - rental-yield
           - retirement
+          - risk-of-ruin
+          - rule-of-72
           - savings-goal
+          - stock-average-price
+          - vat-tax
         description: Filtrar por tipo de calculadora
       tags:
       - Calculators
@@ -999,6 +1532,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SavingsGoalResponse'
+          description: ''
+  /api/v1/calculators/stock-average-price/:
+    post:
+      operationId: calculators_stock_average_price_create
+      summary: Precio promedio ponderado de acciones por lotes
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockAveragePriceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockAveragePriceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockAveragePriceRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockAveragePriceResponse'
+          description: ''
+  /api/v1/calculators/vat-tax/:
+    post:
+      operationId: calculators_vat_tax_create
+      summary: Calculadora de IVA / impuesto sobre ventas
+      tags:
+      - Calculators
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VATTaxRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VATTaxRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VATTaxRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VATTaxResponse'
           description: ''
   /api/v1/calendar/events/:
     get:
@@ -2508,6 +3095,74 @@ components:
           $ref: '#/components/schemas/AuthErrorDetail'
       required:
       - error
+    AutoLoanRequest:
+      type: object
+      properties:
+        vehicle_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        down_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        trade_in_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        sales_tax_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '0.0000'
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '8.5000'
+        term_months:
+          type: integer
+          maximum: 120
+          minimum: 1
+          default: 60
+      required:
+      - vehicle_price
+    AutoLoanResponse:
+      type: object
+      properties:
+        loan_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        sales_tax_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_loan_payments:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_vehicle_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - loan_amount
+      - monthly_payment
+      - sales_tax_amount
+      - total_interest
+      - total_loan_payments
+      - total_vehicle_cost
     BreakEvenRequest:
       type: object
       properties:
@@ -2706,7 +3361,7 @@ components:
           readOnly: true
         period:
           allOf:
-          - $ref: '#/components/schemas/PeriodEnum'
+          - $ref: '#/components/schemas/Period98cEnum'
           readOnly: true
         start_date:
           type: string
@@ -2747,6 +3402,64 @@ components:
       - spent_amount
       - start_date
       - usage_percent
+    Budget503020Request:
+      type: object
+      properties:
+        monthly_net_income:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        needs_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '50.00'
+        wants_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '30.00'
+        savings_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '20.00'
+      required:
+      - monthly_net_income
+    Budget503020Response:
+      type: object
+      properties:
+        monthly_needs:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_wants:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_needs:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_wants:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - annual_needs
+      - annual_savings
+      - annual_wants
+      - monthly_needs
+      - monthly_savings
+      - monthly_wants
     BudgetCreate:
       type: object
       properties:
@@ -2764,7 +3477,7 @@ components:
           minLength: 3
         period:
           allOf:
-          - $ref: '#/components/schemas/PeriodEnum'
+          - $ref: '#/components/schemas/Period98cEnum'
           default: MONTHLY
         start_date:
           type: string
@@ -2777,6 +3490,63 @@ components:
       - category_id
       - end_date
       - start_date
+    CDFixedDepositRequest:
+      type: object
+      properties:
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_effective_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        term_days:
+          type: integer
+          maximum: 3650
+          minimum: 1
+        withholding_tax_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '4.0000'
+        day_count_basis:
+          allOf:
+          - $ref: '#/components/schemas/DayCountBasisEnum'
+          default: 365
+      required:
+      - annual_effective_rate_percent
+      - principal
+      - term_days
+    CDFixedDepositResponse:
+      type: object
+      properties:
+        gross_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        tax_withheld:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        final_net_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_effective_annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - final_net_amount
+      - gross_interest
+      - net_effective_annual_rate_percent
+      - net_interest
+      - tax_withheld
     CalculatorTypeEnum:
       enum:
       - compound-interest
@@ -2793,6 +3563,27 @@ components:
       - break-even
       - position-size
       - real-return
+      - rule-of-72
+      - cd-fixed-deposit
+      - portfolio-rebalance
+      - credit-card-payoff
+      - auto-loan
+      - debt-payoff
+      - ear-apr-converter
+      - loan-comparison
+      - rental-yield
+      - rent-vs-buy
+      - mortgage-refinance
+      - budget-50-30-20
+      - net-worth
+      - fire-number
+      - crypto-profit
+      - stock-average-price
+      - risk-of-ruin
+      - profit-margin
+      - vat-tax
+      - capital-gains-tax
+      - hourly-salary
       type: string
       description: |-
         * `compound-interest` - Compound Interest
@@ -2809,6 +3600,27 @@ components:
         * `break-even` - Break-Even Analysis
         * `position-size` - Position Size & Risk/Reward
         * `real-return` - Real Return (Fisher)
+        * `rule-of-72` - Rule of 72 & Doubling Time
+        * `cd-fixed-deposit` - CD / Fixed Deposit (CDT)
+        * `portfolio-rebalance` - Portfolio Rebalancing
+        * `credit-card-payoff` - Credit Card Payoff
+        * `auto-loan` - Auto Loan
+        * `debt-payoff` - Debt Payoff (Avalanche vs. Snowball)
+        * `ear-apr-converter` - Effective Annual Rate (EAR / APR)
+        * `loan-comparison` - Loan Comparison
+        * `rental-yield` - Rental Property Yield & Cap Rate
+        * `rent-vs-buy` - Rent vs. Buy Home
+        * `mortgage-refinance` - Mortgage Refinance Break-Even
+        * `budget-50-30-20` - 50/30/20 Budget
+        * `net-worth` - Net Worth
+        * `fire-number` - FIRE Number & Years to Freedom
+        * `crypto-profit` - Crypto Profit & Fee
+        * `stock-average-price` - Stock Average Cost
+        * `risk-of-ruin` - Trading Expectancy & Kelly Criterion
+        * `profit-margin` - Profit Margin & Markup
+        * `vat-tax` - VAT / Sales Tax
+        * `capital-gains-tax` - Capital Gains Tax
+        * `hourly-salary` - Salary & Hourly Rate Converter
     CalendarCategoryEnum:
       enum:
       - MACRO
@@ -2821,6 +3633,69 @@ components:
         * `EARNINGS` - Earnings
         * `HOLIDAY` - Market Holiday
         * `CENTRAL_BANK` - Central Bank
+    CapitalGainsTaxRequest:
+      type: object
+      properties:
+        buy_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+        sell_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        fees:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '15.00'
+      required:
+      - buy_price
+      - quantity
+      - sell_price
+    CapitalGainsTaxResponse:
+      type: object
+      properties:
+        total_cost_basis:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_proceeds:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        taxable_gain:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        tax_owed:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_after_tax_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        after_tax_roi_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - after_tax_roi_percent
+      - gross_proceeds
+      - net_after_tax_profit
+      - tax_owed
+      - taxable_gain
+      - total_cost_basis
     CategoryTypeEnum:
       enum:
       - INCOME
@@ -2966,12 +3841,26 @@ components:
           minimum: 0
         compounding_per_year:
           allOf:
-          - $ref: '#/components/schemas/CompoundingPerYearEnum'
+          - $ref: '#/components/schemas/CompoundInterestRequestCompoundingPerYearEnum'
           default: 12
       required:
       - annual_rate_percent
       - principal
       - years
+    CompoundInterestRequestCompoundingPerYearEnum:
+      enum:
+      - 1
+      - 2
+      - 4
+      - 12
+      - 365
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `4` - 4
+        * `12` - 12
+        * `365` - 365
     CompoundInterestResponse:
       type: object
       properties:
@@ -3018,20 +3907,6 @@ components:
       - contributed
       - interest_earned
       - year
-    CompoundingPerYearEnum:
-      enum:
-      - 1
-      - 2
-      - 4
-      - 12
-      - 365
-      type: integer
-      description: |-
-        * `1` - 1
-        * `2` - 2
-        * `4` - 4
-        * `12` - 12
-        * `365` - 365
     ConditionTypeEnum:
       enum:
       - PRICE_ABOVE
@@ -3163,6 +4038,160 @@ components:
       - course_slug
       - progress_percent
       - total_lessons
+    CreditCardPayoffRequest:
+      type: object
+      properties:
+        balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - annual_rate_percent
+      - balance
+      - monthly_payment
+    CreditCardPayoffResponse:
+      type: object
+      properties:
+        can_pay_off:
+          type: boolean
+        months_to_payoff:
+          type: integer
+        years_to_payoff:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        total_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        minimum_payment_to_reduce_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditCardSchedulePoint'
+      required:
+      - can_pay_off
+      - minimum_payment_to_reduce_balance
+      - months_to_payoff
+      - schedule
+      - total_interest
+      - total_paid
+      - years_to_payoff
+    CreditCardSchedulePoint:
+      type: object
+      properties:
+        month:
+          type: integer
+        payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        remaining_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - interest
+      - month
+      - payment
+      - principal
+      - remaining_balance
+    CryptoProfitRequest:
+      type: object
+      properties:
+        investment_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        buy_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        sell_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        buy_fee_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '0.1000'
+        sell_fee_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '0.1000'
+        tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '0.0000'
+      required:
+      - buy_price
+      - investment_amount
+      - sell_price
+    CryptoProfitResponse:
+      type: object
+      properties:
+        coins_acquired:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        total_fees:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_exit_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        tax_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_roi_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        break_even_sell_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+      required:
+      - break_even_sell_price
+      - coins_acquired
+      - gross_exit_value
+      - net_profit
+      - net_roi_percent
+      - tax_amount
+      - total_fees
     CurrencyConversionRequest:
       type: object
       properties:
@@ -3327,6 +4356,94 @@ components:
         * `DELAYED` - Delayed
         * `EOD` - End of Day
         * `STALE` - Stale
+    DayCountBasisEnum:
+      enum:
+      - 360
+      - 365
+      type: integer
+      description: |-
+        * `360` - 360
+        * `365` - 365
+    DebtItemInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        min_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - annual_rate_percent
+      - balance
+      - min_payment
+      - name
+    DebtPayoffRequest:
+      type: object
+      properties:
+        debts:
+          type: array
+          items:
+            $ref: '#/components/schemas/DebtItemInput'
+        extra_monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - debts
+    DebtPayoffResponse:
+      type: object
+      properties:
+        total_initial_debt:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        avalanche_months:
+          type: integer
+        avalanche_total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        avalanche_total_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        snowball_months:
+          type: integer
+        snowball_total_interest:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        snowball_total_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        interest_saved_with_avalanche:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        months_saved_with_avalanche:
+          type: integer
+      required:
+      - avalanche_months
+      - avalanche_total_interest
+      - avalanche_total_paid
+      - interest_saved_with_avalanche
+      - months_saved_with_avalanche
+      - snowball_months
+      - snowball_total_interest
+      - snowball_total_paid
+      - total_initial_debt
     DetailResponse:
       type: object
       properties:
@@ -3420,6 +4537,70 @@ components:
       - cumulative_dividends
       - portfolio_value
       - year
+    EARAPRConverterRequest:
+      type: object
+      properties:
+        input_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        rate_type:
+          allOf:
+          - $ref: '#/components/schemas/RateTypeEnum'
+          default: nominal_annual
+        compounding_per_year:
+          allOf:
+          - $ref: '#/components/schemas/EARAPRConverterRequestCompoundingPerYearEnum'
+          default: 12
+      required:
+      - input_rate_percent
+    EARAPRConverterRequestCompoundingPerYearEnum:
+      enum:
+      - 1
+      - 2
+      - 4
+      - 6
+      - 12
+      - 52
+      - 365
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `4` - 4
+        * `6` - 6
+        * `12` - 12
+        * `52` - 52
+        * `365` - 365
+    EARAPRConverterResponse:
+      type: object
+      properties:
+        effective_annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        nominal_annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        periodic_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        monthly_effective_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        daily_effective_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - daily_effective_rate_percent
+      - effective_annual_rate_percent
+      - monthly_effective_rate_percent
+      - nominal_annual_rate_percent
+      - periodic_rate_percent
     EconomicEvent:
       type: object
       properties:
@@ -3746,6 +4927,85 @@ components:
       - name_en
       - name_es
       - share_percent
+    FIRENumberPoint:
+      type: object
+      properties:
+        year:
+          type: integer
+        portfolio_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        fire_target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - fire_target
+      - portfolio_value
+      - year
+    FIRENumberRequest:
+      type: object
+      properties:
+        annual_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        current_portfolio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        annual_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        expected_real_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '5.00'
+        safe_withdrawal_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '4.00'
+      required:
+      - annual_expenses
+    FIRENumberResponse:
+      type: object
+      properties:
+        fire_number:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        lean_fire_number:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        fat_fire_number:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        current_progress_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        years_to_fire:
+          type: integer
+          nullable: true
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/FIRENumberPoint'
+      required:
+      - current_progress_percent
+      - fat_fire_number
+      - fire_number
+      - lean_fire_number
+      - schedule
+      - years_to_fire
     FXRate:
       type: object
       properties:
@@ -4095,6 +5355,85 @@ components:
       - provider_code
       - timestamp
       - volume
+    HourlySalaryRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        period:
+          allOf:
+          - $ref: '#/components/schemas/HourlySalaryRequestPeriodEnum'
+          default: monthly
+        hours_per_week:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          default: '40.00'
+        weeks_per_year:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          default: '52.00'
+        deductions_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '15.00'
+      required:
+      - amount
+    HourlySalaryRequestPeriodEnum:
+      enum:
+      - hourly
+      - weekly
+      - monthly
+      - annual
+      type: string
+      description: |-
+        * `hourly` - hourly
+        * `weekly` - weekly
+        * `monthly` - monthly
+        * `annual` - annual
+    HourlySalaryResponse:
+      type: object
+      properties:
+        gross_hourly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_monthly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_biweekly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_annual:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_hourly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_monthly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_annual:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - gross_annual
+      - gross_biweekly
+      - gross_hourly
+      - gross_monthly
+      - net_annual
+      - net_hourly
+      - net_monthly
     IdentifierTypeEnum:
       enum:
       - TICKER
@@ -4493,6 +5832,92 @@ components:
         * `BEGINNER` - Beginner
         * `INTERMEDIATE` - Intermediate
         * `ADVANCED` - Advanced
+    LoanComparisonRequest:
+      type: object
+      properties:
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        rate_a_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        term_months_a:
+          type: integer
+          maximum: 600
+          minimum: 1
+        fee_a:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        rate_b_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        term_months_b:
+          type: integer
+          maximum: 600
+          minimum: 1
+        fee_b:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - principal
+      - rate_a_percent
+      - rate_b_percent
+      - term_months_a
+      - term_months_b
+    LoanComparisonResponse:
+      type: object
+      properties:
+        monthly_payment_a:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_interest_a:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_cost_a:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_payment_b:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_interest_b:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_cost_b:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_difference:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        recommended_option:
+          type: string
+      required:
+      - monthly_difference
+      - monthly_payment_a
+      - monthly_payment_b
+      - recommended_option
+      - total_cost_a
+      - total_cost_b
+      - total_interest_a
+      - total_interest_b
+      - total_savings
     LoanMonth:
       type: object
       properties:
@@ -4630,6 +6055,86 @@ components:
       - featured_instruments
       - fx_rates
       - markets
+    ModeEnum:
+      enum:
+      - add
+      - remove
+      type: string
+      description: |-
+        * `add` - add
+        * `remove` - remove
+    MortgageRefinanceRequest:
+      type: object
+      properties:
+        remaining_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        current_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        remaining_months:
+          type: integer
+          maximum: 480
+          minimum: 1
+        new_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        new_term_months:
+          type: integer
+          maximum: 480
+          minimum: 1
+        closing_costs:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - current_rate_percent
+      - new_rate_percent
+      - new_term_months
+      - remaining_balance
+      - remaining_months
+    MortgageRefinanceResponse:
+      type: object
+      properties:
+        current_monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        new_monthly_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        break_even_months:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        lifetime_interest_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        lifetime_net_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        is_worth_refinancing:
+          type: boolean
+      required:
+      - break_even_months
+      - current_monthly_payment
+      - is_worth_refinancing
+      - lifetime_interest_savings
+      - lifetime_net_savings
+      - monthly_savings
+      - new_monthly_payment
     MortgageRequest:
       type: object
       properties:
@@ -4735,6 +6240,78 @@ components:
       - principal_paid
       - remaining_balance
       - year
+    NetWorthRequest:
+      type: object
+      properties:
+        cash_and_savings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        investments:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        crypto:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        real_estate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        other_assets:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        mortgage_debt:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        credit_card_debt:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        other_loans:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+    NetWorthResponse:
+      type: object
+      properties:
+        total_assets:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_liabilities:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        liquid_net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        debt_to_asset_ratio_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - debt_to_asset_ratio_percent
+      - liquid_net_worth
+      - net_worth
+      - total_assets
+      - total_liabilities
     NewsArticle:
       type: object
       properties:
@@ -5098,7 +6675,7 @@ components:
       - date
       - portfolio_return_percent
       - portfolio_value
-    PeriodEnum:
+    Period98cEnum:
       enum:
       - MONTHLY
       - YEARLY
@@ -5511,6 +7088,49 @@ components:
       - ticker
       - unrealized_pnl
       - unrealized_pnl_percent
+    PortfolioRebalanceRequest:
+      type: object
+      properties:
+        holdings:
+          type: array
+          items:
+            $ref: '#/components/schemas/RebalanceHoldingInput'
+        new_contribution:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - holdings
+    PortfolioRebalanceResponse:
+      type: object
+      properties:
+        current_total_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        new_total_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_to_buy:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_to_sell:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/RebalanceActionItem'
+      required:
+      - actions
+      - current_total_value
+      - new_total_value
+      - total_to_buy
+      - total_to_sell
     PortfolioTransaction:
       type: object
       properties:
@@ -5734,6 +7354,59 @@ components:
       description: |-
         * `es` - Español
         * `en` - English
+    ProfitMarginRequest:
+      type: object
+      properties:
+        cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        revenue:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        operating_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - cost
+      - revenue
+    ProfitMarginResponse:
+      type: object
+      properties:
+        gross_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_margin_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        markup_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        net_profit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_margin_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - gross_margin_percent
+      - gross_profit
+      - markup_percent
+      - net_margin_percent
+      - net_profit
     Quote:
       type: object
       properties:
@@ -5809,6 +7482,16 @@ components:
         * `1Y` - 1Y
         * `5Y` - 5Y
         * `MAX` - MAX
+    RateTypeEnum:
+      enum:
+      - nominal_annual
+      - effective_annual
+      - periodic
+      type: string
+      description: |-
+        * `nominal_annual` - nominal_annual
+        * `effective_annual` - effective_annual
+        * `periodic` - periodic
     RealReturnRequest:
       type: object
       properties:
@@ -5867,6 +7550,59 @@ components:
       - nominal_final_value
       - real_final_value
       - real_return_percent
+    RebalanceActionItem:
+      type: object
+      properties:
+        name:
+          type: string
+        current_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        current_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        target_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        target_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        trade_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        action:
+          type: string
+      required:
+      - action
+      - current_percent
+      - current_value
+      - name
+      - target_percent
+      - target_value
+      - trade_amount
+    RebalanceHoldingInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        current_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        target_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,4})?$
+      required:
+      - current_value
+      - name
+      - target_percent
     Register:
       type: object
       properties:
@@ -5910,6 +7646,201 @@ components:
       - id
       - name
       - slug
+    RentVsBuyPoint:
+      type: object
+      properties:
+        year:
+          type: integer
+        buyer_net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        renter_net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        home_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - buyer_net_worth
+      - home_value
+      - renter_net_worth
+      - year
+    RentVsBuyRequest:
+      type: object
+      properties:
+        home_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        down_payment_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '20.00'
+        mortgage_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+          default: '6.5000'
+        mortgage_term_years:
+          type: integer
+          maximum: 40
+          minimum: 1
+          default: 30
+        annual_home_appreciation_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '3.50'
+        annual_ownership_cost_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '1.50'
+        monthly_rent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '1800.00'
+        annual_rent_increase_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '3.00'
+        investment_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '7.00'
+        horizon_years:
+          type: integer
+          maximum: 40
+          minimum: 1
+          default: 10
+      required:
+      - home_price
+    RentVsBuyResponse:
+      type: object
+      properties:
+        buyer_net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        renter_net_worth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_advantage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        recommended_choice:
+          type: string
+        break_even_year:
+          type: integer
+          nullable: true
+        total_buy_outflow:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        total_rent_outflow:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        schedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/RentVsBuyPoint'
+      required:
+      - break_even_year
+      - buyer_net_worth
+      - net_advantage
+      - recommended_choice
+      - renter_net_worth
+      - schedule
+      - total_buy_outflow
+      - total_rent_outflow
+    RentalYieldRequest:
+      type: object
+      properties:
+        property_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        down_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        closing_costs:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        monthly_rent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        vacancy_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+          default: '5.0000'
+        annual_operating_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+        monthly_mortgage_payment:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - down_payment
+      - monthly_rent
+      - property_price
+    RentalYieldResponse:
+      type: object
+      properties:
+        gross_annual_rent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        net_operating_income:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        monthly_cash_flow:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        annual_cash_flow:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_rental_yield_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        cap_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        cash_on_cash_return_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - annual_cash_flow
+      - cap_rate_percent
+      - cash_on_cash_return_percent
+      - gross_annual_rent
+      - gross_rental_yield_percent
+      - monthly_cash_flow
+      - net_operating_income
     RetirementRequest:
       type: object
       properties:
@@ -6019,6 +7950,110 @@ components:
       - nominal_balance
       - real_balance
       - year
+    RiskOfRuinRequest:
+      type: object
+      properties:
+        win_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        average_win_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        average_loss_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        risk_per_trade_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '1.00'
+      required:
+      - average_loss_amount
+      - average_win_amount
+      - win_rate_percent
+    RiskOfRuinResponse:
+      type: object
+      properties:
+        reward_to_risk_ratio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        expectancy_per_trade:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        expectancy_in_r:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        profit_factor:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        full_kelly_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        half_kelly_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        edge_status:
+          type: string
+      required:
+      - edge_status
+      - expectancy_in_r
+      - expectancy_per_trade
+      - full_kelly_percent
+      - half_kelly_percent
+      - profit_factor
+      - reward_to_risk_ratio
+    RuleOf72Request:
+      type: object
+      properties:
+        annual_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        initial_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          default: '10000.00'
+      required:
+      - annual_rate_percent
+    RuleOf72Response:
+      type: object
+      properties:
+        rule_of_72_years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        exact_doubling_years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        tripling_years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        approximation_difference_years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+        doubled_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+      required:
+      - approximation_difference_years
+      - doubled_amount
+      - exact_doubling_years
+      - rule_of_72_years
+      - tripling_years
     SavedCalculation:
       type: object
       properties:
@@ -6207,6 +8242,71 @@ components:
         * `ACTIVE` - Active
         * `COMPLETED` - Completed
         * `PAUSED` - Paused
+    StockAveragePriceRequest:
+      type: object
+      properties:
+        lots:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockLotInput'
+        current_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+          nullable: true
+      required:
+      - lots
+    StockAveragePriceResponse:
+      type: object
+      properties:
+        total_shares:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        total_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        average_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,8})?$
+        current_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          nullable: true
+        unrealized_pnl:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+          nullable: true
+        unrealized_pnl_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+      required:
+      - average_price
+      - current_value
+      - total_cost
+      - total_shares
+      - unrealized_pnl
+      - unrealized_pnl_percent
+    StockLotInput:
+      type: object
+      properties:
+        shares:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,8})?$
+      required:
+      - price
+      - shares
     ThemeModeEnum:
       enum:
       - light
@@ -6315,6 +8415,48 @@ components:
         phone_number:
           type: string
           maxLength: 32
+    VATTaxRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '19.00'
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/ModeEnum'
+          default: add
+      required:
+      - amount
+    VATTaxResponse:
+      type: object
+      properties:
+        net_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        tax_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        gross_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,2})?$
+        effective_tax_rate_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+      required:
+      - effective_tax_rate_percent
+      - gross_amount
+      - net_amount
+      - tax_amount
     ValidationStatusEnum:
       enum:
       - VALID
