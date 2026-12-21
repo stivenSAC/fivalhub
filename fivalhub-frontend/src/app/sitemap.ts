@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { LOCALES } from "@/i18n/config";
 import { searchInstruments } from "@/services/markets";
 
+export const dynamic = "force-dynamic";
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

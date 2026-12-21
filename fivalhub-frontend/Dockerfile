@@ -1,25 +1,35 @@
 FROM node:22-alpine AS base
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 
 FROM base AS development
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install
+COPY package.json package-lock.json* ./
+RUN npm ci
 COPY . .
 EXPOSE 3000
-CMD ["pnpm", "dev"]
+CMD ["npm", "run", "dev"]
 
 FROM base AS builder
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile || pnpm install
+COPY package.json package-lock.json* ./
+RUN npm ci
 COPY . .
-RUN pnpm build
+ARG NEXT_PUBLIC_API_URL=https://fivalhub.io/api/v1
+ARG NEXT_PUBLIC_APP_URL=https://fivalhub.io
+ARG NEXT_PUBLIC_SITE_URL=https://fivalhub.io
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
+    NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
 
 FROM base AS production
-ENV NODE_ENV=production
-COPY --from=builder /app/.next ./.next
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000
+RUN addgroup -S nextjs && adduser -S nextjs -G nextjs
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder --chown=nextjs:nextjs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nextjs /app/.next/static ./.next/static
+USER nextjs
 EXPOSE 3000
-CMD ["pnpm", "start"]
+CMD ["node", "server.js"]
