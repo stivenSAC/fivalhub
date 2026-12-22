@@ -41,6 +41,7 @@ export async function generateMetadata({
       description,
       type: "website",
       url: `${SITE_URL}/${locale}/calculators`,
+      images: ["/opengraph-image"],
     },
   };
 }
