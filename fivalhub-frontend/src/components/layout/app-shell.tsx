@@ -27,6 +27,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { FivalHubLogo } from "@/components/brand/fivalhub-logo";
 import { CommandSearch } from "@/components/navigation/command-search";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -251,9 +252,7 @@ export function AppShell({ locale, dict, children }: AppShellProps) {
               href={`/${locale}`}
               className="flex items-center gap-2 font-bold tracking-tight text-[var(--primary)] shrink-0"
             >
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[var(--primary)] text-xs font-bold text-[var(--primary-foreground)]">
-                FH
-              </span>
+              <FivalHubLogo size={30} />
               <span className="text-base">{dict.brand.name}</span>
             </Link>
 

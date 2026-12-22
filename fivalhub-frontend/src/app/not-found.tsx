@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BarChart3, Calculator, Home } from "lucide-react";
+import { FivalHubLogo } from "@/components/brand/fivalhub-logo";
 import { Button } from "@/components/ui/button";
 
 export default function RootNotFound() {
@@ -8,9 +9,7 @@ export default function RootNotFound() {
       <div className="w-full max-w-lg rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-8 space-y-6">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
           <Link href="/es" className="inline-flex items-center gap-2 font-bold tracking-tight">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--primary)] text-xs font-extrabold text-[var(--primary-foreground)]">
-              FH
-            </span>
+            <FivalHubLogo size={28} />
             <span>FivalHub</span>
           </Link>
           <span className="font-mono-num text-xs font-semibold text-[var(--primary)] rounded-[6px] border border-[var(--border)] px-2 py-0.5">

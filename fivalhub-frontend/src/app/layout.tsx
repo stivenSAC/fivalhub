@@ -25,6 +25,16 @@ export const metadata: Metadata = {
   description:
     "Cotizaciones globales de acciones, ETFs, criptomonedas, divisas y materias primas; 35 calculadoras financieras exactas y gestión de portafolios.",
   applicationName: "FivalHub",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon", sizes: "96x96", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     siteName: "FivalHub",
@@ -43,7 +53,12 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "FivalHub",
   url: SITE_URL,
-  logo: `${SITE_URL}/icon`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/icons/icon-512.png`,
+    width: 512,
+    height: 512,
+  },
   description:
     "Bilingual deterministic financial hub for global markets, 35 Decimal financial calculators, macro economy, and personal finance.",
   sameAs: ["https://github.com/stivenSAC/fivalhub"],
