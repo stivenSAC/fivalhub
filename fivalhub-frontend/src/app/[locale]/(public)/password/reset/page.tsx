@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { PasswordResetRequestForm } from "@/features/auth/password-reset-request-form";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function PasswordResetRequestPage({
   params,

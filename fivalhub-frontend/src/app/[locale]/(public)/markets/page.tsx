@@ -7,6 +7,8 @@ import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
 import { formatDecimal } from "@/lib/formatters";
 import { getExchanges, getMarketsOverview, searchInstruments } from "@/services/markets";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fivalhub.io";
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,8 +47,22 @@ export default async function MarketsPage({
     getExchanges(),
   ]);
 
+  const marketsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${dict.brand.name} — ${dict.markets.title}`,
+    description: dict.markets.subtitle,
+    url: `${SITE_URL}/${locale}/markets`,
+    inLanguage: locale,
+    numberOfItems: instrumentsPage.count,
+  };
+
   return (
     <section className="space-y-5">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(marketsJsonLd) }}
+      />
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{dict.markets.title}</h1>

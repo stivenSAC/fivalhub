@@ -25,7 +25,7 @@ import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
 import { formatCurrency } from "@/lib/formatters";
 import { getMarketsOverview } from "@/services/markets";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fivalhub.io";
 
 export async function generateMetadata({
   params,

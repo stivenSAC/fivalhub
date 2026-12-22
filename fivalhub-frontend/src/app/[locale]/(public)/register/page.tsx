@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { RegisterForm } from "@/features/auth/register-form";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function RegisterPage({
   params,

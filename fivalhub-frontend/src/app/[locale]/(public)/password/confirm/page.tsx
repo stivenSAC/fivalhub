@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PasswordResetConfirmForm } from "@/features/auth/password-reset-confirm-form";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function PasswordResetConfirmPage({
   params,

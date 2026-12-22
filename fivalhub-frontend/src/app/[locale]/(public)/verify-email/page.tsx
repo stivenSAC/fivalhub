@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VerifyEmailForm } from "@/features/auth/verify-email-form";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function VerifyEmailPage({
   params,

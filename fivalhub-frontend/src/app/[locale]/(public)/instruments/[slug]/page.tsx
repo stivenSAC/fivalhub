@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowDownRight, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { InstrumentChart } from "@/components/charts/instrument-chart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DEFAULT_LOCALE, getDictionary, isValidLocale } from "@/i18n/config";
 import { formatCurrency, formatDecimal } from "@/lib/formatters";
 import { getInstrumentDetail, getInstrumentHistory } from "@/services/markets";
@@ -55,22 +56,7 @@ export default async function InstrumentDetailPage({
   ]);
 
   if (!instrument) {
-    return (
-      <Card className="max-w-lg">
-        <CardHeader>
-          <CardTitle>{dict.instrument.notFoundTitle}</CardTitle>
-          <CardDescription>{dict.instrument.notFoundBody}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button asChild variant="outline">
-            <Link href={`/${locale}/markets`}>
-              <ArrowLeft className="h-4 w-4" />
-              {dict.instrument.backToMarkets}
-            </Link>
-          </Button>
-        </CardContent>
-      </Card>
-    );
+    notFound();
   }
 
   const quote = instrument.latest_quote;
