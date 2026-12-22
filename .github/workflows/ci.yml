@@ -82,6 +82,7 @@ jobs:
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     concurrency:
       group: production-deploy
       cancel-in-progress: false
@@ -109,13 +110,32 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGlm8F5iiJ9W9uEg6yK8QYpWIeJI4zwIHoknaoKtbayV\n' "$VPS_HOST" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o ConnectTimeout=20 \
-            -o ServerAliveInterval=30 \
-            -o ServerAliveCountMax=12 \
-            "${VPS_USER}@${VPS_HOST}"
+
+          MAX_ATTEMPTS=3
+          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+            echo "SSH deploy attempt ${attempt}/${MAX_ATTEMPTS}..."
+            set +e
+            ssh -4 -i ~/.ssh/deploy_key \
+              -o BatchMode=yes \
+              -o StrictHostKeyChecking=yes \
+              -o ConnectionAttempts=3 \
+              -o ConnectTimeout=30 \
+              -o ServerAliveInterval=30 \
+              -o ServerAliveCountMax=12 \
+              "${VPS_USER}@${VPS_HOST}"
+            RC=$?
+            set -e
+            if [ "$RC" -eq 0 ]; then
+              echo "SSH deployment completed cleanly."
+              exit 0
+            fi
+            if [ "$RC" -ne 255 ] || [ "$attempt" -eq "$MAX_ATTEMPTS" ]; then
+              echo "::error::SSH deployment failed with exit code ${RC}."
+              exit "$RC"
+            fi
+            echo "Transient SSH transport error (exit 255). Retrying in 10s..."
+            sleep 10
+          done
 
       - name: Verify live public healthcheck (fivalhub.io)
         run: |
